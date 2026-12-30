@@ -66,22 +66,22 @@ export default function Hero({ onOpenContact }) {
             </div>
 
             {/* Factual management terms ledger */}
-            <dl className="grid grid-cols-3 gap-4 sm:gap-6 pt-5 sm:pt-7 border-t border-slate-200 max-w-xl">
-              <div>
-                <dt className="text-[11px] sm:text-xs text-slate-600 font-medium">Net remittance</dt>
-                <dd className="mt-0.5 font-serif text-xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining">
+            <dl className="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50 border border-slate-200 rounded-xl py-4 px-2 sm:py-5 sm:px-4 max-w-xl">
+              <div className="px-2 sm:px-4">
+                <dt className="text-[11px] sm:text-xs text-slate-700 font-semibold">Net remittance</dt>
+                <dd className="mt-1 font-serif text-2xl sm:text-[2rem] font-bold text-[#8A6218] tabular-nums-lining leading-none">
                   90%
                 </dd>
               </div>
-              <div>
-                <dt className="text-[11px] sm:text-xs text-slate-600 font-medium">Payout window</dt>
-                <dd className="mt-0.5 font-serif text-xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining whitespace-nowrap">
+              <div className="px-2 sm:px-4">
+                <dt className="text-[11px] sm:text-xs text-slate-700 font-semibold">Payout window</dt>
+                <dd className="mt-1 font-serif text-xl sm:text-[2rem] font-bold text-slate-950 tabular-nums-lining leading-none whitespace-nowrap">
                   24–48 hrs
                 </dd>
               </div>
-              <div>
-                <dt className="text-[11px] sm:text-xs text-slate-600 font-medium">Management fee</dt>
-                <dd className="mt-0.5 font-serif text-xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining whitespace-nowrap">
+              <div className="px-2 sm:px-4">
+                <dt className="text-[11px] sm:text-xs text-slate-700 font-semibold">Management fee</dt>
+                <dd className="mt-1 font-serif text-xl sm:text-[2rem] font-bold text-slate-950 tabular-nums-lining leading-none whitespace-nowrap">
                   10% flat
                 </dd>
               </div>
