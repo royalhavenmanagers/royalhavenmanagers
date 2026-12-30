@@ -81,6 +81,15 @@ export function applyRouteSeo({
 
   upsertJsonLd('rh-route-schema', schema);
 
+  if (typeof window !== 'undefined' && Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
+      event: 'page_view',
+      page_path: normalizedPath,
+      page_title: safeTitle,
+      page_location: canonicalUrl,
+    });
+  }
+
   if (Array.isArray(breadcrumbs) && breadcrumbs.length > 0) {
     upsertJsonLd('rh-breadcrumb-schema', {
       '@context': 'https://schema.org',
