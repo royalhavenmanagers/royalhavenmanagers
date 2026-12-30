@@ -1,4 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import ContactModal from './components/ContactModal';
 import WhatsAppWidget from './components/WhatsAppWidget';
@@ -149,42 +150,52 @@ function MainApp() {
       <Navbar onOpenContact={handleOpenContact} currentPage={routeState.page} />
 
       <main className="flex-1">
-        {routeState.page === 'home' && <HomePage onOpenContact={handleOpenContact} />}
-        {routeState.page === 'services' && (
-          <Suspense fallback={<VaultLoader />}>
-            <ServicesPage onOpenContact={handleOpenContact} />
-          </Suspense>
-        )}
-        {routeState.page === 'calculator' && (
-          <Suspense fallback={<VaultLoader />}>
-            <CalculatorPage onOpenContact={handleOpenContact} />
-          </Suspense>
-        )}
-        {routeState.page === 'about' && (
-          <Suspense fallback={<VaultLoader />}>
-            <AboutPage onOpenContact={handleOpenContact} />
-          </Suspense>
-        )}
-        {routeState.page === 'blog' && (
-          <Suspense fallback={<VaultLoader />}>
-            <BlogPage onOpenContact={handleOpenContact} />
-          </Suspense>
-        )}
-        {routeState.page === 'article' && (
-          <Suspense fallback={<VaultLoader />}>
-            <ArticlePage slug={routeState.slug} onOpenContact={handleOpenContact} />
-          </Suspense>
-        )}
-        {routeState.page === 'privacy' && (
-          <Suspense fallback={<VaultLoader />}>
-            <PrivacyPage />
-          </Suspense>
-        )}
-        {routeState.page === 'terms' && (
-          <Suspense fallback={<VaultLoader />}>
-            <TermsPage />
-          </Suspense>
-        )}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${routeState.page}-${routeState.slug || ''}`}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {routeState.page === 'home' && <HomePage onOpenContact={handleOpenContact} />}
+            {routeState.page === 'services' && (
+              <Suspense fallback={<VaultLoader />}>
+                <ServicesPage onOpenContact={handleOpenContact} />
+              </Suspense>
+            )}
+            {routeState.page === 'calculator' && (
+              <Suspense fallback={<VaultLoader />}>
+                <CalculatorPage onOpenContact={handleOpenContact} />
+              </Suspense>
+            )}
+            {routeState.page === 'about' && (
+              <Suspense fallback={<VaultLoader />}>
+                <AboutPage onOpenContact={handleOpenContact} />
+              </Suspense>
+            )}
+            {routeState.page === 'blog' && (
+              <Suspense fallback={<VaultLoader />}>
+                <BlogPage onOpenContact={handleOpenContact} />
+              </Suspense>
+            )}
+            {routeState.page === 'article' && (
+              <Suspense fallback={<VaultLoader />}>
+                <ArticlePage slug={routeState.slug} onOpenContact={handleOpenContact} />
+              </Suspense>
+            )}
+            {routeState.page === 'privacy' && (
+              <Suspense fallback={<VaultLoader />}>
+                <PrivacyPage />
+              </Suspense>
+            )}
+            {routeState.page === 'terms' && (
+              <Suspense fallback={<VaultLoader />}>
+                <TermsPage />
+              </Suspense>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <Footer onOpenContact={handleOpenContact} />

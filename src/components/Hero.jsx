@@ -1,7 +1,10 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
 import { companyData } from '../data/companyData';
 import { navigateTo } from '../utils/seo';
+
+const APPLE_EASE = [0.16, 1, 0.3, 1];
 
 export default function Hero({ onOpenContact }) {
   const primaryCorridor =
@@ -16,9 +19,14 @@ export default function Hero({ onOpenContact }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Left column: Editorial copy & actions */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: APPLE_EASE }}
+            className="lg:col-span-7 space-y-6 sm:space-y-8"
+          >
             <div className="space-y-3.5 sm:space-y-5">
-              <h1 className="font-serif text-[2rem] sm:text-5xl lg:text-[3.5rem] font-medium text-slate-900 tracking-tight leading-[1.08]">
+              <h1 className="font-serif text-[2.15rem] sm:text-5xl lg:text-[3.65rem] font-medium text-[#1D1D1F] tracking-[-0.025em] leading-[1.05] [text-wrap:balance]">
                 Reliable rental income and{' '}
                 <em className="italic font-normal text-brass">verifiable</em>{' '}
                 care for your Nigerian property.
@@ -35,7 +43,7 @@ export default function Hero({ onOpenContact }) {
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 text-[15px] font-medium rounded-lg text-white bg-brass hover:bg-brass-hover transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 text-[15px] font-medium rounded-full text-white bg-brass hover:bg-brass-hover apple-press shadow-[0_6px_20px_rgba(138,98,24,0.22)] cursor-pointer"
                 >
                   <span>Schedule a consultation</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -47,7 +55,7 @@ export default function Hero({ onOpenContact }) {
                     e.preventDefault();
                     navigateTo('/calculator');
                   }}
-                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 text-[15px] font-medium rounded-lg text-slate-900 bg-white border border-slate-300 hover:border-slate-900 transition-colors"
+                  className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 text-[15px] font-medium rounded-full text-[#1D1D1F] bg-[#F5F5F7] hover:bg-slate-200/80 border border-black/[0.06] apple-press"
                 >
                   Calculate rental income
                 </a>
@@ -65,33 +73,38 @@ export default function Hero({ onOpenContact }) {
               </div>
             </div>
 
-            {/* Factual management terms ledger */}
-            <dl className="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50 border border-slate-200 rounded-xl py-4 px-2 sm:py-5 sm:px-4 max-w-xl">
+            {/* Unified Apple-grade management terms panel */}
+            <dl className="grid grid-cols-3 divide-x divide-black/[0.07] apple-panel py-4 px-2 sm:py-5 sm:px-4 max-w-xl">
               <div className="px-2 sm:px-4">
-                <dt className="text-xs sm:text-sm text-slate-700 font-semibold">Net remittance</dt>
+                <dt className="text-xs sm:text-sm text-slate-600 font-semibold">Net remittance</dt>
                 <dd className="mt-1 font-serif text-2xl sm:text-[2rem] font-bold text-[#8A6218] tabular-nums-lining leading-none">
                   90%
                 </dd>
               </div>
               <div className="px-2 sm:px-4">
-                <dt className="text-xs sm:text-sm text-slate-700 font-semibold">Payout window</dt>
-                <dd className="mt-1 font-serif text-xl sm:text-[2rem] font-bold text-slate-950 tabular-nums-lining leading-none whitespace-nowrap">
+                <dt className="text-xs sm:text-sm text-slate-600 font-semibold">Payout window</dt>
+                <dd className="mt-1 font-serif text-xl sm:text-[2rem] font-bold text-[#1D1D1F] tabular-nums-lining leading-none whitespace-nowrap">
                   24–48 hrs
                 </dd>
               </div>
               <div className="px-2 sm:px-4">
-                <dt className="text-xs sm:text-sm text-slate-700 font-semibold">Management fee</dt>
-                <dd className="mt-1 font-serif text-xl sm:text-[2rem] font-bold text-slate-950 tabular-nums-lining leading-none whitespace-nowrap">
+                <dt className="text-xs sm:text-sm text-slate-600 font-semibold">Management fee</dt>
+                <dd className="mt-1 font-serif text-xl sm:text-[2rem] font-bold text-[#1D1D1F] tabular-nums-lining leading-none whitespace-nowrap">
                   10% flat
                 </dd>
               </div>
             </dl>
-          </div>
+          </motion.div>
 
           {/* Right column: Full-bleed framed architectural photograph */}
-          <div className="lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: APPLE_EASE }}
+            className="lg:col-span-5"
+          >
             <figure>
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 aspect-[16/10] lg:aspect-[4/5]">
+              <div className="overflow-hidden rounded-[22px] border border-black/[0.07] bg-[#F5F5F7] shadow-[0_14px_40px_rgba(0,0,0,0.08)] aspect-[16/10] lg:aspect-[4/5]">
                 <img
                   src="/images/hero-property.jpg"
                   alt="Managed residential property under Royal Haven stewardship in Lagos"
@@ -104,7 +117,7 @@ export default function Hero({ onOpenContact }) {
                 Active residential and commercial management across {primaryCorridor}.
               </figcaption>
             </figure>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

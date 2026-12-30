@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Mail, Menu, X, ChevronRight, Lock, Download } from 'lucide-react';
 import { companyData } from '../data/companyData';
 import { navigateTo } from '../utils/seo';
@@ -84,10 +85,10 @@ export default function Navbar({ onOpenContact, currentPage = 'home' }) {
         </div>
       </div>
 
-      {/* Main sticky architectural header */}
+      {/* Main sticky Apple Liquid Glass header */}
       <header
-        className={`sticky top-0 z-40 bg-white border-b border-slate-200 transition-shadow duration-200 ${
-          isScrolled ? 'shadow-sm' : ''
+        className={`sticky top-0 z-50 apple-glass-nav ${
+          isScrolled ? 'apple-glass-nav-scrolled' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
@@ -114,8 +115,8 @@ export default function Navbar({ onOpenContact, currentPage = 'home' }) {
             </div>
           </a>
 
-          {/* Primary navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+          {/* Primary navigation with fluid spring indicator */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 bg-black/[0.035] p-1 rounded-full border border-black/[0.05]">
             {navLinks.map((link) => {
               const isCurrent =
                 link.page &&
@@ -126,13 +127,18 @@ export default function Navbar({ onOpenContact, currentPage = 'home' }) {
                   href={link.href}
                   aria-current={isCurrent ? 'page' : undefined}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`text-[15px] font-medium transition-colors py-2 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-brass after:transition-[width] after:duration-200 ${
-                    isCurrent
-                      ? 'text-slate-900 after:w-full'
-                      : 'text-slate-700 hover:text-slate-900 after:w-0 hover:after:w-full'
+                  className={`relative px-4 py-1.5 rounded-full text-[15px] font-medium transition-colors duration-200 ${
+                    isCurrent ? 'text-slate-950' : 'text-slate-700 hover:text-slate-950'
                   }`}
                 >
-                  {link.name}
+                  {isCurrent && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.1)] -z-10"
+                    />
+                  )}
+                  <span>{link.name}</span>
                 </a>
               );
             })}
@@ -151,7 +157,7 @@ export default function Navbar({ onOpenContact, currentPage = 'home' }) {
             <button
               type="button"
               onClick={onOpenContact}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 text-sm font-medium text-white bg-brass hover:bg-brass-hover rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 text-sm font-medium text-white bg-brass hover:bg-brass-hover rounded-full apple-press cursor-pointer"
             >
               <span>Book consultation</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -176,14 +182,19 @@ export default function Navbar({ onOpenContact, currentPage = 'home' }) {
         </div>
       </header>
 
-      {/* Accessible mobile drawer */}
+      {/* Accessible mobile drawer with Apple materialize motion */}
+      <AnimatePresence>
       {mobileMenuOpen && (
-        <div
+        <motion.div
           id="mobile-nav-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-50 lg:hidden bg-white flex flex-col justify-between p-6 overflow-y-auto"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-50 lg:hidden bg-white/95 backdrop-blur-xl flex flex-col justify-between p-6 overflow-y-auto"
         >
           <div>
             <div className="flex items-center justify-between pb-5 border-b border-slate-200">
@@ -261,13 +272,14 @@ export default function Navbar({ onOpenContact, currentPage = 'home' }) {
                 setMobileMenuOpen(false);
                 onOpenContact();
               }}
-              className="w-full min-h-[48px] px-4 py-3 text-center text-sm font-medium rounded-lg text-white bg-brass hover:bg-brass-hover transition-colors cursor-pointer"
+              className="w-full min-h-[48px] px-4 py-3 text-center text-sm font-medium rounded-xl text-white bg-brass hover:bg-brass-hover apple-press cursor-pointer"
             >
               Book consultation
             </button>
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </>
   );
 }
