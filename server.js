@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleContactSubmission } from './server/apiHandler.js';
 import portalSyncHandler from './api/portal-sync.js';
+import chatHandler from './api/chat.js';
 
 function wrapResponse(res) {
   if (!res.status) {
@@ -94,6 +95,37 @@ const server = http.createServer(async (req, res) => {
 
     try {
       await portalSyncHandler(req, res);
+    } catch (err) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+    return;
+  }
+
+  // Delegate /api/chat (Groq primary + Gemini fallback)
+  if (url.pathname === '/api/chat') {
+    wrapResponse(res);
+    if (req.method === 'POST') {
+      let bodyStr = '';
+      req.on('data', chunk => {
+        bodyStr += chunk;
+      });
+      req.on('end', async () => {
+        try {
+          req.body = JSON.parse(bodyStr || '{}');
+        } catch {
+          req.body = {};
+        }
+        try {
+          await chatHandler(req, res);
+        } catch (err) {
+          res.status(500).json({ success: false, error: err.message });
+        }
+      });
+      return;
+    }
+
+    try {
+      await chatHandler(req, res);
     } catch (err) {
       res.status(500).json({ success: false, error: err.message });
     }

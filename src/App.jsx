@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import ContactModal from './components/ContactModal';
 import WhatsAppWidget from './components/WhatsAppWidget';
+import AiChatWidget from './components/AiChatWidget';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -208,6 +209,7 @@ function MainApp() {
       </main>
 
       <Footer onOpenContact={handleOpenContact} />
+      <AiChatWidget onOpenContact={handleOpenContact} />
       <WhatsAppWidget />
       <ContactModal
         isOpen={isContactOpen}

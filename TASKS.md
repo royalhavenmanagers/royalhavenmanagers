@@ -107,8 +107,11 @@ Collect these details from the founder and send them over so we can update the s
 
 ---
 
-## Step 8: Phase 2 Future Upgrade — Floating AI Inquiry Assistant
-When you are ready for the next round of improvements:
-- Build a floating **Royal Haven AI Assistant** that answers landlord & diaspora inquiries 24/7.
-- **Model Stack**: **Groq free API** (primary, ultra-fast) with **Gemini free API** as automatic fallback.
-- **Architecture**: Server-side Vercel function (`/api/chat`) so API keys are never exposed in the browser, with basic rate limiting and strict grounding on `companyData` + `faqData` (plus instant handoff to WhatsApp or the Consultation Form for hot leads).
+## Step 8: AI Inquiry Assistant API Keys (Free Tier)
+The `/api/chat` backend is built with **Groq free API** as primary and **Gemini free API** as automatic fallback (plus a built-in grounded FAQ fallback even before keys are added).
+1. Get a free **Groq API key** at https://console.groq.com/keys
+2. Get a free **Gemini API key** at https://aistudio.google.com/apikey
+3. In Vercel -> **Settings -> Environment Variables**, add:
+   - `GROQ_API_KEY` = *(your Groq key)*
+   - `GEMINI_API_KEY` = *(your Gemini key)*
+4. Trigger a **Redeploy** in Vercel (never prefix these with `VITE_` — they stay strictly server-side).

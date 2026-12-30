@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { handleContactSubmission } from './server/apiHandler.js';
 import portalSyncHandler from './api/portal-sync.js';
+import chatHandler from './api/chat.js';
 
 function wrapResponse(res) {
   if (!res.status) {
@@ -96,6 +97,38 @@ export default defineConfig(({ mode }) => {
 
               try {
                 await portalSyncHandler(req, res);
+              } catch (err) {
+                res.status(500).json({ success: false, error: err.message });
+              }
+              return;
+            }
+
+            // 3. AI Chat Assistant endpoint (Groq primary + Gemini fallback)
+            if (urlPath === '/api/chat') {
+              wrapResponse(res);
+              if (req.method === 'POST') {
+                let bodyStr = '';
+                req.on('data', chunk => {
+                  bodyStr += chunk;
+                });
+                req.on('end', async () => {
+                  try {
+                    req.body = JSON.parse(bodyStr || '{}');
+                  } catch {
+                    req.body = {};
+                  }
+                  try {
+                    if (env.GROQ_API_KEY && !process.env.GROQ_API_KEY) process.env.GROQ_API_KEY = env.GROQ_API_KEY;
+                    if (env.GEMINI_API_KEY && !process.env.GEMINI_API_KEY) process.env.GEMINI_API_KEY = env.GEMINI_API_KEY;
+                    await chatHandler(req, res);
+                  } catch (err) {
+                    res.status(500).json({ success: false, error: err.message });
+                  }
+                });
+                return;
+              }
+              try {
+                await chatHandler(req, res);
               } catch (err) {
                 res.status(500).json({ success: false, error: err.message });
               }
