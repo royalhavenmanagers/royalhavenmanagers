@@ -134,38 +134,49 @@ async function callGroq(messages, apiKey) {
   throw lastError || new Error('All Groq models failed');
 }
 
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
+
 async function callGemini(messages, apiKey) {
   const contents = messages.map((m) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: String(m.content || '').slice(0, 500) }],
   }));
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents,
-        generationConfig: {
-          temperature: 0.35,
-          maxOutputTokens: 320,
-        },
-      }),
-      signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined,
+  let lastError = null;
+  for (const model of GEMINI_MODELS) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents,
+            generationConfig: {
+              temperature: 0.35,
+              maxOutputTokens: 420,
+            },
+          }),
+          signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined,
+        }
+      );
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => res.statusText);
+        lastError = new Error(`Gemini (${model}) ${res.status}: ${errText}`);
+        continue;
+      }
+
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (reply) return reply;
+      lastError = new Error(`Gemini (${model}) returned empty reply`);
+    } catch (err) {
+      lastError = err;
     }
-  );
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => res.statusText);
-    throw new Error(`Gemini ${res.status}: ${errText}`);
   }
-
-  const data = await res.json();
-  const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-  if (!reply) throw new Error('Gemini returned empty reply');
-  return reply;
+  throw lastError || new Error('All Gemini models failed');
 }
 
 export default async function handler(req, res) {
