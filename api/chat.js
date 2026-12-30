@@ -1,6 +1,6 @@
 // Vercel Serverless Function endpoint for /api/chat
-// Primary: Groq free API (llama-3.3-70b-versatile)
-// Fallback 1: Google Gemini free API (gemini-2.5-flash)
+// Primary: Groq free API (openai/gpt-oss-20b -> openai/gpt-oss-120b -> qwen/qwen3.8-27b)
+// Fallback 1: Google Gemini free API (gemini-3.5-flash-lite -> gemini-3.5-flash)
 // Fallback 2: Deterministic grounded FAQ answers when keys are not yet configured
 
 const ALLOWED_ORIGINS = new Set([
@@ -181,7 +181,11 @@ async function callGemini(messages, apiKey) {
 
 export default async function handler(req, res) {
   const origin = req.headers?.origin || '';
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
+  const host = req.headers?.host || '';
+  const isSameOrigin = Boolean(
+    origin && host && (origin === `https://${host}` || origin === `http://${host}`)
+  );
+  if (origin && (ALLOWED_ORIGINS.has(origin) || isSameOrigin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }

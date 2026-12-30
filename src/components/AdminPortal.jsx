@@ -213,13 +213,8 @@ export default function AdminPortal({ onReturnHome }) {
         }
       }
 
-      const authStatus = blogStore.isAuthenticated();
       if (mounted) {
-        setIsAuth(authStatus);
-        if (authStatus) {
-          loadData();
-          portalStore.syncWithCloud();
-        }
+        setIsAuth(false);
       }
     }
 
@@ -232,13 +227,15 @@ export default function AdminPortal({ onReturnHome }) {
           setIsRecoveryMode(true);
           setIsAuth(false);
           setAuthInfo('Enter a new password for your Royal Haven staff account below.');
+        } else if (event === 'SIGNED_OUT' && mounted) {
+          setIsAuth(false);
         }
       });
       authSub = data?.subscription;
     }
 
     const handleSyncUpdate = () => {
-      if (isAuth || blogStore.isAuthenticated()) {
+      if (mounted) {
         loadData();
       }
     };
@@ -1204,7 +1201,11 @@ export default function AdminPortal({ onReturnHome }) {
     } catch {
       // no-op
     }
-    blogStore.logout();
+    try {
+      localStorage.removeItem('royalhaven_admin_auth');
+    } catch {
+      // no-op
+    }
     setIsAuth(false);
   };
 

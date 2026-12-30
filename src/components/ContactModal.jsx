@@ -92,13 +92,16 @@ export default function ContactModal({ isOpen, onClose, initialData = null }) {
         const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
         const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
         if (SUPABASE_URL && SUPABASE_KEY) {
+          const sbHeaders = {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_KEY
+          };
+          if (typeof SUPABASE_KEY === 'string' && SUPABASE_KEY.split('.').length === 3) {
+            sbHeaders.Authorization = `Bearer ${SUPABASE_KEY}`;
+          }
           const sbRes = await fetch(`${SUPABASE_URL}/rest/v1/inquiries`, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              apikey: SUPABASE_KEY,
-              Authorization: `Bearer ${SUPABASE_KEY}`
-            },
+            headers: sbHeaders,
             body: JSON.stringify({
               name: formData.fullName,
               phone: formData.phone,

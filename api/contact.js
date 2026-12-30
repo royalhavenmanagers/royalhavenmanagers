@@ -1,18 +1,32 @@
 // Vercel Serverless Function endpoint for /api/contact
 import { handleContactSubmission } from '../server/apiHandler.js';
 
+const ALLOWED_ORIGINS = new Set([
+  'https://www.royalhaven.com.ng',
+  'https://royalhaven.com.ng',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4173',
+  'http://localhost:5000',
+]);
+
 export default async function handler(req, res) {
-  // Set CORS headers
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
+  const origin = req.headers?.origin || '';
+  const host = req.headers?.host || '';
+  const isSameOrigin = Boolean(
+    origin && host && (origin === `https://${host}` || origin === `http://${host}`)
   );
 
+  if (origin && (ALLOWED_ORIGINS.has(origin) || isSameOrigin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+  res.setHeader('Cache-Control', 'no-store');
+
   if (req.method === 'OPTIONS') {
-    res.status(200).end();
+    res.status(204).end();
     return;
   }
 

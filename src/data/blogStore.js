@@ -84,52 +84,6 @@ Professional estate surveying gives investors and property owners total confiden
 ];
 
 const STORAGE_KEY = "royalhaven_blog_posts";
-const AUTH_KEY = "royalhaven_admin_auth";
-const ADMIN_PASSWORD_KEY = "royalhaven_admin_password";
-const ADMIN_PASSWORD_HASH_KEY = "royalhaven_admin_password_hash";
-const ENV_ADMIN_PASSWORD = (import.meta.env.VITE_ADMIN_PASSWORD || "").trim();
-
-function hashAdminSecret(secret) {
-  const input = `rh-admin-v1:${secret}`;
-  let h1 = 0x811c9dc5;
-  let h2 = 0x01000193;
-  for (let i = 0; i < input.length; i += 1) {
-    const ch = input.charCodeAt(i);
-    h1 ^= ch;
-    h1 = Math.imul(h1, 0x01000193);
-    h2 ^= ch + i;
-    h2 = Math.imul(h2, 0x85ebca6b);
-  }
-  return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
-}
-
-function verifyAdminPassword(candidate) {
-  const normalized = (candidate || "").trim();
-  if (!normalized) {
-    return { configured: true, valid: false };
-  }
-
-  const storedHash = localStorage.getItem(ADMIN_PASSWORD_HASH_KEY);
-  if (storedHash) {
-    return { configured: true, valid: hashAdminSecret(normalized) === storedHash };
-  }
-
-  const legacyLocalPassword = localStorage.getItem(ADMIN_PASSWORD_KEY);
-  if (legacyLocalPassword) {
-    const valid = normalized === legacyLocalPassword.trim();
-    if (valid) {
-      localStorage.setItem(ADMIN_PASSWORD_HASH_KEY, hashAdminSecret(normalized));
-      localStorage.removeItem(ADMIN_PASSWORD_KEY);
-    }
-    return { configured: true, valid };
-  }
-
-  if (ENV_ADMIN_PASSWORD) {
-    return { configured: true, valid: normalized === ENV_ADMIN_PASSWORD };
-  }
-
-  return { configured: false, valid: false };
-}
 
 function safeSavePosts(posts) {
   try {
@@ -244,56 +198,5 @@ export const blogStore = {
       await supabaseApi.updatePost(target);
     }
     return updated;
-  },
-
-  // Auth Methods (requires VITE_ADMIN_PASSWORD or a locally saved hash; no hardcoded fallback)
-  isAuthenticated: () => {
-    return localStorage.getItem(AUTH_KEY) === "true";
-  },
-
-  hasConfiguredPassword: () => {
-    return Boolean(
-      localStorage.getItem(ADMIN_PASSWORD_HASH_KEY) ||
-      localStorage.getItem(ADMIN_PASSWORD_KEY) ||
-      ENV_ADMIN_PASSWORD
-    );
-  },
-
-  login: (password) => {
-    const result = verifyAdminPassword(password);
-    if (!result.configured) {
-      return {
-        success: false,
-        error: "Admin password is not configured. Set VITE_ADMIN_PASSWORD in your environment."
-      };
-    }
-    if (result.valid) {
-      localStorage.setItem(AUTH_KEY, "true");
-      return { success: true };
-    }
-    return { success: false, error: "Incorrect admin password. Please try again." };
-  },
-
-  changePassword: (oldPassword, newPassword) => {
-    const result = verifyAdminPassword(oldPassword);
-    if (!result.configured) {
-      return {
-        success: false,
-        error: "Admin password is not configured. Set VITE_ADMIN_PASSWORD in your environment."
-      };
-    }
-    if (!result.valid) {
-      return { success: false, error: "Current password does not match." };
-    }
-    if (!newPassword || newPassword.trim().length < 6) {
-      return { success: false, error: "New password must be at least 6 characters." };
-    }
-    localStorage.setItem(ADMIN_PASSWORD_HASH_KEY, hashAdminSecret(newPassword.trim()));
-    localStorage.removeItem(ADMIN_PASSWORD_KEY);
-    return { success: true, message: "Admin password successfully updated!" };
-  },
-
-  logout: () => {
-    localStorage.removeItem(AUTH_KEY);
   }
 };

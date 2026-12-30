@@ -44,12 +44,16 @@ async function fetchArticleFromSupabase(targetSlug) {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
   try {
     const encoded = encodeURIComponent(targetSlug);
+    const sbHeaders = {
+      'apikey': SUPABASE_ANON_KEY,
+      'Accept': 'application/json'
+    };
+    if (typeof SUPABASE_ANON_KEY === 'string' && SUPABASE_ANON_KEY.split('.').length === 3) {
+      sbHeaders['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
+    }
+
     const res = await fetch(`${SUPABASE_URL}/rest/v1/posts?or=(slug.eq.${encoded},id.eq.${encoded})&limit=1`, {
-      headers: {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-        'Accept': 'application/json'
-      },
+      headers: sbHeaders,
       signal: AbortSignal.timeout ? AbortSignal.timeout(3000) : undefined
     });
 
