@@ -46,24 +46,24 @@ export default function PropertySlider({ onOpenContact }) {
   // Empty-state onboarding showcase
   if (!properties || properties.length === 0) {
     return (
-      <section id="portfolio" className="py-20 sm:py-28 bg-white text-slate-900 relative">
+      <section id="portfolio" className="py-12 sm:py-20 bg-white text-slate-900 relative">
         <div id="properties" className="absolute -top-24 left-0 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-10 grid lg:grid-cols-12 gap-6 sm:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
                 Managed Properties Portfolio
               </h2>
 
-              <p className="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl [text-wrap:pretty]">
-                We are currently onboarding residential and commercial properties across Lekki Phase 1, Ikoyi, Victoria Island, Ikeja GRA, and Abeokuta into our management register.
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl [text-wrap:pretty]">
+                Onboarding residential and commercial properties across Lekki, Ikoyi, Victoria Island, Ikeja GRA, and Abeokuta.
               </p>
 
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenContact && onOpenContact({ service: 'Full Property Management' })}
-                  className="min-h-[44px] px-6 py-3 rounded-lg bg-[#8A6218] hover:bg-[#724F12] text-white font-medium text-sm sm:text-base transition-colors duration-200 inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50"
+                  className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#8A6218] hover:bg-[#724F12] text-white font-medium text-sm transition-colors duration-200 inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Onboard Your Property</span>
                   <ArrowRight className="w-4 h-4" />
@@ -71,30 +71,30 @@ export default function PropertySlider({ onOpenContact }) {
 
                 <a
                   href="#calculator"
-                  className="min-h-[44px] px-6 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 hover:border-slate-500 font-medium text-sm sm:text-base transition-colors duration-200 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50"
+                  className="min-h-[44px] px-5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 hover:border-slate-500 font-medium text-sm transition-colors duration-200 inline-flex items-center justify-center"
                 >
                   Calculate Rental Yield
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-3.5">
-              <div className="bg-white p-5 rounded-xl border border-slate-200">
-                <h3 className="font-serif text-lg font-semibold text-slate-900">90% Net Payout</h3>
-                <p className="text-sm text-slate-600 mt-1">
-                  Prompt rent remittance transferred directly to your bank account.
+            <div className="lg:col-span-5 grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3">
+              <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-sm sm:text-base font-semibold text-slate-900">90% Payout</h3>
+                <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                  Direct bank remittance.
                 </p>
               </div>
-              <div className="bg-white p-5 rounded-xl border border-slate-200">
-                <h3 className="font-serif text-lg font-semibold text-slate-900">Vetted Tenants</h3>
-                <p className="text-sm text-slate-600 mt-1">
-                  Verified identification, income records, and solvent guarantors.
+              <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-sm sm:text-base font-semibold text-slate-900">Vetted Tenants</h3>
+                <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                  ID &amp; income verified.
                 </p>
               </div>
-              <div className="bg-white p-5 rounded-xl border border-slate-200">
-                <h3 className="font-serif text-lg font-semibold text-slate-900">24/7 Owner Portal</h3>
-                <p className="text-sm text-slate-600 mt-1">
-                  Digital rent statements and dated photographic inspection reports.
+              <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-sm sm:text-base font-semibold text-slate-900">24/7 Portal</h3>
+                <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                  Statements &amp; photos.
                 </p>
               </div>
             </div>
@@ -112,13 +112,13 @@ export default function PropertySlider({ onOpenContact }) {
       : properties.filter((p) => p.propertyType?.toLowerCase() === activeCategory.toLowerCase());
 
   return (
-    <section id="portfolio" className="py-20 sm:py-28 bg-white text-slate-900 relative">
+    <section id="portfolio" className="py-12 sm:py-20 bg-white text-slate-900 relative">
       <div id="properties" className="absolute -top-24 left-0 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-slate-200 gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-5 border-b border-slate-200 gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
               Featured Properties
             </h2>
             <p className="text-slate-700 text-base sm:text-lg leading-relaxed">

@@ -11,17 +11,14 @@ export default function PartnersSection() {
   const sliderPartners = [...companyData.partners, ...companyData.partners];
 
   return (
-    <section id="partners" className="py-20 sm:py-24 bg-white text-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section id="partners" className="py-12 sm:py-16 bg-white text-slate-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* Section Header with Navigation Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight [text-wrap:balance]">
-              Companies &amp; Partners We Work With
+        <div className="flex items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight [text-wrap:balance]">
+              Partners We Work With
             </h2>
-            <p className="text-base text-slate-600 leading-relaxed">
-              Corporate institutions, developers, and service organizations collaborating with Royal Haven.
-            </p>
           </div>
 
           <div className="flex items-center gap-2 self-start md:self-end">
@@ -69,12 +66,12 @@ export default function PartnersSection() {
               768: { slidesPerView: 3, spaceBetween: 24 },
               1024: { slidesPerView: 4, spaceBetween: 24 },
             }}
-            className="partners-carousel !pb-12"
+            className="partners-carousel !pb-10"
           >
             {sliderPartners.map((partner, idx) => (
               <SwiperSlide key={idx} className="h-auto">
-                <div className="bg-slate-50 border border-slate-200 hover:border-slate-300 p-5 sm:p-6 rounded-xl flex flex-col items-center justify-between text-center gap-4 h-full transition-colors duration-200 cursor-grab active:cursor-grabbing">
-                  <div className="w-full h-28 sm:h-32 rounded-lg bg-white p-4 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+                <div className="bg-slate-50 border border-slate-200 hover:border-slate-300 p-4 sm:p-5 rounded-xl flex flex-col items-center justify-between text-center gap-3 h-full transition-colors duration-200 cursor-grab active:cursor-grabbing">
+                  <div className="w-full h-20 sm:h-28 rounded-lg bg-white p-3 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
                     {partner.logo ? (
                       <img
                         src={partner.logo}

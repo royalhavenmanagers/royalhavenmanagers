@@ -8,6 +8,7 @@ import {
   Clock,
   Wrench,
   Smartphone,
+  ChevronDown,
 } from 'lucide-react';
 
 // Currency presets with realistic default rent per unit
@@ -23,6 +24,7 @@ export default function LandlordCalculator({ onOpenContact }) {
   const [units, setUnits] = useState(4);
   const [rentPerUnit, setRentPerUnit] = useState(CURRENCIES[0].defaultRent);
   const [activeTab, setActiveTab] = useState('comparison'); // 'comparison' | 'breakdown'
+  const [showMobileComparison, setShowMobileComparison] = useState(false);
 
   const handleCurrencyChange = (newCurr) => {
     setCurrency(newCurr);
@@ -97,16 +99,16 @@ export default function LandlordCalculator({ onOpenContact }) {
   ];
 
   return (
-    <section id="calculator" className="py-20 sm:py-28 bg-slate-50 text-slate-900">
+    <section id="calculator" className="py-12 sm:py-20 bg-slate-50 text-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Header + Currency Selector */}
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10">
-          <div className="lg:col-span-7 space-y-3">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
+        <div className="grid lg:grid-cols-12 gap-4 lg:gap-10 items-end mb-6 sm:mb-8">
+          <div className="lg:col-span-7 space-y-2">
+            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
               Calculate Your Rental Payout
             </h2>
-            <p className="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl [text-wrap:pretty]">
-              Estimate the exact annual and monthly rental income remitted to your account under our flat 10% management fee.
+            <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl [text-wrap:pretty]">
+              Estimate your 90% net annual and monthly rental income under our flat 10% management fee.
             </p>
           </div>
 
@@ -140,10 +142,10 @@ export default function LandlordCalculator({ onOpenContact }) {
           </div>
         </div>
 
-        {/* Quick Property Presets */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-8">
-          <span className="text-sm font-medium text-slate-600 mr-1">
-            Quick presets:
+        {/* Quick Property Presets (single horizontal scroll row on mobile) */}
+        <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          <span className="text-xs sm:text-sm font-medium text-slate-600 mr-1 shrink-0">
+            Presets:
           </span>
           {quickPresets.map((preset, idx) => {
             const isSelected = units === preset.units && rentPerUnit === preset.rent;
@@ -152,7 +154,7 @@ export default function LandlordCalculator({ onOpenContact }) {
                 key={idx}
                 type="button"
                 onClick={() => handleApplyPreset(preset)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 ${
+                className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 ${
                   isSelected
                     ? 'bg-[#8A6218] border-[#8A6218] text-white'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400 hover:text-slate-900'
@@ -346,8 +348,25 @@ export default function LandlordCalculator({ onOpenContact }) {
           </div>
         </div>
 
+        {/* Mobile Toggle for Comparison & Fee Breakdown */}
+        <div className="mt-5 sm:hidden">
+          <button
+            type="button"
+            aria-expanded={showMobileComparison}
+            onClick={() => setShowMobileComparison((prev) => !prev)}
+            className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-sm font-medium flex items-center justify-between cursor-pointer"
+          >
+            <span>Compare managing yourself vs. Royal Haven</span>
+            <ChevronDown
+              className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                showMobileComparison ? 'rotate-180 text-[#8A6218]' : ''
+              }`}
+            />
+          </button>
+        </div>
+
         {/* Comparison & Fee Breakdown Panel */}
-        <div className="mt-8 bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+        <div className={`${showMobileComparison ? 'block mt-3' : 'hidden'} sm:block sm:mt-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-8`}>
           <div
             role="tablist"
             aria-label="Management comparison and fee details"

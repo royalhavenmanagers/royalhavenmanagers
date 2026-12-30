@@ -10,41 +10,41 @@ export default function Hero({ onOpenContact }) {
   return (
     <section
       id="home"
-      className="bg-white pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28"
+      className="bg-white pt-8 pb-12 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Left column: Editorial copy & actions */}
-          <div className="lg:col-span-7 space-y-8">
-            <div className="space-y-5">
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium text-slate-900 tracking-tight leading-[1.06]">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+            <div className="space-y-3.5 sm:space-y-5">
+              <h1 className="font-serif text-[2rem] sm:text-5xl lg:text-[3.5rem] font-medium text-slate-900 tracking-tight leading-[1.08]">
                 Reliable rental income and{' '}
                 <em className="italic font-normal text-brass">verifiable</em>{' '}
                 care for your Nigerian property.
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-[56ch]">
-                Royal Haven Realty &amp; Property Managers Ltd. oversees residential and commercial properties across Lagos and Ogun State. Landlords receive 90% net rent remitted within 48 hours of collection, documented tenant screening, and photo-verified inspection reports.
+              <p className="text-sm sm:text-lg text-slate-700 leading-relaxed max-w-[54ch]">
+                90% net rent remitted within 48 hours, vetted tenants, and photo-verified inspections across Lagos and Ogun State.
               </p>
             </div>
 
             {/* Primary & secondary actions */}
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 text-sm font-medium rounded-lg text-white bg-brass hover:bg-brass-hover transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 text-sm font-medium rounded-lg text-white bg-brass hover:bg-brass-hover transition-colors cursor-pointer"
                 >
                   <span>Schedule a consultation</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
 
                 <a
-                  href="#services"
-                  className="inline-flex items-center justify-center min-h-[48px] px-7 py-3.5 text-sm font-medium rounded-lg text-slate-900 bg-white border border-slate-300 hover:border-slate-900 transition-colors"
+                  href="#calculator"
+                  className="inline-flex items-center justify-center min-h-[46px] px-6 py-3 text-sm font-medium rounded-lg text-slate-900 bg-white border border-slate-300 hover:border-slate-900 transition-colors"
                 >
-                  Explore services
+                  Calculate rental income
                 </a>
               </div>
 
@@ -52,7 +52,7 @@ export default function Hero({ onOpenContact }) {
                 <a
                   href={companyData.brochureUrl || '/royal-haven-company-profile.pdf'}
                   download
-                  className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-slate-700 hover:text-brass transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[40px] text-xs sm:text-sm font-medium text-slate-700 hover:text-brass transition-colors"
                 >
                   <Download className="w-4 h-4 text-slate-500" aria-hidden="true" />
                   <span>Download company profile (PDF)</span>
@@ -61,22 +61,22 @@ export default function Hero({ onOpenContact }) {
             </div>
 
             {/* Factual management terms ledger */}
-            <dl className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 max-w-xl">
+            <dl className="grid grid-cols-3 gap-4 sm:gap-6 pt-5 sm:pt-7 border-t border-slate-200 max-w-xl">
               <div>
-                <dt className="text-xs text-slate-600 font-medium">Net remittance</dt>
-                <dd className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining">
+                <dt className="text-[11px] sm:text-xs text-slate-600 font-medium">Net remittance</dt>
+                <dd className="mt-0.5 font-serif text-xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining">
                   90%
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-600 font-medium">Payout window</dt>
-                <dd className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining">
+                <dt className="text-[11px] sm:text-xs text-slate-600 font-medium">Payout window</dt>
+                <dd className="mt-0.5 font-serif text-xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining whitespace-nowrap">
                   24–48 hrs
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-600 font-medium">Management fee</dt>
-                <dd className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining">
+                <dt className="text-[11px] sm:text-xs text-slate-600 font-medium">Management fee</dt>
+                <dd className="mt-0.5 font-serif text-xl sm:text-3xl font-medium text-slate-900 tabular-nums-lining whitespace-nowrap">
                   10% flat
                 </dd>
               </div>
@@ -86,7 +86,7 @@ export default function Hero({ onOpenContact }) {
           {/* Right column: Full-bleed framed architectural photograph */}
           <div className="lg:col-span-5">
             <figure>
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 aspect-[4/3] lg:aspect-[4/5]">
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 aspect-[16/10] lg:aspect-[4/5]">
                 <img
                   src="/images/hero-property.jpg"
                   alt="Managed residential property under Royal Haven stewardship in Lagos"
@@ -95,7 +95,7 @@ export default function Hero({ onOpenContact }) {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <figcaption className="mt-3 text-xs text-slate-600 leading-relaxed">
+              <figcaption className="mt-2.5 text-xs text-slate-600 leading-relaxed">
                 Active residential and commercial management across {primaryCorridor}.
               </figcaption>
             </figure>

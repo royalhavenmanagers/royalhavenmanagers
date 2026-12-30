@@ -261,22 +261,22 @@ export default function BlogSection({ onOpenContact }) {
   };
 
   return (
-    <section id="blog" className="py-20 sm:py-28 bg-slate-50 text-slate-900">
+    <section id="blog" className="py-12 sm:py-20 bg-slate-50 text-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl space-y-4 mb-10 sm:mb-12">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight [text-wrap:balance]">
-            Royal Haven Journal &amp; Insights
+        <div className="max-w-2xl space-y-2 mb-6 sm:mb-10">
+          <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight [text-wrap:balance]">
+            Journal &amp; Insights
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed [text-wrap:pretty]">
-            Articles, market notes, and practical guidance on property management, tenant vetting, and asset protection across Nigeria.
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed [text-wrap:pretty]">
+            Practical guidance on property management, tenant vetting, and asset protection across Nigeria.
           </p>
         </div>
 
         {/* Search & Category Filter Toolbar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 bg-white p-4 sm:p-5 rounded-xl border border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6 bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200">
           {/* Categories */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {categories.map((cat) => (
               <button
                 key={cat}

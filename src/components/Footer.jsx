@@ -41,23 +41,18 @@ export default function Footer({ onOpenContact }) {
   return (
     <footer
       id="contact"
-      className="bg-slate-900 border-t border-slate-800 pt-20 pb-12 text-slate-300 text-sm"
+      className="bg-slate-900 border-t border-slate-800 pt-12 pb-10 sm:pt-16 sm:pb-12 text-slate-300 text-sm"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
         {/* Operational coverage & map block */}
-        <div className="bg-navy-900 border border-slate-800 rounded-xl p-6 sm:p-10">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <div className="space-y-2">
-                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-50 tracking-tight">
-                  Operational hub &amp; coverage
-                </h2>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  Direct on-ground inspections, tenant vetting, and facility oversight across our primary Lagos and Ogun corridors.
-                </p>
-              </div>
+        <div className="bg-navy-900 border border-slate-800 rounded-xl p-5 sm:p-8">
+          <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <h2 className="font-serif text-xl sm:text-3xl font-medium text-slate-50 tracking-tight">
+                Operational hub &amp; coverage
+              </h2>
 
-              <dl className="space-y-4 text-sm">
+              <dl className="space-y-3 text-xs sm:text-sm">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true" />
                   <div>
@@ -104,7 +99,7 @@ export default function Footer({ onOpenContact }) {
               </div>
             </div>
 
-            <div className="lg:col-span-7 h-72 sm:h-80 lg:h-96 w-full rounded-lg overflow-hidden border border-slate-700 bg-slate-800">
+            <div className="lg:col-span-7 h-48 sm:h-72 lg:h-80 w-full rounded-lg overflow-hidden border border-slate-700 bg-slate-800">
               <iframe
                 title="Royal Haven management coverage map"
                 src={mapEmbedUrl}
@@ -121,9 +116,9 @@ export default function Footer({ onOpenContact }) {
         </div>
 
         {/* Main footer columns */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
           {/* Brand & social channels */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="col-span-2 lg:col-span-4 space-y-4">
             <a href="#home" className="inline-flex items-center gap-3">
               <img
                 src="/images/logo-emblem.jpg"
@@ -200,7 +195,7 @@ export default function Footer({ onOpenContact }) {
           </div>
 
           {/* Navigation links */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-1 lg:col-span-3 space-y-3">
             <h3 className="font-serif text-base font-medium text-slate-50">
               Navigation
             </h3>
@@ -219,7 +214,7 @@ export default function Footer({ onOpenContact }) {
           </div>
 
           {/* Client resources */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-1 lg:col-span-2 space-y-3">
             <h3 className="font-serif text-base font-medium text-slate-50">
               Client access
             </h3>
@@ -256,7 +251,7 @@ export default function Footer({ onOpenContact }) {
           </div>
 
           {/* Contact details */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-3 space-y-3">
             <h3 className="font-serif text-base font-medium text-slate-50">
               Direct contact
             </h3>
