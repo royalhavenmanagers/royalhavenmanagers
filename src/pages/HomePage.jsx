@@ -141,30 +141,30 @@ export default function HomePage({ onOpenContact }) {
             <a
               href="/calculator"
               onClick={(e) => handleLink(e, '/calculator')}
-              className="w-full md:w-auto min-h-[48px] px-7 py-3 rounded-full bg-[#8A6218] hover:bg-[#724F12] text-white text-[15px] font-medium apple-press inline-flex items-center justify-center gap-2 shrink-0 shadow-[0_6px_20px_rgba(138,98,24,0.35)]"
+              className="w-full md:w-auto min-h-[48px] px-7 py-3 rounded-full liquid-glass-brass text-white text-[15px] font-medium inline-flex items-center justify-center gap-2 shrink-0"
             >
               <span>Open Income Calculator</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
 
-          {/* Local SEO Coverage Strip: Lagos, Ogun State & Diaspora */}
+          {/* Local & Nationwide Coverage Strip */}
           <div className="mt-6 grid sm:grid-cols-3 gap-3 sm:gap-4">
             {[
               {
                 href: '/property-management-lagos',
-                title: 'Lagos Property Managers',
+                title: 'Lagos Hub',
                 desc: 'Lekki, Ikoyi, VI, Ikeja GRA, Magodo & Ajah',
               },
               {
                 href: '/property-management-ogun',
-                title: 'Ogun State Managers',
+                title: 'Ogun State Hub',
                 desc: 'Abeokuta, Arepo, Mowe, Ibafo, Sagamu & Ota',
               },
               {
                 href: '/diaspora-landlords',
-                title: 'Diaspora Landlords',
-                desc: 'UK, USA & Canada remote stewardship + 24/7 Portal',
+                title: 'Nationwide & Diaspora',
+                desc: 'Nigeria-wide advisory & UK/US/Canada remote portal',
               },
             ].map((loc) => (
               <a
@@ -219,7 +219,7 @@ export default function HomePage({ onOpenContact }) {
             <a
               href="/about"
               onClick={(e) => handleLink(e, '/about')}
-              className="w-full md:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-[#F5F5F7] hover:bg-slate-200/80 border border-black/[0.06] text-[#1D1D1F] text-sm font-medium apple-press inline-flex items-center justify-center gap-2 shrink-0"
+              className="w-full md:w-auto min-h-[44px] px-6 py-2.5 rounded-full liquid-glass-btn text-[#1D1D1F] text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0"
             >
               <span>About Royal Haven</span>
               <ArrowRight className="w-4 h-4" />

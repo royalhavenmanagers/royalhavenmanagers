@@ -54,17 +54,17 @@ export default function Hero({ onOpenContact }) {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-[54ch] [text-wrap:pretty]">
-                90% net rent remitted within 48 hours, vetted tenants, and photo-verified inspections across Lagos and Ogun State.
+                90% net rent remitted within 48 hours, vetted tenants, and photo-verified inspections for property owners across Nigeria.
               </p>
             </div>
 
-            {/* Primary & secondary actions */}
+            {/* Primary & secondary Apple Liquid Glass actions */}
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 text-[15px] font-medium rounded-full text-white bg-brass hover:bg-brass-hover apple-press shadow-[0_6px_20px_rgba(138,98,24,0.22)] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 text-[15px] font-medium rounded-full text-white liquid-glass-brass cursor-pointer"
                 >
                   <span>Schedule a consultation</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -76,7 +76,7 @@ export default function Hero({ onOpenContact }) {
                     e.preventDefault();
                     navigateTo('/calculator');
                   }}
-                  className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 text-[15px] font-medium rounded-full text-[#1D1D1F] bg-[#F5F5F7] hover:bg-slate-200/80 border border-black/[0.06] apple-press"
+                  className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 text-[15px] font-medium rounded-full text-[#1D1D1F] liquid-glass-btn"
                 >
                   Calculate rental income
                 </a>
@@ -94,8 +94,8 @@ export default function Hero({ onOpenContact }) {
               </div>
             </div>
 
-            {/* Unified Apple-grade management terms panel */}
-            <dl className="grid grid-cols-3 divide-x divide-black/[0.07] apple-panel py-4 px-2 sm:py-5 sm:px-4 max-w-xl">
+            {/* Apple Liquid Glass management terms dock (refracts animated Hero mesh behind it) */}
+            <dl className="grid grid-cols-3 divide-x divide-black/[0.08] liquid-glass-dock py-4 px-2 sm:py-5 sm:px-4 max-w-xl">
               <div className="px-2 sm:px-4">
                 <dt className="text-xs sm:text-sm text-slate-600 font-semibold">Net remittance</dt>
                 <dd className="mt-1 font-serif text-2xl sm:text-[2rem] font-bold text-[#8A6218] tabular-nums-lining leading-none">
@@ -135,7 +135,7 @@ export default function Hero({ onOpenContact }) {
                 />
               </div>
               <figcaption className="mt-3 text-sm text-slate-600 leading-relaxed">
-                Active residential and commercial management across {primaryCorridor}.
+                Nationwide Nigerian property stewardship — with core hubs in Lagos, Ogun State, and diaspora client support.
               </figcaption>
             </figure>
           </motion.div>

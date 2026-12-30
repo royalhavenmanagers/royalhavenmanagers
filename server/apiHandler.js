@@ -206,7 +206,7 @@ export async function handleContactSubmission(body, env = process.env) {
       console.error('Resend network error:', err);
       emailError = err.message;
     }
-  } 
+  }
   // Fallback: Dispatch via Brevo REST API
   else if (brevoApiKey && !brevoApiKey.includes('your_')) {
     try {
