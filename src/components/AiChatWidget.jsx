@@ -255,12 +255,12 @@ export default function AiChatWidget({ onOpenContact }) {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? 'Close Royal Haven Assistant' : 'Open Royal Haven AI Assistant'}
         aria-expanded={isOpen}
-        className="fixed bottom-[86px] right-6 z-50 inline-flex items-center justify-center gap-2 min-h-[52px] min-w-[52px] px-4 py-3 rounded-full bg-[#0F172A]/92 hover:bg-[#0F172A] backdrop-blur-xl text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_24px_rgba(15,23,42,0.28)] apple-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2"
+        className="fixed bottom-[86px] right-6 z-50 inline-flex items-center justify-center gap-2.5 w-[52px] h-[52px] sm:w-auto sm:h-auto sm:min-h-[52px] sm:px-4 sm:py-3 rounded-full bg-[#0F172A]/92 hover:bg-[#0F172A] backdrop-blur-xl text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_24px_rgba(15,23,42,0.28)] apple-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2"
       >
         {isOpen ? (
-          <X className="w-5 h-5 text-[#E5C17B] shrink-0" aria-hidden="true" />
+          <X className="w-6 h-6 text-[#E5C17B] shrink-0" aria-hidden="true" />
         ) : (
-          <Bot className="w-5 h-5 text-[#E5C17B] shrink-0" aria-hidden="true" />
+          <Bot className="w-7 h-7 sm:w-6 sm:h-6 text-[#E5C17B] shrink-0" strokeWidth={2.1} aria-hidden="true" />
         )}
         <span className="hidden sm:inline text-[15px] font-medium">
           {isOpen ? 'Close chat' : 'Ask Royal Haven'}

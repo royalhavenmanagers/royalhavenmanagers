@@ -10,10 +10,10 @@ export default function WhatsAppWidget() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Message Royal Haven on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 inline-flex items-center justify-center gap-2 min-h-[52px] min-w-[52px] px-4 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white shadow-[0_4px_16px_rgba(0,0,0,0.14),0_18px_40px_rgba(0,0,0,0.16)] apple-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2"
+      className="fixed bottom-6 right-6 z-50 inline-flex items-center justify-center gap-2.5 w-[52px] h-[52px] sm:w-auto sm:h-auto sm:min-h-[52px] sm:px-4 sm:py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white shadow-[0_4px_16px_rgba(0,0,0,0.14),0_18px_40px_rgba(0,0,0,0.16)] apple-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2"
     >
       <svg
-        className="w-6 h-6 shrink-0 fill-current"
+        className="w-7 h-7 sm:w-6 sm:h-6 shrink-0 fill-current"
         viewBox="0 0 24 24"
         aria-hidden="true"
       >
