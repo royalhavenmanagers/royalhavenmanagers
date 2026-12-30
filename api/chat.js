@@ -90,37 +90,48 @@ function getLocalFallbackReply(userText) {
   return 'Royal Haven provides hands-free property management across Nigeria (with hubs in Lagos & Ogun State): 90% net rent remitted in 24–48 hours, vetted tenants, photo-verified inspections, and a 24/7 Owner Portal under a flat 10% fee. Would you like to book a consultation or chat directly with our team on WhatsApp (+234 815 378 5297)?';
 }
 
+const GROQ_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'qwen/qwen3.8-27b'];
+
 async function callGroq(messages, apiKey) {
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',
-      temperature: 0.35,
-      max_tokens: 320,
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        ...messages.map((m) => ({
-          role: m.role === 'assistant' ? 'assistant' : 'user',
-          content: String(m.content || '').slice(0, 500),
-        })),
-      ],
-    }),
-    signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined,
-  });
+  let lastError = null;
+  for (const model of GROQ_MODELS) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.35,
+          max_tokens: 600,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            ...messages.map((m) => ({
+              role: m.role === 'assistant' ? 'assistant' : 'user',
+              content: String(m.content || '').slice(0, 500),
+            })),
+          ],
+        }),
+        signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined,
+      });
 
-  if (!res.ok) {
-    const errText = await res.text().catch(() => res.statusText);
-    throw new Error(`Groq ${res.status}: ${errText}`);
+      if (!res.ok) {
+        const errText = await res.text().catch(() => res.statusText);
+        lastError = new Error(`Groq (${model}) ${res.status}: ${errText}`);
+        continue;
+      }
+
+      const data = await res.json();
+      const reply = data?.choices?.[0]?.message?.content?.trim();
+      if (reply) return reply;
+      lastError = new Error(`Groq (${model}) returned empty reply`);
+    } catch (err) {
+      lastError = err;
+    }
   }
-
-  const data = await res.json();
-  const reply = data?.choices?.[0]?.message?.content?.trim();
-  if (!reply) throw new Error('Groq returned empty reply');
-  return reply;
+  throw lastError || new Error('All Groq models failed');
 }
 
 async function callGemini(messages, apiKey) {
