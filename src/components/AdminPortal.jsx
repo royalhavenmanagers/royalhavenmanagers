@@ -16,9 +16,11 @@ import { useAuth } from '../context/AuthContext';
 
 export default function AdminPortal({ onReturnHome }) {
   const [isAuth, setIsAuth] = useState(false);
+  const [adminEmail, setAdminEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showAdminPassword, setShowAdminPassword] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
 
   // Primary navigation: 'articles', 'properties', 'inquiries', 'remittances', 'maintenance', 'vault', 'inspections', 'owners', 'traffic', 'security'
   const [activeModule, setActiveModule] = useState('articles');
@@ -183,15 +185,45 @@ export default function AdminPortal({ onReturnHome }) {
   const [trafficStats, setTrafficStats] = useState(null);
 
   useEffect(() => {
-    const authStatus = blogStore.isAuthenticated();
-    setIsAuth(authStatus);
-    if (authStatus) {
-      loadData();
-      portalStore.syncWithCloud();
+    let mounted = true;
+    const STAFF_ROLES = ['super_admin', 'property_manager', 'accountant', 'maintenance_staff'];
+
+    async function checkAdminSession() {
+      if (supabase) {
+        try {
+          const session = await authApi.getCurrentSession();
+          if (session?.user) {
+            const { data: prof } = await supabase
+              .from('profiles')
+              .select('role')
+              .eq('id', session.user.id)
+              .single();
+            if (prof && STAFF_ROLES.includes(prof.role) && mounted) {
+              setIsAuth(true);
+              loadData();
+              portalStore.syncWithCloud();
+              return;
+            }
+          }
+        } catch {
+          // Fall through to local session check
+        }
+      }
+
+      const authStatus = blogStore.isAuthenticated();
+      if (mounted) {
+        setIsAuth(authStatus);
+        if (authStatus) {
+          loadData();
+          portalStore.syncWithCloud();
+        }
+      }
     }
 
+    checkAdminSession();
+
     const handleSyncUpdate = () => {
-      if (blogStore.isAuthenticated()) {
+      if (isAuth || blogStore.isAuthenticated()) {
         loadData();
       }
     };
@@ -200,6 +232,7 @@ export default function AdminPortal({ onReturnHome }) {
     window.addEventListener('storage', handleSyncUpdate);
 
     return () => {
+      mounted = false;
       window.removeEventListener('portalStoreUpdated', handleSyncUpdate);
       window.removeEventListener('storage', handleSyncUpdate);
     };
@@ -1026,19 +1059,61 @@ export default function AdminPortal({ onReturnHome }) {
     setTimeout(() => setNotification(''), 4000);
   };
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setAuthError('');
+    setAuthLoading(true);
+
+    const STAFF_ROLES = ['super_admin', 'property_manager', 'accountant', 'maintenance_staff'];
+
+    // Primary: Supabase Auth for staff accounts (provides JWT for RLS & /api/portal-sync)
+    if (adminEmail.trim() && supabase) {
+      try {
+        const data = await authApi.signIn(adminEmail.trim().toLowerCase(), password);
+        if (data?.user) {
+          const { data: prof, error: profErr } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', data.user.id)
+            .single();
+
+          if (profErr || !prof || !STAFF_ROLES.includes(prof.role)) {
+            await authApi.signOut();
+            setAuthError('This account does not have staff privileges in public.profiles.');
+            setAuthLoading(false);
+            return;
+          }
+
+          setIsAuth(true);
+          loadData();
+          portalStore.syncWithCloud();
+          setAuthLoading(false);
+          return;
+        }
+      } catch (err) {
+        setAuthError(err.message || 'Invalid staff email or password.');
+        setAuthLoading(false);
+        return;
+      }
+    }
+
+    // Secondary: Local env password fallback (only when staff email is omitted)
     const res = blogStore.login(password);
     if (res.success) {
       setIsAuth(true);
       loadData();
     } else {
-      setAuthError(res.error || 'Invalid password');
+      setAuthError(res.error || 'Enter your staff email and password to sign in.');
     }
+    setAuthLoading(false);
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await authApi.signOut();
+    } catch {
+      // no-op
+    }
     blogStore.logout();
     setIsAuth(false);
   };
@@ -1261,25 +1336,42 @@ export default function AdminPortal({ onReturnHome }) {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-1.5">
-                Admin Password
+              <label htmlFor="admin-email" className="block text-xs font-semibold text-slate-800 mb-1.5">
+                Staff Email (Supabase Auth)
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                value={adminEmail}
+                onChange={(e) => setAdminEmail(e.target.value)}
+                placeholder="staff@royalhaven.com.ng"
+                autoComplete="email"
+                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-[#8A6218] transition-colors"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-800 mb-1.5">
+                Password
               </label>
               <div className="relative">
                 <input
+                  id="admin-password"
                   type={showAdminPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter admin password"
+                  placeholder="Enter password"
+                  autoComplete="current-password"
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck="false"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-4 pr-11 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-gold-500 transition-colors"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-4 pr-11 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-[#8A6218] transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowAdminPassword(!showAdminPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-amber-600 p-1 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#8A6218] p-1 transition-colors"
                   aria-label={showAdminPassword ? "Hide password" : "Show password"}
                 >
                   {showAdminPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1289,9 +1381,10 @@ export default function AdminPortal({ onReturnHome }) {
 
             <button
               type="submit"
-              className="w-full py-3.5 text-xs uppercase tracking-widest font-bold rounded-xl text-slate-950 bg-gold-gradient hover:brightness-110 shadow-md transition-all cursor-pointer"
+              disabled={authLoading}
+              className="w-full min-h-[44px] py-3 text-sm font-semibold rounded-lg text-white bg-[#8A6218] hover:bg-[#724F12] disabled:opacity-60 transition-colors cursor-pointer"
             >
-              Access Admin Dashboard
+              {authLoading ? 'Signing in...' : 'Sign in to Admin Dashboard'}
             </button>
           </form>
 
@@ -1321,7 +1414,7 @@ export default function AdminPortal({ onReturnHome }) {
           <div className="flex items-center space-x-3">
             <img src="/images/logo-emblem.jpg" alt="Logo" className="h-10 w-auto rounded-lg" />
             <div>
-              <h1 className="font-serif text-lg font-bold text-gold-gradient">ROYAL HAVEN ADMIN PORTAL</h1>
+              <h1 className="font-serif text-lg font-bold text-[#E2BD6B]">ROYAL HAVEN ADMIN PORTAL</h1>
               <p className="text-[10px] text-slate-400">Content, Properties &amp; Platform Controls</p>
             </div>
           </div>
@@ -1509,7 +1602,7 @@ export default function AdminPortal({ onReturnHome }) {
             onClick={() => setActiveModule('traffic')}
             className="text-left flex items-center space-x-3 p-3 rounded-xl bg-amber-50 border border-amber-200/80 hover:bg-amber-100/70 transition-all cursor-pointer group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gold-gradient flex items-center justify-center text-slate-950 font-bold shadow-sm shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#8A6218] text-white flex items-center justify-center text-slate-950 font-bold shadow-sm shrink-0">
               <Eye className="w-5 h-5" />
             </div>
             <div>
@@ -1566,7 +1659,7 @@ export default function AdminPortal({ onReturnHome }) {
                   </div>
                   <button
                     onClick={handleStartCreateArticle}
-                    className="px-4 py-2 bg-gold-gradient text-slate-950 text-xs font-bold uppercase rounded-xl shadow-sm hover:brightness-105 flex items-center space-x-1"
+                    className="px-4 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] text-xs font-bold uppercase rounded-xl shadow-sm hover:brightness-105 flex items-center space-x-1"
                   >
                     <Plus className="w-4 h-4" />
                     <span>New Article</span>
@@ -1799,7 +1892,7 @@ export default function AdminPortal({ onReturnHome }) {
                     </button>
                     <button
                       type="submit"
-                      className="px-7 py-3 text-xs uppercase tracking-widest font-bold text-slate-950 bg-gold-gradient rounded-xl hover:brightness-110 shadow-sm flex items-center space-x-1.5"
+                      className="px-7 py-3 text-xs uppercase tracking-widest font-bold text-white bg-[#8A6218] hover:bg-[#724F12] rounded-xl hover:brightness-110 shadow-sm flex items-center space-x-1.5"
                     >
                       <Save className="w-4 h-4" />
                       <span>{editingArticleId ? 'Save Changes' : 'Publish Article'}</span>
@@ -1825,7 +1918,7 @@ export default function AdminPortal({ onReturnHome }) {
                   </div>
                   <button
                     onClick={handleStartCreateProperty}
-                    className="px-4 py-2 bg-gold-gradient text-slate-950 text-xs font-bold uppercase rounded-xl shadow-sm hover:brightness-105 flex items-center space-x-1"
+                    className="px-4 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] text-xs font-bold uppercase rounded-xl shadow-sm hover:brightness-105 flex items-center space-x-1"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add New Property</span>
@@ -2135,7 +2228,7 @@ export default function AdminPortal({ onReturnHome }) {
                     </button>
                     <button
                       type="submit"
-                      className="px-7 py-3 text-xs uppercase tracking-widest font-bold text-slate-950 bg-gold-gradient rounded-xl hover:brightness-110 shadow-sm flex items-center space-x-1.5"
+                      className="px-7 py-3 text-xs uppercase tracking-widest font-bold text-white bg-[#8A6218] hover:bg-[#724F12] rounded-xl hover:brightness-110 shadow-sm flex items-center space-x-1.5"
                     >
                       <Save className="w-4 h-4" />
                       <span>{editingPropertyId ? 'Update Property' : 'Publish Property Listing'}</span>
@@ -2216,7 +2309,7 @@ export default function AdminPortal({ onReturnHome }) {
 
               <button
                 type="submit"
-                className="w-full py-3.5 text-xs uppercase tracking-widest font-bold text-slate-950 bg-gold-gradient rounded-xl hover:brightness-110 shadow-sm transition-all cursor-pointer"
+                className="w-full py-3.5 text-xs uppercase tracking-widest font-bold text-white bg-[#8A6218] hover:bg-[#724F12] rounded-xl hover:brightness-110 shadow-sm transition-all cursor-pointer"
               >
                 Update Password
               </button>
@@ -2333,7 +2426,7 @@ export default function AdminPortal({ onReturnHome }) {
 
               <button
                 onClick={() => setShowAddRemittanceModal(true)}
-                className="px-4 py-2 bg-gold-gradient text-slate-950 text-xs font-bold uppercase rounded-xl shadow-sm hover:brightness-105 flex items-center space-x-1"
+                className="px-4 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] text-xs font-bold uppercase rounded-xl shadow-sm hover:brightness-105 flex items-center space-x-1"
               >
                 <Plus className="w-4 h-4" />
                 <span>Record New Remittance</span>
@@ -2495,7 +2588,7 @@ export default function AdminPortal({ onReturnHome }) {
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2 bg-gold-gradient text-slate-950 rounded-xl font-bold uppercase tracking-wider hover:brightness-105"
+                        className="px-6 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-xl font-bold uppercase tracking-wider hover:brightness-105"
                       >
                         Post Remittance
                       </button>
@@ -2540,7 +2633,7 @@ export default function AdminPortal({ onReturnHome }) {
                   });
                   setShowLogMaintenanceModal(true);
                 }}
-                className="px-4 py-2 bg-gold-gradient text-slate-950 text-xs font-bold uppercase tracking-wider rounded-xl shadow-md hover:brightness-110 flex items-center space-x-1.5 cursor-pointer transition-all shrink-0"
+                className="px-4 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] text-xs font-bold uppercase tracking-wider rounded-xl shadow-md hover:brightness-110 flex items-center space-x-1.5 cursor-pointer transition-all shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>Log Maintenance Order</span>
@@ -2697,7 +2790,7 @@ export default function AdminPortal({ onReturnHome }) {
                     });
                     setShowAddDocModal(true);
                   }}
-                  className="px-4 py-2 bg-gold-gradient text-slate-950 text-xs font-bold uppercase tracking-wider rounded-xl shadow-md hover:brightness-110 flex items-center space-x-1.5 cursor-pointer transition-all"
+                  className="px-4 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] text-xs font-bold uppercase tracking-wider rounded-xl shadow-md hover:brightness-110 flex items-center space-x-1.5 cursor-pointer transition-all"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Upload Document</span>
@@ -2887,7 +2980,7 @@ export default function AdminPortal({ onReturnHome }) {
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2 bg-gold-gradient text-slate-950 rounded-xl font-bold uppercase tracking-wider hover:brightness-105 cursor-pointer shadow-md"
+                        className="px-6 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-xl font-bold uppercase tracking-wider hover:brightness-105 cursor-pointer shadow-md"
                       >
                         Save to Vault
                       </button>
@@ -2942,7 +3035,7 @@ export default function AdminPortal({ onReturnHome }) {
                     });
                     setShowAddInspModal(true);
                   }}
-                  className="px-4 py-2 bg-gold-gradient text-slate-950 text-xs font-bold uppercase tracking-wider rounded-xl shadow-md hover:brightness-110 flex items-center space-x-1.5 cursor-pointer transition-all"
+                  className="px-4 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] text-xs font-bold uppercase tracking-wider rounded-xl shadow-md hover:brightness-110 flex items-center space-x-1.5 cursor-pointer transition-all"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Log Inspection Audit</span>
@@ -3154,7 +3247,7 @@ export default function AdminPortal({ onReturnHome }) {
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2 bg-gold-gradient text-slate-950 rounded-xl font-bold uppercase tracking-wider hover:brightness-105 cursor-pointer shadow-md"
+                        className="px-6 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-xl font-bold uppercase tracking-wider hover:brightness-105 cursor-pointer shadow-md"
                       >
                         Publish Inspection
                       </button>
@@ -3186,7 +3279,7 @@ export default function AdminPortal({ onReturnHome }) {
                 <button
                   type="button"
                   onClick={() => handleOpenOnboardModal()}
-                  className="px-4 py-2 bg-gold-gradient text-slate-950 text-xs font-bold uppercase tracking-wider rounded-xl shadow-md hover:brightness-110 flex items-center space-x-1.5 cursor-pointer transition-all"
+                  className="px-4 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] text-xs font-bold uppercase tracking-wider rounded-xl shadow-md hover:brightness-110 flex items-center space-x-1.5 cursor-pointer transition-all"
                 >
                   <Building2 className="w-4 h-4" />
                   <span>➕ Onboard Managed Property</span>
@@ -3417,7 +3510,7 @@ export default function AdminPortal({ onReturnHome }) {
                           <button
                             type="button"
                             onClick={() => handleAccessClientPortal(owner)}
-                            className="px-3 py-1.5 bg-gold-gradient text-slate-950 hover:brightness-110 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer"
+                            className="px-3 py-1.5 bg-[#8A6218] text-white hover:bg-[#724F12] hover:brightness-110 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer"
                             title={`Open ${owner.fullName}'s Owner Portal`}
                           >
                             Enter Portal
@@ -3574,7 +3667,7 @@ export default function AdminPortal({ onReturnHome }) {
                             <button
                               type="button"
                               onClick={() => handleAccessClientPortal(owner)}
-                              className="px-3 py-2 bg-gold-gradient text-slate-950 hover:brightness-110 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                              className="px-3 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] hover:brightness-110 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
                             >
                               Enter Portal
                             </button>
@@ -3872,7 +3965,7 @@ export default function AdminPortal({ onReturnHome }) {
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2.5 bg-gold-gradient text-slate-950 rounded-xl font-bold uppercase tracking-wider hover:brightness-105 shadow-md flex items-center space-x-2 cursor-pointer"
+                        className="px-6 py-2.5 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-xl font-bold uppercase tracking-wider hover:brightness-105 shadow-md flex items-center space-x-2 cursor-pointer"
                       >
                         <Building2 className="w-4 h-4" />
                         <span>Complete Onboarding &amp; Activate</span>
@@ -4014,7 +4107,7 @@ export default function AdminPortal({ onReturnHome }) {
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2 bg-gold-gradient text-slate-950 rounded-xl font-bold uppercase tracking-wider hover:brightness-105"
+                        className="px-6 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-xl font-bold uppercase tracking-wider hover:brightness-105"
                       >
                         Register Property Owner
                       </button>
@@ -4065,7 +4158,7 @@ export default function AdminPortal({ onReturnHome }) {
                           setShowEditOwnerModal(false);
                           handleAccessClientPortal(editingOwner);
                         }}
-                        className="px-3 py-1.5 bg-gold-gradient text-slate-950 hover:brightness-110 rounded-lg text-xs font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                        className="px-3 py-1.5 bg-[#8A6218] text-white hover:bg-[#724F12] hover:brightness-110 rounded-lg text-xs font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap"
                       >
                         Enter Portal
                       </button>
@@ -4241,7 +4334,7 @@ export default function AdminPortal({ onReturnHome }) {
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2 bg-gold-gradient text-slate-950 rounded-xl font-bold uppercase tracking-wider hover:brightness-105 transition-all shadow-sm cursor-pointer"
+                        className="px-6 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-xl font-bold uppercase tracking-wider hover:brightness-105 transition-all shadow-sm cursor-pointer"
                       >
                         Save Changes
                       </button>
@@ -4317,7 +4410,7 @@ export default function AdminPortal({ onReturnHome }) {
 
               <button
                 type="submit"
-                className="w-full py-2.5 bg-gold-gradient text-slate-950 font-bold uppercase rounded-xl shadow-sm hover:brightness-105"
+                className="w-full py-2.5 bg-[#8A6218] text-white hover:bg-[#724F12] font-bold uppercase rounded-xl shadow-sm hover:brightness-105"
               >
                 Update Admin Password
               </button>
@@ -4376,7 +4469,7 @@ export default function AdminPortal({ onReturnHome }) {
                 </div>
                 <div className="flex items-center space-x-4 text-xs">
                   <div className="flex items-center space-x-1.5">
-                    <span className="w-3 h-3 rounded-full bg-gold-gradient inline-block shadow-sm"></span>
+                    <span className="w-3 h-3 rounded-full bg-[#8A6218] text-white inline-block shadow-sm"></span>
                     <span className="text-slate-800 font-bold">Today</span>
                   </div>
                   <div className="flex items-center space-x-1.5">
@@ -4410,7 +4503,7 @@ export default function AdminPortal({ onReturnHome }) {
                               style={{ height: `${heightPercent}%` }}
                               className={`w-full rounded-lg transition-all duration-500 flex items-center justify-center ${
                                 day.isToday
-                                  ? 'bg-gold-gradient shadow-md border border-amber-300'
+                                  ? 'bg-[#8A6218] text-white shadow-md border border-amber-300'
                                   : 'bg-slate-800 group-hover:bg-slate-700'
                               }`}
                             ></div>
@@ -4470,7 +4563,7 @@ export default function AdminPortal({ onReturnHome }) {
                           <td className="p-3 text-right">
                             <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold ${
                               day.isToday 
-                                ? 'bg-gold-gradient text-slate-950 shadow-sm' 
+                                ? 'bg-[#8A6218] text-white hover:bg-[#724F12] shadow-sm' 
                                 : 'bg-slate-100 text-slate-900'
                             }`}>
                               {day.views} views
@@ -4735,7 +4828,7 @@ export default function AdminPortal({ onReturnHome }) {
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2 bg-gold-gradient text-slate-950 rounded-xl font-bold uppercase tracking-wider hover:brightness-105 transition-all shadow-sm cursor-pointer"
+                    className="px-6 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-xl font-bold uppercase tracking-wider hover:brightness-105 transition-all shadow-sm cursor-pointer"
                   >
                     Save Units &amp; Tenants
                   </button>
@@ -4914,7 +5007,7 @@ export default function AdminPortal({ onReturnHome }) {
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2 bg-gold-gradient text-slate-950 rounded-xl font-bold uppercase tracking-wider hover:brightness-105 transition-all shadow-sm cursor-pointer"
+                    className="px-6 py-2 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-xl font-bold uppercase tracking-wider hover:brightness-105 transition-all shadow-sm cursor-pointer"
                   >
                     Log Work Order
                   </button>

@@ -1,40 +1,235 @@
 // Vercel Serverless Function endpoint for /api/portal-sync
-// Enables instant real-time synchronization between laptop and mobile devices
-// Uses Supabase Service Role Key to bypass RLS and keep all devices in sync
+// Enables authenticated synchronization between staff devices and scoped read access for property owners.
+// Requires SUPABASE_SERVICE_ROLE_KEY in server environment variables (fails closed if missing).
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://pspftbflzfkbpndvhike.supabase.co';
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzcGZ0YmZsemZrYnBuZHZoaWtlIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4ODM2OTM2NCwiZXhwIjoyMTAzOTQ1MzY0fQ.yWCyoBwRha4RX-l7Ta4QaKwdd5GVEy3eEkV9eGcNVL4';
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-const getHeaders = () => ({
+const ALLOWED_ORIGINS = new Set([
+  'https://www.royalhaven.com.ng',
+  'https://royalhaven.com.ng',
+  'http://localhost:5173',
+]);
+
+const STAFF_ROLES = new Set([
+  'super_admin',
+  'property_manager',
+  'accountant',
+  'maintenance_staff',
+]);
+
+const getServiceHeaders = () => ({
   'Content-Type': 'application/json',
-  'apikey': SUPABASE_SERVICE_ROLE_KEY,
-  'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`
+  apikey: SUPABASE_SERVICE_ROLE_KEY,
+  Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
 });
 
-export default async function handler(req, res) {
-  // CORS configuration
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
+function applyCors(req, res) {
+  const origin = req.headers.origin;
+  const host = req.headers.host;
+
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
   res.setHeader(
     'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
+    'Authorization, Content-Type, Accept, X-Requested-With'
   );
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
+  if (!origin) {
+    return true;
   }
 
-  // GET: Retrieve latest synchronized portal state
+  const isSameOrigin =
+    host && (origin === `https://${host}` || origin === `http://${host}`);
+
+  if (ALLOWED_ORIGINS.has(origin) || isSameOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    return true;
+  }
+
+  return false;
+}
+
+async function authenticateRequest(req) {
+  const authHeader = req.headers.authorization || req.headers.Authorization || '';
+  if (!authHeader.startsWith('Bearer ')) {
+    return { status: 401, error: 'Missing or invalid Authorization bearer token.' };
+  }
+
+  const accessToken = authHeader.slice(7).trim();
+  if (!accessToken) {
+    return { status: 401, error: 'Missing access token.' };
+  }
+
+  const userRes = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    method: 'GET',
+    headers: {
+      apikey: SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+
+  if (!userRes.ok) {
+    return { status: 401, error: 'Invalid or expired authentication token.' };
+  }
+
+  const authUser = await userRes.json();
+  if (!authUser || !authUser.id) {
+    return { status: 401, error: 'Unable to verify authenticated user.' };
+  }
+
+  const profileRes = await fetch(
+    `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(authUser.id)}&select=*&limit=1`,
+    { headers: getServiceHeaders() }
+  );
+
+  if (!profileRes.ok) {
+    return { status: 500, error: 'Failed to verify user role profile.' };
+  }
+
+  const profiles = await profileRes.json();
+  const profile = Array.isArray(profiles) ? profiles[0] : null;
+
+  if (!profile || !profile.role) {
+    return { status: 403, error: 'User profile not found or role not assigned.' };
+  }
+
+  return {
+    status: 200,
+    user: authUser,
+    profile,
+    isStaff: STAFF_ROLES.has(profile.role),
+  };
+}
+
+function scopeStateForOwner(sharedState, ownerProfile) {
+  if (!sharedState || typeof sharedState !== 'object') {
+    return null;
+  }
+
+  const ownerEmail = (ownerProfile.email || '').toLowerCase().trim();
+  const ownerId = ownerProfile.id;
+  const assignedSet = new Set(
+    Array.isArray(ownerProfile.assigned_properties)
+      ? ownerProfile.assigned_properties
+      : []
+  );
+
+  const allProperties = Array.isArray(sharedState.properties)
+    ? sharedState.properties
+    : [];
+
+  const ownerProperties = allProperties.filter((prop) => {
+    if (!prop) return false;
+    if (assignedSet.has(prop.id)) return true;
+    if (prop.ownerId && prop.ownerId === ownerId) return true;
+    if (
+      prop.ownerEmail &&
+      prop.ownerEmail.toLowerCase().trim() === ownerEmail
+    ) {
+      return true;
+    }
+    return false;
+  });
+
+  const allowedPropertyIds = new Set(ownerProperties.map((p) => p.id));
+  const belongsToOwnerProperty = (item) => {
+    if (!item) return false;
+    const propId = item.propertyId || item.property_id;
+    return Boolean(propId && allowedPropertyIds.has(propId));
+  };
+
+  const allOwners = Array.isArray(sharedState.owners) ? sharedState.owners : [];
+  const ownerRecords = allOwners.filter(
+    (o) =>
+      o &&
+      (o.id === ownerId ||
+        (o.email && o.email.toLowerCase().trim() === ownerEmail))
+  );
+
+  return {
+    properties: ownerProperties,
+    transactions: (Array.isArray(sharedState.transactions)
+      ? sharedState.transactions
+      : []
+    ).filter(belongsToOwnerProperty),
+    inspections: (Array.isArray(sharedState.inspections)
+      ? sharedState.inspections
+      : []
+    ).filter(belongsToOwnerProperty),
+    documents: (Array.isArray(sharedState.documents)
+      ? sharedState.documents
+      : []
+    ).filter(belongsToOwnerProperty),
+    maintenance: (Array.isArray(sharedState.maintenance)
+      ? sharedState.maintenance
+      : []
+    ).filter(belongsToOwnerProperty),
+    owners: ownerRecords,
+    onboardingSubmissions: [],
+    updatedAt: sharedState.updatedAt || null,
+  };
+}
+
+export default async function handler(req, res) {
+  const originAllowed = applyCors(req, res);
+
+  if (req.method === 'OPTIONS') {
+    return res.status(originAllowed ? 204 : 403).end();
+  }
+
+  if (!originAllowed) {
+    return res.status(403).json({
+      success: false,
+      error: 'Origin not allowed.',
+    });
+  }
+
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    console.error(
+      'Portal sync configuration error: SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is missing.'
+    );
+    return res.status(500).json({
+      success: false,
+      error: 'Server configuration error: missing Supabase service credentials.',
+    });
+  }
+
+  let auth;
+  try {
+    auth = await authenticateRequest(req);
+  } catch (authErr) {
+    console.error('Portal sync authentication error:', authErr);
+    return res.status(500).json({
+      success: false,
+      error: 'Authentication service error.',
+    });
+  }
+
+  if (auth.status !== 200) {
+    return res.status(auth.status).json({
+      success: false,
+      error: auth.error,
+    });
+  }
+
+  // GET: Retrieve latest synchronized portal state (staff: full state; property_owner: own scoped state)
   if (req.method === 'GET') {
+    if (!auth.isStaff && auth.profile.role !== 'property_owner') {
+      return res.status(403).json({
+        success: false,
+        error: 'Insufficient permissions to access portal state.',
+      });
+    }
+
     try {
-      // 1. Fetch latest shared state from audit_logs
       const logRes = await fetch(
         `${SUPABASE_URL}/rest/v1/audit_logs?entity_type=eq.portal_state&entity_id=eq.latest&order=created_at.desc&limit=1`,
-        { headers: getHeaders() }
+        { headers: getServiceHeaders() }
       );
 
       let sharedState = null;
@@ -45,11 +240,19 @@ export default async function handler(req, res) {
         }
       }
 
-      // 2. Fetch profiles directly from Supabase to ensure all registered owners are included
+      if (!auth.isStaff) {
+        return res.status(200).json({
+          success: true,
+          data: scopeStateForOwner(sharedState, auth.profile),
+          profiles: [auth.profile],
+          timestamp: Date.now(),
+        });
+      }
+
       let cloudProfiles = [];
       try {
         const profRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*`, {
-          headers: getHeaders()
+          headers: getServiceHeaders(),
         });
         if (profRes.ok) {
           cloudProfiles = await profRes.json();
@@ -62,7 +265,7 @@ export default async function handler(req, res) {
         success: true,
         data: sharedState,
         profiles: cloudProfiles,
-        timestamp: Date.now()
+        timestamp: Date.now(),
       });
     } catch (err) {
       console.error('Portal sync GET error:', err);
@@ -70,76 +273,102 @@ export default async function handler(req, res) {
     }
   }
 
-  // POST: Persist updated state from laptop or mobile
+  // POST: Persist updated state (staff only)
   if (req.method === 'POST') {
+    if (!auth.isStaff) {
+      return res.status(403).json({
+        success: false,
+        error: 'Staff privileges are required to modify portal state.',
+      });
+    }
+
     try {
-      const payload = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-      const { 
-        properties, 
-        transactions, 
-        inspections, 
-        documents, 
-        maintenance, 
-        owners, 
+      let payload;
+      try {
+        payload = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+      } catch {
+        return res.status(400).json({
+          success: false,
+          error: 'Invalid JSON request payload.',
+        });
+      }
+
+      const {
+        properties,
+        transactions,
+        inspections,
+        documents,
+        maintenance,
+        owners,
         onboardingSubmissions,
-        newOwner
+        newOwner,
       } = payload || {};
 
-      // 1. If a new owner is registering, auto-confirm their account in Supabase Auth
+      // 1. If staff registers a new owner, create/confirm their Supabase Auth account
       if (newOwner && newOwner.email) {
         try {
+          const normalizedEmail = newOwner.email.toLowerCase().trim();
           const usersRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
-            headers: getHeaders()
+            headers: getServiceHeaders(),
           });
           if (usersRes.ok) {
             const usersData = await usersRes.json();
             const existingUser = usersData.users?.find(
-              u => u.email?.toLowerCase().trim() === newOwner.email.toLowerCase().trim()
+              (u) => u.email?.toLowerCase().trim() === normalizedEmail
             );
 
             if (existingUser) {
               if (!existingUser.email_confirmed_at) {
-                await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${existingUser.id}`, {
-                  method: 'PUT',
-                  headers: getHeaders(),
-                  body: JSON.stringify({ email_confirm: true })
-                });
+                await fetch(
+                  `${SUPABASE_URL}/auth/v1/admin/users/${existingUser.id}`,
+                  {
+                    method: 'PUT',
+                    headers: getServiceHeaders(),
+                    body: JSON.stringify({ email_confirm: true }),
+                  }
+                );
               }
             } else if (newOwner.password) {
-              const createRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
-                method: 'POST',
-                headers: getHeaders(),
-                body: JSON.stringify({
-                  email: newOwner.email.toLowerCase().trim(),
-                  password: newOwner.password,
-                  email_confirm: true,
-                  user_metadata: {
-                    full_name: newOwner.fullName,
-                    phone: newOwner.phone,
-                    role: 'property_owner',
-                    bank_name: newOwner.bankName,
-                    account_number: newOwner.accountNumber,
-                    account_name: newOwner.accountName
-                  }
-                })
-              });
+              const createRes = await fetch(
+                `${SUPABASE_URL}/auth/v1/admin/users`,
+                {
+                  method: 'POST',
+                  headers: getServiceHeaders(),
+                  body: JSON.stringify({
+                    email: normalizedEmail,
+                    password: newOwner.password,
+                    email_confirm: true,
+                    user_metadata: {
+                      full_name: newOwner.fullName,
+                      phone: newOwner.phone,
+                      role: 'property_owner',
+                      bank_name: newOwner.bankName,
+                      account_number: newOwner.accountNumber,
+                      account_name: newOwner.accountName,
+                    },
+                  }),
+                }
+              );
               if (createRes.ok) {
                 const createdData = await createRes.json();
                 if (createdData?.id) {
                   await fetch(`${SUPABASE_URL}/rest/v1/profiles`, {
                     method: 'POST',
-                    headers: { ...getHeaders(), 'Prefer': 'resolution=merge-duplicates' },
+                    headers: {
+                      ...getServiceHeaders(),
+                      Prefer: 'resolution=merge-duplicates',
+                    },
                     body: JSON.stringify({
                       id: createdData.id,
-                      email: newOwner.email.toLowerCase().trim(),
+                      email: normalizedEmail,
                       full_name: newOwner.fullName,
                       phone: newOwner.phone || '',
                       role: 'property_owner',
                       bank_name: newOwner.bankName || '',
                       account_number: newOwner.accountNumber || '',
                       account_name: newOwner.accountName || newOwner.fullName,
-                      assigned_properties: []
-                    })
+                      assigned_properties: [],
+                    }),
                   });
                 }
               }
@@ -159,41 +388,47 @@ export default async function handler(req, res) {
         maintenance: maintenance || [],
         owners: owners || [],
         onboardingSubmissions: onboardingSubmissions || [],
-        updatedAt: new Date().toISOString()
+        updatedAt: new Date().toISOString(),
+        updatedBy: auth.user.id,
       };
 
       const checkRes = await fetch(
         `${SUPABASE_URL}/rest/v1/audit_logs?entity_type=eq.portal_state&entity_id=eq.latest&limit=1`,
-        { headers: getHeaders() }
+        { headers: getServiceHeaders() }
       );
       const existingLogs = checkRes.ok ? await checkRes.json() : [];
 
       if (existingLogs && existingLogs.length > 0) {
-        await fetch(`${SUPABASE_URL}/rest/v1/audit_logs?id=eq.${existingLogs[0].id}`, {
-          method: 'PATCH',
-          headers: getHeaders(),
-          body: JSON.stringify({
-            details: stateSnapshot,
-            created_at: new Date().toISOString()
-          })
-        });
+        await fetch(
+          `${SUPABASE_URL}/rest/v1/audit_logs?id=eq.${existingLogs[0].id}`,
+          {
+            method: 'PATCH',
+            headers: getServiceHeaders(),
+            body: JSON.stringify({
+              user_id: auth.user.id,
+              details: stateSnapshot,
+              created_at: new Date().toISOString(),
+            }),
+          }
+        );
       } else {
         await fetch(`${SUPABASE_URL}/rest/v1/audit_logs`, {
           method: 'POST',
-          headers: getHeaders(),
+          headers: getServiceHeaders(),
           body: JSON.stringify({
+            user_id: auth.user.id,
             action: 'sync_state',
             entity_type: 'portal_state',
             entity_id: 'latest',
-            details: stateSnapshot
-          })
+            details: stateSnapshot,
+          }),
         });
       }
 
       return res.status(200).json({
         success: true,
         message: 'Portal state synchronized to cloud successfully.',
-        timestamp: Date.now()
+        timestamp: Date.now(),
       });
     } catch (err) {
       console.error('Portal sync POST error:', err);

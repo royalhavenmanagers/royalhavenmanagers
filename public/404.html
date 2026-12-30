@@ -2,18 +2,82 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Royal Haven</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found | Royal Haven Realty &amp; Property Managers Ltd.</title>
+    <meta name="theme-color" content="#0F172A" />
+    <link rel="icon" type="image/jpg" href="/images/logo-emblem.jpg" />
     <script>
       // Single Page App redirect for static hosting (GitHub Pages, Netlify, etc.)
       var path = window.location.pathname.toLowerCase();
       if (path.indexOf('/admin') !== -1) {
         window.location.replace('/#admin');
+      } else if (path.indexOf('/portal') !== -1) {
+        window.location.replace('/#portal');
       } else {
         window.location.replace('/');
       }
     </script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background-color: #F8FAFC;
+        color: #0F172A;
+        font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      }
+      main {
+        max-width: 440px;
+        width: 100%;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 32px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 1.75rem;
+        font-weight: 500;
+        line-height: 1.15;
+        color: #0F172A;
+      }
+      p {
+        margin: 0 0 24px;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        color: #475569;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 8px;
+        background-color: #8A6218;
+        color: #FFFFFF;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      a:hover {
+        background-color: #724F12;
+      }
+      a:focus-visible {
+        outline: 2px solid #8A6218;
+        outline-offset: 2px;
+      }
+    </style>
   </head>
-  <body style="background:#08080A; color:#D4AF37; font-family:sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0;">
-    <p>Redirecting to Royal Haven...</p>
+  <body>
+    <main>
+      <h1>Redirecting to Royal Haven</h1>
+      <p>If you are not redirected automatically, return to the Royal Haven homepage.</p>
+      <a href="/">Return to homepage</a>
+    </main>
   </body>
 </html>

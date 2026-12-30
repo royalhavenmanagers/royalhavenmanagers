@@ -33,7 +33,7 @@ export default function StatementPrintView({ statement, ownerProfile, onClose })
           </span>
           <button
             onClick={handlePrint}
-            className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-amber-300 via-gold-500 to-amber-500 rounded-xl hover:shadow-gold-sm transition-all flex items-center space-x-2 font-bold shadow"
+            className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-amber-300 via-gold-500 to-amber-500 rounded-xl hover:shadow-md transition-all flex items-center space-x-2 font-bold shadow"
           >
             <Printer className="w-4 h-4" />
             <span>Print / Save as PDF</span>

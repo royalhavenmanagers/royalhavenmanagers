@@ -425,7 +425,7 @@ export default function OwnerPortal({ onReturnHome }) {
           <div className="flex items-center space-x-2">
             <button
               onClick={logout}
-              className="px-3 py-1 bg-gold-gradient text-slate-950 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
+              className="px-3 py-1 bg-[#8A6218] text-white hover:bg-[#724F12] rounded-lg text-[11px] font-bold uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
             >
               Exit Demo &amp; Sign In
             </button>
@@ -439,7 +439,7 @@ export default function OwnerPortal({ onReturnHome }) {
           
           {/* Logo & Portal Branding */}
           <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-200 via-gold-500 to-amber-600 p-0.5 shadow-gold-sm shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-200 via-gold-500 to-amber-600 p-0.5 shadow-sm shrink-0">
               <div className="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
                 <Building2 className="w-5 h-5 text-amber-300" />
               </div>
@@ -465,7 +465,7 @@ export default function OwnerPortal({ onReturnHome }) {
             {/* Onboard Property Button */}
             <button
               onClick={() => setShowOnboardModal(true)}
-              className="px-3 py-1.5 rounded-lg bg-gold-gradient text-slate-950 font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center space-x-1 shadow-sm"
+              className="px-3 py-1.5 rounded-lg bg-[#8A6218] text-white hover:bg-[#724F12] font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center space-x-1 shadow-sm"
             >
               <Plus className="w-3.5 h-3.5 text-slate-950 stroke-[2.5]" />
               <span className="hidden sm:inline">Onboard Property</span>
@@ -518,8 +518,8 @@ export default function OwnerPortal({ onReturnHome }) {
           /* ========================================================= */
           /* FRESH SIGNUP ONBOARDING HERO (High Converting Empty State) */
           /* ========================================================= */
-          <div className="glass-card p-8 sm:p-12 border-gold-glow text-center space-y-6 max-w-2xl mx-auto my-6">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 via-gold-500 to-amber-600 p-0.5 shadow-gold-md mx-auto">
+          <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-8 sm:p-12 border border-slate-700 hover:border-[#8A6218] transition-colors text-center space-y-6 max-w-2xl mx-auto my-6">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 via-gold-500 to-amber-600 p-0.5 shadow-sm mx-auto">
               <div className="w-full h-full bg-obsidian-950 rounded-[14px] flex items-center justify-center">
                 <Building2 className="w-8 h-8 text-amber-300" />
               </div>
@@ -540,7 +540,7 @@ export default function OwnerPortal({ onReturnHome }) {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={() => setShowOnboardModal(true)}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gold-gradient text-slate-950 font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-gold-md transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#8A6218] text-white hover:bg-[#724F12] font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-sm transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
                 <Plus className="w-4 h-4 text-slate-950 stroke-[2.5]" />
                 <span>Register My Property</span>
@@ -581,7 +581,7 @@ export default function OwnerPortal({ onReturnHome }) {
         ) : (
           <>
             {/* Banner with Remittance Account, Property Selector & Multi-Currency Switcher */}
-            <div className="glass-card p-4 sm:p-6 border-gold-glow flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-4 sm:p-6 border border-slate-700 hover:border-[#8A6218] transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -609,7 +609,7 @@ export default function OwnerPortal({ onReturnHome }) {
                       onClick={() => setSelectedCurrency(c)}
                       className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all cursor-pointer ${
                         selectedCurrency === c
-                          ? 'bg-gold-gradient text-slate-950 shadow-sm'
+                          ? 'bg-[#8A6218] text-white hover:bg-[#724F12] shadow-sm'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -639,7 +639,7 @@ export default function OwnerPortal({ onReturnHome }) {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               
               {/* Card 1: Units & Occupancy */}
-              <div className="glass-card p-5 border-gold-glow relative overflow-hidden">
+              <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-5 border border-slate-700 hover:border-[#8A6218] transition-colors relative overflow-hidden">
                 <div className="flex items-center justify-between text-slate-400 mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-200/80">Units &amp; Occupancy</span>
                   <Home className="w-4 h-4 text-amber-400" />
@@ -662,7 +662,7 @@ export default function OwnerPortal({ onReturnHome }) {
               </div>
 
               {/* Card 2: Annual Gross Rent Yield */}
-              <div className="glass-card p-5 border-gold-glow relative overflow-hidden">
+              <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-5 border border-slate-700 hover:border-[#8A6218] transition-colors relative overflow-hidden">
                 <div className="flex items-center justify-between text-slate-400 mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-200/80">Gross Rent Value</span>
                   <DollarSign className="w-4 h-4 text-emerald-400" />
@@ -674,7 +674,7 @@ export default function OwnerPortal({ onReturnHome }) {
               </div>
 
               {/* Card 3: Total Remittances to Date */}
-              <div className="glass-card p-5 border-gold-glow relative overflow-hidden">
+              <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-5 border border-slate-700 hover:border-[#8A6218] transition-colors relative overflow-hidden">
                 <div className="flex items-center justify-between text-slate-400 mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-200/80">Net Remittances</span>
                   <ShieldCheck className="w-4 h-4 text-amber-300" />
@@ -686,7 +686,7 @@ export default function OwnerPortal({ onReturnHome }) {
               </div>
 
               {/* Card 4: Open Maintenance Work Orders */}
-              <div className="glass-card p-5 border-gold-glow relative overflow-hidden">
+              <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-5 border border-slate-700 hover:border-[#8A6218] transition-colors relative overflow-hidden">
                 <div className="flex items-center justify-between text-slate-400 mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-200/80">Facility Repairs</span>
                   <Wrench className="w-4 h-4 text-amber-400" />
@@ -743,7 +743,7 @@ export default function OwnerPortal({ onReturnHome }) {
                 {/* Visual Analytics & Data Representation Grid */}
                 <div className="space-y-6">
                   {/* Chart 1: Monthly Cashflow & Remittance Trend */}
-                  <div className="glass-card p-6 border-gold-glow space-y-4">
+                  <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-6 border border-slate-700 hover:border-[#8A6218] transition-colors space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                       <div>
                         <h4 className="font-serif text-base sm:text-lg font-bold text-white flex items-center gap-2">
@@ -775,7 +775,7 @@ export default function OwnerPortal({ onReturnHome }) {
                           return (
                             <div key={i} className="flex-1 flex flex-col items-center h-full justify-end group relative cursor-pointer">
                               {/* Hover Tooltip */}
-                              <div className="absolute -top-12 opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none z-20 bg-obsidian-950 border border-gold-500/50 text-white rounded-lg p-2 text-[10px] whitespace-nowrap shadow-gold-md">
+                              <div className="absolute -top-12 opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none z-20 bg-obsidian-950 border border-gold-500/50 text-white rounded-lg p-2 text-[10px] whitespace-nowrap shadow-sm">
                                 <p className="font-bold text-amber-300">{d.month} Payout</p>
                                 <p className="text-slate-300">Net: {formatCurrency(d.net)}</p>
                                 <p className="text-slate-400">Gross: {formatCurrency(d.gross)}</p>
@@ -790,7 +790,7 @@ export default function OwnerPortal({ onReturnHome }) {
                                 ></div>
                                 {/* Net Bar (Gold gradient) */}
                                 <div 
-                                  className="w-4 sm:w-5 bg-gradient-to-t from-amber-600 via-gold-500 to-amber-300 rounded-t-md shadow-gold-sm transition-all duration-500 group-hover:brightness-125"
+                                  className="w-4 sm:w-5 bg-gradient-to-t from-amber-600 via-gold-500 to-amber-300 rounded-t-md shadow-sm transition-all duration-500 group-hover:brightness-125"
                                   style={{ height: `${Math.max(12, heightPct)}%` }}
                                 ></div>
                               </div>
@@ -809,7 +809,7 @@ export default function OwnerPortal({ onReturnHome }) {
                   {/* Dual Gauge & Split Row */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* Chart 2: Occupancy & Lease Health Donut Gauge */}
-                    <div className="glass-card p-6 border-gold-glow space-y-4">
+                    <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-6 border border-slate-700 hover:border-[#8A6218] transition-colors space-y-4">
                       <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                         <h4 className="font-serif text-base font-bold text-white flex items-center gap-2">
                           <Activity className="w-4 h-4 text-emerald-400" />
@@ -885,7 +885,7 @@ export default function OwnerPortal({ onReturnHome }) {
                     </div>
 
                     {/* Chart 3: Income Distribution Split Bar */}
-                    <div className="glass-card p-6 border-gold-glow space-y-4">
+                    <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-6 border border-slate-700 hover:border-[#8A6218] transition-colors space-y-4">
                       <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                         <h4 className="font-serif text-base font-bold text-white flex items-center gap-2">
                           <DollarSign className="w-4 h-4 text-amber-300" />
@@ -949,7 +949,7 @@ export default function OwnerPortal({ onReturnHome }) {
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {visibleProperties.map(prop => (
-                      <div key={prop.id} className="glass-card overflow-hidden border-gold-glow flex flex-col justify-between">
+                      <div key={prop.id} className="bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden border border-slate-700 hover:border-[#8A6218] transition-colors flex flex-col justify-between">
                         <div className="relative h-48 sm:h-56 bg-obsidian-900 overflow-hidden">
                           <img 
                             src={prop.coverImage || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80'} 
@@ -1022,7 +1022,7 @@ export default function OwnerPortal({ onReturnHome }) {
                     </button>
                   </div>
 
-                  <div className="glass-card overflow-hidden border-gold-glow">
+                  <div className="bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden border border-slate-700 hover:border-[#8A6218] transition-colors">
                     <table className="w-full text-left text-xs">
                       <thead>
                         <tr className="bg-obsidian-900 border-b border-gold-500/20 text-slate-400 uppercase text-[10px] tracking-wider">
@@ -1098,7 +1098,7 @@ export default function OwnerPortal({ onReturnHome }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {visibleUnits.map(unit => (
-                    <div key={unit.id} className="glass-card p-6 border-gold-glow flex flex-col justify-between space-y-4">
+                    <div key={unit.id} className="bg-slate-900 border border-slate-700/80 rounded-xl p-6 border border-slate-700 hover:border-[#8A6218] transition-colors flex flex-col justify-between space-y-4">
                       <div>
                         <div className="flex items-start justify-between">
                           <div>
@@ -1149,7 +1149,7 @@ export default function OwnerPortal({ onReturnHome }) {
 
                       <button
                         onClick={() => setSelectedUnitDetail(unit)}
-                        className="w-full py-2 rounded-xl bg-slate-800 hover:bg-gold-gradient hover:text-obsidian-950 text-xs font-bold text-amber-200 transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+                        className="w-full py-2 rounded-xl bg-slate-800 hover:bg-[#8A6218] hover:text-white text-xs font-bold text-amber-200 transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View Full Tenancy File</span>
@@ -1172,7 +1172,7 @@ export default function OwnerPortal({ onReturnHome }) {
                   </div>
                 </div>
 
-                <div className="glass-card overflow-hidden border-gold-glow">
+                <div className="bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden border border-slate-700 hover:border-[#8A6218] transition-colors">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead>
@@ -1217,7 +1217,7 @@ export default function OwnerPortal({ onReturnHome }) {
                                 </button>
                                 <button
                                   onClick={() => setActiveStatementForPrint(tx)}
-                                  className="px-3 py-1.5 rounded-lg bg-gold-gradient text-obsidian-950 font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center space-x-1 cursor-pointer"
+                                  className="px-3 py-1.5 rounded-lg bg-[#8A6218] text-white hover:bg-[#724F12] font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center space-x-1 cursor-pointer"
                                 >
                                   <Printer className="w-3.5 h-3.5" />
                                   <span>PDF Statement</span>
@@ -1245,7 +1245,7 @@ export default function OwnerPortal({ onReturnHome }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {visibleMaintenance.map(item => (
-                    <div key={item.id} className="glass-card p-6 border-gold-glow space-y-4 flex flex-col justify-between">
+                    <div key={item.id} className="bg-slate-900 border border-slate-700/80 rounded-xl p-6 border border-slate-700 hover:border-[#8A6218] transition-colors space-y-4 flex flex-col justify-between">
                       <div className="space-y-3">
                         <div className="flex items-start justify-between gap-2">
                           <div>
@@ -1298,7 +1298,7 @@ export default function OwnerPortal({ onReturnHome }) {
                               download={item.invoiceName || `${item.propertyName}-Contractor-Invoice.pdf`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-gold-gradient hover:text-slate-950 border border-gold-500/30 text-amber-300 font-bold text-xs transition-all flex items-center justify-center space-x-1.5 shadow-sm"
+                              className="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-[#8A6218] hover:text-white border border-gold-500/30 text-amber-300 font-bold text-xs transition-all flex items-center justify-center space-x-1.5 shadow-sm"
                             >
                               <FileText className="w-3.5 h-3.5 shrink-0" />
                               <span className="truncate">View Contractor Invoice ({item.invoiceName || 'PDF'})</span>
@@ -1310,7 +1310,7 @@ export default function OwnerPortal({ onReturnHome }) {
                           href={`https://wa.me/${companyData.whatsapp}?text=Hello%20Royal%20Haven,%20I%20am%20reviewing%20maintenance%20ticket%20(${item.id})%20for%20${item.propertyName}%20regarding%20"${item.title}".`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full py-2 rounded-xl bg-obsidian-900 border border-gold-500/40 text-amber-300 hover:bg-gold-gradient hover:text-slate-950 font-bold text-xs transition-all flex items-center justify-center space-x-1.5"
+                          className="w-full py-2 rounded-xl bg-obsidian-900 border border-gold-500/40 text-amber-300 hover:bg-[#8A6218] hover:text-white font-bold text-xs transition-all flex items-center justify-center space-x-1.5"
                         >
                           <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
                           <span>Discuss / Approve on WhatsApp</span>
@@ -1334,7 +1334,7 @@ export default function OwnerPortal({ onReturnHome }) {
 
                 <div className="space-y-6">
                   {visibleInspections.map(insp => (
-                    <div key={insp.id} className="glass-card p-6 border-gold-glow space-y-4">
+                    <div key={insp.id} className="bg-slate-900 border border-slate-700/80 rounded-xl p-6 border border-slate-700 hover:border-[#8A6218] transition-colors space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-4 gap-2">
                         <div>
                           <h4 className="font-serif text-lg font-bold text-white">{insp.propertyName}</h4>
@@ -1382,7 +1382,7 @@ export default function OwnerPortal({ onReturnHome }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {visibleDocuments.map(doc => (
-                    <div key={doc.id} className="glass-card p-6 border-gold-glow flex flex-col justify-between space-y-4">
+                    <div key={doc.id} className="bg-slate-900 border border-slate-700/80 rounded-xl p-6 border border-slate-700 hover:border-[#8A6218] transition-colors flex flex-col justify-between space-y-4">
                       <div className="space-y-2">
                         <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-gold-500/30 flex items-center justify-center text-amber-300">
                           <FileText className="w-5 h-5" />
@@ -1400,7 +1400,7 @@ export default function OwnerPortal({ onReturnHome }) {
                           download={doc.fileName || `${doc.title}.pdf`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/40 text-amber-300 hover:bg-gold-gradient hover:text-obsidian-950 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 shadow-sm"
+                          className="w-full py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/40 text-amber-300 hover:bg-[#8A6218] hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 shadow-sm"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Download Document</span>
@@ -1411,7 +1411,7 @@ export default function OwnerPortal({ onReturnHome }) {
                           onClick={() => {
                             alert(`Accessing encrypted document: "${doc.title}". In cloud deployment, this generates an authorized signed URL.`);
                           }}
-                          className="w-full py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/40 text-amber-300 hover:bg-gold-gradient hover:text-obsidian-950 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 shadow-sm cursor-pointer"
+                          className="w-full py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/40 text-amber-300 hover:bg-[#8A6218] hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 shadow-sm cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Download Document</span>
@@ -1431,7 +1431,7 @@ export default function OwnerPortal({ onReturnHome }) {
       {/* ========================================================= */}
       {showOnboardModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian-950/90 backdrop-blur-md animate-fadeIn">
-          <div className="glass-card max-w-xl w-full p-6 sm:p-8 border-gold-glow shadow-gold-lg relative space-y-5 max-h-[90vh] overflow-y-auto">
+          <div className="bg-slate-900 border border-slate-700/80 rounded-xl max-w-xl w-full p-6 sm:p-8 border border-slate-700 hover:border-[#8A6218] transition-colors shadow-sm relative space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between border-b border-slate-800 pb-4">
               <div>
                 <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider block">
@@ -1575,7 +1575,7 @@ export default function OwnerPortal({ onReturnHome }) {
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-gold-gradient text-slate-950 font-bold uppercase tracking-wider hover:brightness-110 shadow-gold-sm transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-[#8A6218] text-white hover:bg-[#724F12] font-bold uppercase tracking-wider hover:brightness-110 shadow-sm transition-all"
                 >
                   Submit Property for Management
                 </button>
@@ -1588,7 +1588,7 @@ export default function OwnerPortal({ onReturnHome }) {
       {/* Tenancy Drill-down Drawer / Modal */}
       {selectedUnitDetail && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian-950/90 backdrop-blur-md animate-fadeIn">
-          <div className="glass-card max-w-lg w-full p-6 sm:p-8 border-gold-glow shadow-gold-lg relative space-y-6">
+          <div className="bg-slate-900 border border-slate-700/80 rounded-xl max-w-lg w-full p-6 sm:p-8 border border-slate-700 hover:border-[#8A6218] transition-colors shadow-sm relative space-y-6">
             <div className="flex items-start justify-between border-b border-slate-800 pb-4">
               <div>
                 <span className="text-[10px] font-bold text-gold-400 uppercase tracking-wider block">
@@ -1648,7 +1648,7 @@ export default function OwnerPortal({ onReturnHome }) {
             <div className="pt-2">
               <button
                 onClick={() => setSelectedUnitDetail(null)}
-                className="w-full py-2.5 rounded-xl bg-gold-gradient text-obsidian-950 font-bold text-xs uppercase tracking-wider hover:brightness-110"
+                className="w-full py-2.5 rounded-xl bg-[#8A6218] text-white hover:bg-[#724F12] font-bold text-xs uppercase tracking-wider hover:brightness-110"
               >
                 Close File
               </button>

@@ -5,6 +5,24 @@
 -- Copy and paste this entire file into your Supabase SQL Editor and click "Run".
 
 -- -------------------------------------------------------------------
+-- 0. STAFF AUTHORIZATION HELPER (Shared with supabase_schema_portal.sql)
+-- -------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.is_staff()
+RETURNS BOOLEAN AS $$
+BEGIN
+    IF to_regclass('public.profiles') IS NULL THEN
+        RETURN FALSE;
+    END IF;
+    RETURN EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE id = auth.uid()
+        AND role IN ('super_admin', 'property_manager', 'accountant', 'maintenance_staff')
+    );
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+
+
+-- -------------------------------------------------------------------
 -- 1. POSTS TABLE (For Blog & Educational Articles in Admin Portal)
 -- -------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.posts (
@@ -28,19 +46,32 @@ ALTER TABLE public.posts ENABLE ROW LEVEL SECURITY;
 -- Safely drop existing policies before recreating them
 DROP POLICY IF EXISTS "Allow public read access to posts" ON public.posts;
 DROP POLICY IF EXISTS "Allow full access to posts" ON public.posts;
+DROP POLICY IF EXISTS "Staff insert posts" ON public.posts;
+DROP POLICY IF EXISTS "Staff update posts" ON public.posts;
+DROP POLICY IF EXISTS "Staff delete posts" ON public.posts;
 
 -- Allow public read access to all articles
-CREATE POLICY "Allow public read access to posts" 
-ON public.posts 
-FOR SELECT 
+CREATE POLICY "Allow public read access to posts"
+ON public.posts
+FOR SELECT
 USING (true);
 
--- Allow full access for admin operations
-CREATE POLICY "Allow full access to posts" 
-ON public.posts 
-FOR ALL 
-USING (true)
-WITH CHECK (true);
+-- Restrict write operations on posts to authenticated Royal Haven staff
+CREATE POLICY "Staff insert posts"
+ON public.posts
+FOR INSERT
+WITH CHECK (public.is_staff());
+
+CREATE POLICY "Staff update posts"
+ON public.posts
+FOR UPDATE
+USING (public.is_staff())
+WITH CHECK (public.is_staff());
+
+CREATE POLICY "Staff delete posts"
+ON public.posts
+FOR DELETE
+USING (public.is_staff());
 
 
 -- -------------------------------------------------------------------
@@ -63,18 +94,32 @@ ALTER TABLE public.inquiries ENABLE ROW LEVEL SECURITY;
 -- Safely drop existing policies before recreating them
 DROP POLICY IF EXISTS "Allow anonymous insert on inquiries" ON public.inquiries;
 DROP POLICY IF EXISTS "Allow read on inquiries" ON public.inquiries;
+DROP POLICY IF EXISTS "Staff read inquiries" ON public.inquiries;
+DROP POLICY IF EXISTS "Staff update inquiries" ON public.inquiries;
+DROP POLICY IF EXISTS "Staff delete inquiries" ON public.inquiries;
 
--- Allow website visitors to insert inquiries
-CREATE POLICY "Allow anonymous insert on inquiries" 
-ON public.inquiries 
-FOR INSERT 
+-- Allow website visitors to submit inquiries
+CREATE POLICY "Allow anonymous insert on inquiries"
+ON public.inquiries
+FOR INSERT
 WITH CHECK (true);
 
--- Allow reading inquiries
-CREATE POLICY "Allow read on inquiries" 
-ON public.inquiries 
-FOR SELECT 
-USING (true);
+-- Restrict reading, updating, and deleting leads to authenticated Royal Haven staff
+CREATE POLICY "Staff read inquiries"
+ON public.inquiries
+FOR SELECT
+USING (public.is_staff());
+
+CREATE POLICY "Staff update inquiries"
+ON public.inquiries
+FOR UPDATE
+USING (public.is_staff())
+WITH CHECK (public.is_staff());
+
+CREATE POLICY "Staff delete inquiries"
+ON public.inquiries
+FOR DELETE
+USING (public.is_staff());
 
 
 -- -------------------------------------------------------------------
@@ -105,22 +150,26 @@ DROP POLICY IF EXISTS "Public properties read" ON public.properties;
 DROP POLICY IF EXISTS "Public properties insert" ON public.properties;
 DROP POLICY IF EXISTS "Public properties update" ON public.properties;
 DROP POLICY IF EXISTS "Public properties delete" ON public.properties;
+DROP POLICY IF EXISTS "Staff insert properties" ON public.properties;
+DROP POLICY IF EXISTS "Staff update properties" ON public.properties;
+DROP POLICY IF EXISTS "Staff delete properties" ON public.properties;
 
-CREATE POLICY "Public properties read" 
-ON public.properties FOR SELECT 
+CREATE POLICY "Public properties read"
+ON public.properties FOR SELECT
 USING (true);
 
-CREATE POLICY "Public properties insert" 
-ON public.properties FOR INSERT 
-WITH CHECK (true);
+CREATE POLICY "Staff insert properties"
+ON public.properties FOR INSERT
+WITH CHECK (public.is_staff());
 
-CREATE POLICY "Public properties update" 
-ON public.properties FOR UPDATE 
-USING (true);
+CREATE POLICY "Staff update properties"
+ON public.properties FOR UPDATE
+USING (public.is_staff())
+WITH CHECK (public.is_staff());
 
-CREATE POLICY "Public properties delete" 
-ON public.properties FOR DELETE 
-USING (true);
+CREATE POLICY "Staff delete properties"
+ON public.properties FOR DELETE
+USING (public.is_staff());
 
 
 -- -------------------------------------------------------------------

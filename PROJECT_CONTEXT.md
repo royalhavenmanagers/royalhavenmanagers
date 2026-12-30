@@ -1,6 +1,6 @@
 # System Context and Architecture Guide
 
-This document outlines the architecture, business logic, endpoints, and credentials for Royal Haven Realty & Property Managers Ltd.
+This document outlines the architecture, business logic, endpoints, and authentication configuration for Royal Haven Realty & Property Managers Ltd.
 
 ---
 
@@ -28,7 +28,7 @@ This document outlines the architecture, business logic, endpoints, and credenti
 - Homepage: https://www.royalhaven.com.ng/
 - Landlord Calculator: https://www.royalhaven.com.ng/#calculator
 - Owner Portal: https://www.royalhaven.com.ng/#portal (or /portal)
-- Admin Portal: https://www.royalhaven.com.ng/#admin (Password: royalhaven2026)
+- Admin Portal: https://www.royalhaven.com.ng/#admin (Authenticated via VITE_ADMIN_PASSWORD / Supabase staff credentials)
 - Article Links: https://www.royalhaven.com.ng/?article=slug#blog
 
 ---

@@ -67,41 +67,9 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer(async (req, res) => {
-  // CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-
-  if (req.method === 'OPTIONS') {
-    res.writeHead(204);
-    res.end();
-    return;
-  }
-
   const url = new URL(req.url, `http://${req.headers.host}`);
 
-  // API Endpoints
-  if (url.pathname === '/api/contact' && req.method === 'POST') {
-    let bodyStr = '';
-    req.on('data', chunk => {
-      bodyStr += chunk;
-    });
-
-    req.on('end', async () => {
-      try {
-        const body = JSON.parse(bodyStr || '{}');
-        const result = await handleContactSubmission(body, process.env);
-        res.writeHead(result.status, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify(result.body));
-      } catch (err) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: false, error: 'Invalid JSON payload' }));
-      }
-    });
-    return;
-  }
-
-  // Real-time portal sync endpoint (GET & POST)
+  // Delegate /api/portal-sync (including OPTIONS) before setting wildcard CORS so it enforces its own origin allowlist
   if (url.pathname === '/api/portal-sync') {
     wrapResponse(res);
     if (req.method === 'POST') {
@@ -132,18 +100,67 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // CORS headers for public endpoints
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
+  // API Endpoints
+  if (url.pathname === '/api/contact' && req.method === 'POST') {
+    let bodyStr = '';
+    req.on('data', chunk => {
+      bodyStr += chunk;
+    });
+
+    req.on('end', async () => {
+      try {
+        const body = JSON.parse(bodyStr || '{}');
+        const result = await handleContactSubmission(body, process.env);
+        res.writeHead(result.status, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(result.body));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid JSON payload' }));
+      }
+    });
+    return;
+  }
+
   if (url.pathname === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ status: 'ok', time: new Date().toISOString() }));
     return;
   }
 
-  // Static File Serving (for production dist)
-  let filePath = path.join(DIST_DIR, url.pathname === '/' ? 'index.html' : url.pathname);
-  
-  // If requesting without extension and directory doesn't exist, fallback to index.html (SPA)
+  // Static File Serving (for production dist) with path traversal protection
+  const resolvedDist = path.resolve(DIST_DIR);
+  let decodedPath = '/';
+  try {
+    decodedPath = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('Bad Request');
+    return;
+  }
+
+  const relativeReq = decodedPath === '/' ? 'index.html' : decodedPath.replace(/^\/+/, '');
+  let filePath = path.resolve(resolvedDist, relativeReq);
+
+  if (filePath !== resolvedDist && !filePath.startsWith(resolvedDist + path.sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    res.end('Forbidden');
+    return;
+  }
+
+  // If requesting without extension and file doesn't exist, fallback to index.html (SPA)
   if (!path.extname(filePath) && !fs.existsSync(filePath)) {
-    filePath = path.join(DIST_DIR, 'index.html');
+    filePath = path.join(resolvedDist, 'index.html');
   }
 
   fs.stat(filePath, (err, stats) => {

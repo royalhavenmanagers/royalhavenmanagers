@@ -1,16 +1,30 @@
-// Zero-dependency Supabase REST API client using native browser fetch
+// Supabase REST API client using native browser fetch with authenticated session support
+import { supabase } from "../lib/supabaseClient";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 const isConfigured = Boolean(SUPABASE_URL && SUPABASE_KEY && !SUPABASE_URL.includes("your_project_url"));
 
-const getHeaders = () => ({
-  "Content-Type": "application/json",
-  "apikey": SUPABASE_KEY,
-  "Authorization": `Bearer ${SUPABASE_KEY}`,
-  "Prefer": "return=representation"
-});
+const getAuthHeaders = async () => {
+  let token = SUPABASE_KEY;
+  try {
+    if (supabase) {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.access_token) {
+        token = session.access_token;
+      }
+    }
+  } catch {
+    // Fallback to anon key for public reads
+  }
+  return {
+    "Content-Type": "application/json",
+    "apikey": SUPABASE_KEY,
+    "Authorization": `Bearer ${token}`,
+    "Prefer": "return=representation"
+  };
+};
 
 export const supabaseApi = {
   isAvailable: () => isConfigured,
@@ -19,7 +33,7 @@ export const supabaseApi = {
     if (!isConfigured) return null;
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/posts?select=*&order=date.desc`, {
-        headers: getHeaders()
+        headers: await getAuthHeaders()
       });
       if (!res.ok) throw new Error(`Supabase error: ${res.statusText}`);
       const data = await res.json();
@@ -61,7 +75,7 @@ export const supabaseApi = {
 
       const res = await fetch(`${SUPABASE_URL}/rest/v1/posts`, {
         method: "POST",
-        headers: getHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`Supabase insert error: ${res.statusText}`);
@@ -90,7 +104,7 @@ export const supabaseApi = {
 
       const res = await fetch(`${SUPABASE_URL}/rest/v1/posts?id=eq.${post.id}`, {
         method: "PATCH",
-        headers: getHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`Supabase update error: ${res.statusText}`);
@@ -106,7 +120,7 @@ export const supabaseApi = {
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/posts?id=eq.${id}`, {
         method: "DELETE",
-        headers: getHeaders()
+        headers: await getAuthHeaders()
       });
       if (!res.ok) throw new Error(`Supabase delete error: ${res.statusText}`);
       return true;
@@ -121,7 +135,7 @@ export const supabaseApi = {
     if (!isConfigured) return null;
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/properties?select=*&order=created_at.desc`, {
-        headers: getHeaders()
+        headers: await getAuthHeaders()
       });
       if (!res.ok) {
         // If table doesn't exist yet, return empty array without throwing
@@ -168,7 +182,7 @@ export const supabaseApi = {
 
       const res = await fetch(`${SUPABASE_URL}/rest/v1/properties`, {
         method: "POST",
-        headers: getHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`Supabase insert property error: ${res.statusText}`);
@@ -198,7 +212,7 @@ export const supabaseApi = {
 
       const res = await fetch(`${SUPABASE_URL}/rest/v1/properties?id=eq.${prop.id}`, {
         method: "PATCH",
-        headers: getHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`Supabase update property error: ${res.statusText}`);
@@ -214,7 +228,7 @@ export const supabaseApi = {
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/properties?id=eq.${id}`, {
         method: "DELETE",
-        headers: getHeaders()
+        headers: await getAuthHeaders()
       });
       if (!res.ok) throw new Error(`Supabase delete property error: ${res.statusText}`);
       return true;

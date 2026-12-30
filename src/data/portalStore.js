@@ -1,5 +1,22 @@
 // Enterprise Store for Royal Haven Owner Portal & Property Management
-// Operates with instant offline fallback & seamless Supabase synchronization
+// Operates with instant offline fallback & authenticated Supabase synchronization
+import { supabase } from "../lib/supabaseClient";
+
+const getSessionToken = async () => {
+  try {
+    if (!supabase) return null;
+    const { data: { session } } = await supabase.auth.getSession();
+    return session?.access_token || null;
+  } catch {
+    return null;
+  }
+};
+
+const stripSensitiveOwnerFields = (owner) => {
+  if (!owner || typeof owner !== 'object') return owner;
+  const { password, ...safeOwner } = owner;
+  return safeOwner;
+};
 
 const STORAGE_KEY_PROPERTIES = "royalhaven_portal_properties";
 const STORAGE_KEY_TRANSACTIONS = "royalhaven_portal_transactions";
@@ -425,9 +442,10 @@ export const portalStore = {
   addOwner: (owner, autoSyncCloud = true) => {
     const list = portalStore.getOwners();
     const sanitizedAssigned = Array.from(new Set((owner.assignedProperties || []).map(p => typeof p === 'string' ? p.trim() : '').filter(Boolean)));
+    const safeOwner = stripSensitiveOwnerFields(owner);
     const newOwner = {
-      ...owner,
-      id: owner.id || `owner-${Date.now()}`,
+      ...safeOwner,
+      id: safeOwner.id || `owner-${Date.now()}`,
       assignedProperties: sanitizedAssigned,
       createdDate: owner.createdDate || new Date().toISOString().split('T')[0]
     };
@@ -453,12 +471,9 @@ export const portalStore = {
     return list.find(o => o.email?.toLowerCase().trim() === email?.toLowerCase().trim());
   },
 
-  validateOwnerCredentials: (email, password) => {
-    const list = portalStore.getOwners();
-    const found = list.find(o => o.email?.toLowerCase().trim() === email?.toLowerCase().trim());
-    if (found && (!found.password || found.password === password)) {
-      return found;
-    }
+  validateOwnerCredentials: () => {
+    // Local plaintext/empty-password authentication has been disabled for security.
+    // Owners must authenticate through Supabase Auth.
     return null;
   },
 
@@ -618,12 +633,19 @@ export const portalStore = {
     isSyncing = true;
 
     try {
+      const token = await getSessionToken();
+      if (!token) {
+        isSyncing = false;
+        return false;
+      }
+
       const res = await fetch(`/api/portal-sync?t=${Date.now()}`, {
         method: 'GET',
         cache: 'no-store',
         headers: {
           'Content-Type': 'application/json',
-          'Cache-Control': 'no-cache'
+          'Cache-Control': 'no-cache',
+          'Authorization': `Bearer ${token}`
         }
       });
 
@@ -738,20 +760,26 @@ export const portalStore = {
 
     syncDebounceTimer = setTimeout(async () => {
       try {
+        const token = await getSessionToken();
+        if (!token) return;
+
         const payload = {
           properties: portalStore.getProperties(),
           transactions: portalStore.getTransactions(),
           inspections: portalStore.getInspections(),
           documents: portalStore.getDocuments(),
           maintenance: portalStore.getMaintenance(),
-          owners: portalStore.getOwners(),
+          owners: portalStore.getOwners().map(stripSensitiveOwnerFields),
           onboardingSubmissions: portalStore.getOnboardingSubmissions(),
-          newOwner: newOwnerPayload
+          newOwner: newOwnerPayload ? stripSensitiveOwnerFields(newOwnerPayload) : null
         };
 
         await fetch('/api/portal-sync', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
           body: JSON.stringify(payload)
         });
       } catch (err) {

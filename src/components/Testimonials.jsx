@@ -1,63 +1,60 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Quote, MapPin } from 'lucide-react';
 import { companyData } from '../data/companyData';
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-24 bg-gradient-to-b from-amber-50/30 via-white to-amber-50/40 text-slate-900 relative overflow-hidden">
-      {/* Background Decorative */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-200/20 pointer-events-none blur-3xl opacity-50"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+    <section id="testimonials" className="py-20 sm:py-28 bg-slate-50 text-slate-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Trusted By <span className="text-gold-gradient-light">Property Owners</span>
+        <div className="max-w-2xl space-y-4 mb-12 sm:mb-16">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight [text-wrap:balance]">
+            Trusted by Property Owners
           </h2>
-          <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed [text-wrap:pretty]">
             See what property owners say about our management service and responsiveness.
           </p>
         </div>
 
-        {/* 2-Card Responsive Grid */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        {/* 2-Column Editorial Quote Grid */}
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
           {companyData.testimonials.map((test, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
+            <motion.figure
+              key={test.name}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-white p-8 sm:p-10 flex flex-col justify-between border border-amber-200/80 rounded-2xl relative group hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-md hover:border-gold-500/60"
+              transition={{ duration: 0.3, delay: idx * 0.08 }}
+              className="bg-white border border-slate-200 rounded-xl p-8 sm:p-10 flex flex-col justify-between"
             >
-              <div className="space-y-4">
-                {/* Quote Icon */}
-                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-gold-600 group-hover:scale-105 transition-transform">
-                  <Quote className="w-6 h-6" />
-                </div>
-
-                <p className="text-base sm:text-lg text-slate-800 italic leading-relaxed pt-2">
-                  "{test.comment}"
-                </p>
+              <div>
+                <span
+                  aria-hidden="true"
+                  className="block font-serif text-5xl sm:text-6xl leading-none text-[#8A6218] select-none mb-4"
+                >
+                  “
+                </span>
+                <blockquote className="font-serif text-lg sm:text-xl text-slate-900 leading-relaxed [text-wrap:pretty]">
+                  {test.comment}”
+                </blockquote>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <figcaption className="pt-6 mt-8 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
-                  <h4 className="font-serif font-bold text-slate-900 text-lg">{test.name}</h4>
-                  <p className="text-xs text-amber-800 font-bold">{test.role}</p>
+                  <p className="font-serif font-semibold text-slate-900 text-lg">
+                    {test.name}
+                  </p>
+                  <p className="text-sm text-slate-600">
+                    {test.role}
+                  </p>
                 </div>
-
-                <div className="flex items-center text-xs text-slate-700 font-semibold bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200/80 self-start sm:self-auto">
-                  <MapPin className="w-3.5 h-3.5 text-gold-600 mr-1.5 shrink-0" />
-                  <span>{test.location}</span>
-                </div>
-              </div>
-            </motion.div>
+                <p className="text-sm font-medium text-slate-600">
+                  {test.location}
+                </p>
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
-
       </div>
     </section>
   );

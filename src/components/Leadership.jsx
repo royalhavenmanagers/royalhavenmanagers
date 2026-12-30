@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Quote, ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { companyData } from '../data/companyData';
 
 export default function Leadership({ onOpenContact }) {
@@ -8,97 +8,88 @@ export default function Leadership({ onOpenContact }) {
   const ceo = companyData.leadership[0];
 
   return (
-    <section id="leadership" className="py-24 bg-gradient-to-b from-amber-50/40 via-white to-amber-50/30 text-slate-900 relative overflow-hidden">
-      {/* Background Decorative Radial */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-amber-200/20 pointer-events-none blur-3xl opacity-50"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Executive <span className="text-gold-gradient-light">Leadership</span>
+    <section id="leadership" className="py-20 sm:py-28 bg-slate-50 text-slate-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-12 sm:mb-16">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight [text-wrap:balance]">
+            Executive Leadership
           </h2>
         </div>
 
-        {/* Centered CEO / MD Spotlight Card */}
-        <div className="max-w-4xl mx-auto">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white p-8 sm:p-12 border border-amber-200/80 rounded-3xl relative overflow-hidden shadow-sm hover:shadow-md"
-          >
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
-              
-              {/* CEO Image Column with Toggle View */}
-              <div className="flex flex-col items-center shrink-0">
-                <div className="relative group">
-                  <div className="w-48 h-60 sm:w-56 sm:h-72 rounded-2xl overflow-hidden border-2 border-amber-300/80 shadow-md">
-                    <img 
-                      src={ceo.images[ceoImageIdx]} 
-                      alt={ceo.name} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  
-                  {/* Toggle Button for Alternate Portrait */}
-                  {ceo.images && ceo.images.length > 1 && (
-                    <button
-                      onClick={() => setCeoImageIdx((prev) => (prev === 0 ? 1 : 0))}
-                      className="mt-4 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300/80 text-xs text-amber-950 font-bold uppercase tracking-wider shadow-sm hover:bg-gold-gradient hover:text-slate-950 transition-all flex items-center space-x-1.5 mx-auto"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-gold-600" />
-                      <span>{ceoImageIdx === 0 ? 'View Alternate Portrait' : 'View Classic Portrait'}</span>
-                    </button>
-                  )}
-                </div>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35 }}
+          className="bg-white border border-slate-200 rounded-xl p-6 sm:p-10 lg:p-12"
+        >
+          <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Portrait Column */}
+            <div className="md:col-span-5 lg:col-span-4 flex flex-col items-start">
+              <div className="w-full max-w-sm aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+                <img
+                  src={ceo.images[ceoImageIdx]}
+                  alt={ceo.name}
+                  className="w-full h-full object-cover object-top transition-transform duration-300"
+                />
               </div>
 
-              {/* CEO Details Column */}
-              <div className="flex-1 space-y-5 text-center md:text-left">
-                
-                <div className="space-y-2">
-                  <div className="inline-block px-3.5 py-1 rounded-md bg-amber-50 border border-amber-300/80 text-amber-950 text-xs font-bold uppercase tracking-wider shadow-sm">
-                    {ceo.title}
-                  </div>
-                  <h3 className="font-serif text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
-                    {ceo.name}
-                  </h3>
-                </div>
-
-                {/* Bio */}
-                <p className="text-base text-slate-700 leading-relaxed pt-2">
-                  {ceo.bio}
-                </p>
-
-                {/* Quote */}
-                <blockquote className="bg-amber-50/80 p-5 rounded-2xl border-l-4 border-gold-500 border-y border-r border-amber-200/60 text-amber-950 text-base italic flex items-start space-x-3">
-                  <Quote className="w-5 h-5 text-gold-600 shrink-0 mt-1" />
-                  <span>"{ceo.quote}"</span>
-                </blockquote>
-
-                {/* Action Bar */}
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
-                  <span className="text-xs text-slate-600 font-semibold tracking-wide">
-                    Office of the Managing Director • Lagos & Ogun State
-                  </span>
-                  <button
-                    onClick={onOpenContact}
-                    className="w-full sm:w-auto px-6 py-3 text-xs uppercase tracking-wider font-bold text-slate-950 bg-gold-gradient rounded-xl shadow-md hover:brightness-110 transition-all flex items-center justify-center space-x-1.5"
-                  >
-                    <span>Request Executive Consultation</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-              </div>
-
+              {ceo.images && ceo.images.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setCeoImageIdx((prev) => (prev === 0 ? 1 : 0))}
+                  className="mt-3 min-h-[44px] inline-flex items-center text-sm font-medium text-slate-600 hover:text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 rounded-lg px-1"
+                >
+                  {ceoImageIdx === 0 ? 'View alternate portrait' : 'View classic portrait'}
+                </button>
+              )}
             </div>
-          </motion.div>
-        </div>
 
+            {/* Editorial Bio & Quote Column */}
+            <div className="md:col-span-7 lg:col-span-8 flex flex-col justify-between space-y-8">
+              <div className="space-y-2">
+                <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+                  {ceo.name}
+                </h3>
+                <p className="text-base font-medium text-slate-600">
+                  {ceo.title}
+                </p>
+              </div>
+
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-[65ch] [text-wrap:pretty]">
+                {ceo.bio}
+              </p>
+
+              <figure className="pt-2">
+                <span
+                  aria-hidden="true"
+                  className="block font-serif text-5xl leading-none text-[#8A6218] select-none mb-2"
+                >
+                  “
+                </span>
+                <blockquote className="font-serif text-xl sm:text-2xl text-slate-900 italic leading-snug max-w-[54ch] [text-wrap:pretty]">
+                  {ceo.quote}”
+                </blockquote>
+              </figure>
+
+              <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="text-sm text-slate-600 leading-snug">
+                  <p className="font-medium text-slate-900">Office of the Managing Director</p>
+                  <p>Serving property owners across Lagos and Ogun State</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onOpenContact}
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-lg bg-[#8A6218] hover:bg-[#724F12] text-white text-sm font-medium transition-colors duration-200 inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 shrink-0"
+                >
+                  <span>Request Executive Consultation</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -27,6 +27,19 @@ export default defineConfig(({ mode }) => {
 
   return {
     appType: 'spa',
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'vendor-react': ['react', 'react-dom'],
+            'vendor-motion': ['framer-motion'],
+            'vendor-swiper': ['swiper'],
+            'vendor-supabase': ['@supabase/supabase-js'],
+            'vendor-icons': ['lucide-react']
+          }
+        }
+      }
+    },
     plugins: [
       react(),
       {

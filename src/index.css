@@ -7,84 +7,116 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-gold-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500;
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-dark: #0F172A;
+  --surface-dark-elevated: #111C2D;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --line: #E2E8F0;
+  --accent: #8A6218;
+  --accent-hover: #724F12;
+  --danger: #B91C1C;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
   }
-  .text-gold-gradient-light {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-700 via-amber-600 to-amber-800 font-bold;
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   }
-  .bg-gold-gradient {
-    @apply bg-gradient-to-r from-amber-200 via-gold-500 to-amber-600;
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
   }
-  .border-gold-glow {
-    @apply border border-gold-500/30 hover:border-gold-500/80 transition-all duration-300 shadow-gold-sm hover:shadow-gold-md;
+
+  p {
+    text-wrap: pretty;
   }
-  .glass-card {
-    background-color: #121217;
-    @apply border border-gold-500/25 rounded-2xl;
-    transform: translateZ(0);
+
+  ::selection {
+    background-color: var(--accent);
+    color: #FFFFFF;
   }
-  .gold-glow-orb {
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.03) 45%, transparent 70%);
-    pointer-events: none;
-    transform: translateZ(0);
-  }
-  .bg-obsidian-950 {
-    background-color: #060608 !important;
-  }
-  .bg-obsidian-900 {
-    background-color: #0a0a0e !important;
-  }
-  .bg-obsidian-800 {
-    background-color: #121217 !important;
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-/* Custom Gold Scrollbar */
+@layer utilities {
+  .tabular-nums-lining {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+/* Flat architectural scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #08080A;
+  background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #D4AF37 0%, #755418 100%);
+  background: #94A3B8;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F3E5AB;
+  background: #64748B;
 }
 
-/* Swiper custom pagination & navigation overrides */
+/* Swiper flat pagination & navigation overrides */
 .swiper-pagination-bullet {
-  background: rgba(212, 175, 55, 0.4) !important;
-  opacity: 0.7 !important;
-  transition: all 0.3s ease;
+  background: #CBD5E1 !important;
+  opacity: 1 !important;
+  transition: width 0.2s ease, background-color 0.2s ease;
 }
 .swiper-pagination-bullet-active {
-  background: #D4AF37 !important;
-  opacity: 1 !important;
+  background: var(--accent) !important;
   width: 24px !important;
-  border-radius: 6px !important;
+  border-radius: 4px !important;
 }
 
-.swiper-button-next, .swiper-button-prev {
-  color: #92400E !important;
-  background: rgba(255, 255, 255, 0.95) !important;
+.swiper-button-next,
+.swiper-button-prev {
+  color: #0F172A !important;
+  background: #FFFFFF !important;
   width: 44px !important;
   height: 44px !important;
-  border-radius: 50% !important;
-  border: 1px solid rgba(217, 119, 6, 0.3) !important;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.2s ease;
+  border-radius: 9999px !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.swiper-button-next:hover, .swiper-button-prev:hover {
-  background: #F59E0B !important;
-  color: #0F172A !important;
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #FFFFFF !important;
 }
-.swiper-button-next:after, .swiper-button-prev:after {
-  font-size: 18px !important;
-  font-weight: bold;
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  font-size: 16px !important;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

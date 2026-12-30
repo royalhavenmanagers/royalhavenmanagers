@@ -1,13 +1,13 @@
 {
-  "name": "Royal Haven Management & Admin Portal",
+  "name": "Royal Haven Realty & Property Managers Ltd.",
   "short_name": "Royal Haven",
-  "description": "Royal Haven Realty & Property Managers Ltd. Management and Blog Portal",
-  "start_url": "/admin",
+  "description": "Property management, landlord rental income calculator, and owner portal for Royal Haven Realty & Property Managers Ltd.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#08080A",
-  "theme_color": "#08080A",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F172A",
   "icons": [
     {
       "src": "/images/logo-emblem.jpg",
@@ -24,10 +24,10 @@
   ],
   "shortcuts": [
     {
-      "name": "Admin Portal",
-      "short_name": "Admin",
-      "description": "Access blog post editor and property inquiries",
-      "url": "/admin",
+      "name": "Owner Portal",
+      "short_name": "Portal",
+      "description": "Access your property statements and inspection reports",
+      "url": "/portal",
       "icons": [
         {
           "src": "/images/logo-emblem.jpg",
@@ -36,10 +36,10 @@
       ]
     },
     {
-      "name": "Website Home",
-      "short_name": "Home",
-      "description": "Royal Haven Official Website",
-      "url": "/",
+      "name": "Income Calculator",
+      "short_name": "Calculator",
+      "description": "Estimate your annual net rental payout",
+      "url": "/#calculator",
       "icons": [
         {
           "src": "/images/logo-emblem.jpg",

@@ -192,8 +192,8 @@ export default function OwnerLogin({ onReturnHome }) {
     <div className="min-h-screen bg-[#060608] bg-obsidian-950 text-white flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
       
       {/* Background Royal Radial Orbs */}
-      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-gold-glow pointer-events-none blur-3xl opacity-20"></div>
-      <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-gold-glow pointer-events-none blur-3xl opacity-15"></div>
+      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-transparent pointer-events-none blur-3xl opacity-20"></div>
+      <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-transparent pointer-events-none blur-3xl opacity-15"></div>
 
       {/* Top Bar with Return Home */}
       <div className="absolute top-6 left-6 z-20">
@@ -210,14 +210,14 @@ export default function OwnerLogin({ onReturnHome }) {
         
         {/* Brand Header */}
         <div className="text-center space-y-3 mb-6 mt-12 sm:mt-0">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-200 via-gold-500 to-amber-700 p-0.5 shadow-gold-md">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-200 via-gold-500 to-amber-700 p-0.5 shadow-sm">
             <div className="w-full h-full bg-obsidian-950 rounded-[14px] flex items-center justify-center">
               <Lock className="w-7 h-7 text-amber-300" />
             </div>
           </div>
           
           <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Property Owner <span className="text-gold-gradient">Portal</span>
+            Property Owner <span className="text-[#E2BD6B]">Portal</span>
           </h2>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
             Secure asset oversight, real-time rent tracking, lease updates &amp; transparent remittance statements.
@@ -225,7 +225,7 @@ export default function OwnerLogin({ onReturnHome }) {
         </div>
 
         {/* Card */}
-        <div className="glass-card p-6 sm:p-8 border-gold-glow shadow-gold-lg relative backdrop-blur-xl">
+        <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-6 sm:p-8 border border-slate-700 hover:border-[#8A6218] transition-colors shadow-sm relative backdrop-blur-xl">
           
           {/* Mode Switcher Tabs (Hidden during Password Reset) */}
           {authMode !== 'reset-password' ? (
@@ -238,7 +238,7 @@ export default function OwnerLogin({ onReturnHome }) {
                 }}
                 className={`py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${
                   authMode === 'signin'
-                    ? 'bg-gold-gradient text-obsidian-950 shadow-sm'
+                    ? 'bg-[#8A6218] text-white hover:bg-[#724F12] shadow-sm'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -253,7 +253,7 @@ export default function OwnerLogin({ onReturnHome }) {
                 }}
                 className={`py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${
                   authMode === 'signup'
-                    ? 'bg-gold-gradient text-obsidian-950 shadow-sm'
+                    ? 'bg-[#8A6218] text-white hover:bg-[#724F12] shadow-sm'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -345,7 +345,7 @@ export default function OwnerLogin({ onReturnHome }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 text-xs font-bold uppercase tracking-wider text-obsidian-950 bg-gold-gradient rounded-xl hover:shadow-gold-md transition-all flex items-center justify-center space-x-2 font-bold disabled:opacity-50"
+                className="w-full py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#8A6218] hover:bg-[#724F12] rounded-xl hover:shadow-md transition-all flex items-center justify-center space-x-2 font-bold disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Updating Password...</span>
@@ -441,7 +441,7 @@ export default function OwnerLogin({ onReturnHome }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 text-xs font-bold uppercase tracking-wider text-obsidian-950 bg-gold-gradient rounded-xl hover:shadow-gold-md transition-all flex items-center justify-center space-x-2 font-bold disabled:opacity-50"
+                className="w-full py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#8A6218] hover:bg-[#724F12] rounded-xl hover:shadow-md transition-all flex items-center justify-center space-x-2 font-bold disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Authenticating...</span>
@@ -637,7 +637,7 @@ export default function OwnerLogin({ onReturnHome }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 text-xs font-bold uppercase tracking-wider text-obsidian-950 bg-gold-gradient rounded-xl hover:shadow-gold-md transition-all flex items-center justify-center space-x-2 font-bold disabled:opacity-50"
+                className="w-full py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#8A6218] hover:bg-[#724F12] rounded-xl hover:shadow-md transition-all flex items-center justify-center space-x-2 font-bold disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Creating Account...</span>
@@ -676,7 +676,7 @@ export default function OwnerLogin({ onReturnHome }) {
       {/* Forgot Password Modal */}
       {showForgotModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian-950/90 backdrop-blur-md animate-fadeIn">
-          <div className="glass-card max-w-md w-full p-6 sm:p-8 border-gold-glow shadow-gold-lg relative">
+          <div className="bg-slate-900 border border-slate-700/80 rounded-xl max-w-md w-full p-6 sm:p-8 border border-slate-700 hover:border-[#8A6218] transition-colors shadow-sm relative">
             <h3 className="font-serif text-lg font-bold text-white mb-2">
               Reset Owner Portal Password
             </h3>
@@ -727,7 +727,7 @@ export default function OwnerLogin({ onReturnHome }) {
                 <button
                   type="submit"
                   disabled={resetStatus.loading}
-                  className="px-5 py-2.5 rounded-xl bg-gold-gradient text-obsidian-950 text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-[#8A6218] text-white hover:bg-[#724F12] text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50"
                 >
                   {resetStatus.loading ? 'Sending...' : 'Send Reset Link'}
                 </button>

@@ -104,36 +104,12 @@ export function AuthProvider({ children }) {
     setLoading(true);
     const normalizedEmail = email.trim().toLowerCase();
 
-    // 1. Verify against real registered property owners
-    const registeredOwner = portalStore.validateOwnerCredentials(normalizedEmail, password);
-    if (registeredOwner) {
-      const activeUser = {
-        id: registeredOwner.id,
-        email: registeredOwner.email
-      };
-      const activeProfile = {
-        id: registeredOwner.id,
-        email: registeredOwner.email,
-        full_name: registeredOwner.fullName,
-        phone: registeredOwner.phone || '',
-        role: 'property_owner',
-        bank_name: registeredOwner.bankName || '',
-        account_number: registeredOwner.accountNumber || '',
-        account_name: registeredOwner.accountName || registeredOwner.fullName,
-        assignedProperties: (registeredOwner.assignedProperties || []).filter(p => !p.includes('Royal Crest') && !p.includes('Haven Terraces'))
-      };
-
-      setUser(activeUser);
-      setProfile(activeProfile);
-      localStorage.setItem(
-        STORAGE_AUTH_USER,
-        JSON.stringify({ user: activeUser, profile: activeProfile })
-      );
+    if (!password || !normalizedEmail) {
       setLoading(false);
-      return { success: true };
+      return { success: false, error: 'Please enter both your email address and password.' };
     }
 
-    // 2. Also try Supabase cloud authentication
+    // Authenticate strictly via Supabase Auth
     try {
       if (isSupabaseConfigured && supabase) {
         const data = await authApi.signIn(normalizedEmail, password);
@@ -160,52 +136,25 @@ export function AuthProvider({ children }) {
             STORAGE_AUTH_USER,
             JSON.stringify({ user: data.user, profile: activeProfile })
           );
+          // Sync latest cloud state now that we have an authenticated JWT
+          portalStore.syncWithCloud().catch(() => {});
           setLoading(false);
           return { success: true };
         }
       }
     } catch (err) {
       console.warn('Supabase auth sign in notice:', err.message);
-    }
-
-    // 3. Fallback: Check if account exists in cloud state (e.g. created on another device)
-    try {
-      await portalStore.syncWithCloud();
-      const syncedOwner = portalStore.validateOwnerCredentials(normalizedEmail, password);
-      if (syncedOwner) {
-        const activeUser = {
-          id: syncedOwner.id,
-          email: syncedOwner.email
-        };
-        const activeProfile = {
-          id: syncedOwner.id,
-          email: syncedOwner.email,
-          full_name: syncedOwner.fullName,
-          phone: syncedOwner.phone || '',
-          role: 'property_owner',
-          bank_name: syncedOwner.bankName || '',
-          account_number: syncedOwner.accountNumber || '',
-          account_name: syncedOwner.accountName || syncedOwner.fullName,
-          assignedProperties: (syncedOwner.assignedProperties || []).filter(p => !p.includes('Royal Crest') && !p.includes('Haven Terraces'))
-        };
-
-        setUser(activeUser);
-        setProfile(activeProfile);
-        localStorage.setItem(
-          STORAGE_AUTH_USER,
-          JSON.stringify({ user: activeUser, profile: activeProfile })
-        );
-        setLoading(false);
-        return { success: true };
-      }
-    } catch (syncErr) {
-      console.warn('Login cloud fallback sync notice:', syncErr.message);
+      setLoading(false);
+      return {
+        success: false,
+        error: err.message || 'Invalid email or password. Please verify your credentials.'
+      };
     }
 
     setLoading(false);
     return { 
       success: false, 
-      error: 'Invalid email or password. Please verify your credentials or register a new property owner account.' 
+      error: 'Authentication service is unavailable. Please try again shortly.' 
     };
   };
 
@@ -213,74 +162,75 @@ export function AuthProvider({ children }) {
     setLoading(true);
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Check if account already exists
-    const existing = portalStore.findOwnerByEmail(normalizedEmail);
-    if (existing) {
+    if (!isSupabaseConfigured || !supabase) {
       setLoading(false);
-      return { 
-        success: false, 
-        error: 'An account with this email address already exists. Please sign in.' 
+      return {
+        success: false,
+        error: 'Registration service is not configured. Please contact support.'
       };
     }
 
-    const newOwnerId = `owner-${Date.now()}`;
-    const newOwnerData = {
-      id: newOwnerId,
-      fullName: fullName.trim(),
-      email: normalizedEmail,
-      password: password,
-      phone: phone || '',
-      bankName: bankName || '',
-      accountNumber: accountNumber || '',
-      accountName: accountName || fullName.trim(),
-      assignedProperties: [],
-      createdDate: new Date().toISOString().split('T')[0]
-    };
-
-    // Save directly to real verified owner database
-    portalStore.addOwner(newOwnerData);
-
-    const activeUser = {
-      id: newOwnerId,
-      email: normalizedEmail
-    };
-
-    const activeProfile = {
-      id: newOwnerId,
-      email: normalizedEmail,
-      full_name: fullName.trim(),
-      phone: phone || '',
-      role: 'property_owner',
-      bank_name: bankName || '',
-      account_number: accountNumber || '',
-      account_name: accountName || fullName.trim(),
-      assignedProperties: []
-    };
-
-    // Auto-login user immediately
-    setUser(activeUser);
-    setProfile(activeProfile);
-    localStorage.setItem(
-      STORAGE_AUTH_USER,
-      JSON.stringify({ user: activeUser, profile: activeProfile })
-    );
-
-    // Sync to Supabase in the background if reachable
-    if (isSupabaseConfigured && supabase) {
-      authApi.signUp(normalizedEmail, password, {
+    try {
+      const signUpData = await authApi.signUp(normalizedEmail, password, {
         full_name: fullName.trim(),
         phone,
         role: 'property_owner',
         bank_name: bankName,
         account_number: accountNumber,
         account_name: accountName
-      }).catch(err => {
-        console.warn('Supabase cloud background sync notice:', err.message);
       });
-    }
 
-    setLoading(false);
-    return { success: true, autoLogin: true };
+      const createdUser = signUpData?.user;
+      const newOwnerId = createdUser?.id || `owner-${Date.now()}`;
+
+      // Store non-sensitive owner profile locally (never store password)
+      portalStore.addOwner({
+        id: newOwnerId,
+        fullName: fullName.trim(),
+        email: normalizedEmail,
+        phone: phone || '',
+        bankName: bankName || '',
+        accountNumber: accountNumber || '',
+        accountName: accountName || fullName.trim(),
+        assignedProperties: [],
+        createdDate: new Date().toISOString().split('T')[0]
+      }, false);
+
+      if (signUpData?.session && createdUser) {
+        const activeProfile = {
+          id: newOwnerId,
+          email: normalizedEmail,
+          full_name: fullName.trim(),
+          phone: phone || '',
+          role: 'property_owner',
+          bank_name: bankName || '',
+          account_number: accountNumber || '',
+          account_name: accountName || fullName.trim(),
+          assignedProperties: []
+        };
+        setUser(createdUser);
+        setProfile(activeProfile);
+        localStorage.setItem(
+          STORAGE_AUTH_USER,
+          JSON.stringify({ user: createdUser, profile: activeProfile })
+        );
+        setLoading(false);
+        return { success: true, autoLogin: true };
+      }
+
+      setLoading(false);
+      return {
+        success: true,
+        autoLogin: false,
+        message: 'Account created. Please check your email to confirm your address before signing in.'
+      };
+    } catch (err) {
+      setLoading(false);
+      return {
+        success: false,
+        error: err.message || 'Unable to create account. Please verify your details and try again.'
+      };
+    }
   };
 
   const logout = async () => {

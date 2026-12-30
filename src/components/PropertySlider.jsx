@@ -2,8 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import { MapPin, BedDouble, Bath, Eye, X, MessageCircle, Phone, Calendar, ArrowRight, Home } from 'lucide-react';
+import { MapPin, BedDouble, Bath, Eye, X, MessageCircle, Calendar, ArrowRight } from 'lucide-react';
 import { propertyStore } from '../data/propertyStore';
+
+const FALLBACK_IMAGE =
+  'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80';
 
 export default function PropertySlider({ onOpenContact }) {
   const [properties, setProperties] = useState([]);
@@ -11,10 +14,8 @@ export default function PropertySlider({ onOpenContact }) {
   const [selectedProperty, setSelectedProperty] = useState(null);
 
   useEffect(() => {
-    // Synchronous load from local storage
     setProperties(propertyStore.getProperties());
 
-    // Asynchronous load from Supabase cloud
     propertyStore.fetchPropertiesAsync().then((cloudProps) => {
       if (cloudProps && Array.isArray(cloudProps)) {
         setProperties(cloudProps);
@@ -22,7 +23,6 @@ export default function PropertySlider({ onOpenContact }) {
     });
   }, []);
 
-  // Listen for Escape key to close modal and lock body scroll
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -43,58 +43,60 @@ export default function PropertySlider({ onOpenContact }) {
     };
   }, [selectedProperty]);
 
-  // If there are no listings yet, render an inviting onboarding showcase for prospective property owners
+  // Empty-state onboarding showcase
   if (!properties || properties.length === 0) {
     return (
-      <section id="portfolio" className="py-20 sm:py-24 bg-white text-slate-900 relative overflow-hidden">
-        <div id="properties" className="absolute -top-24 left-0 pointer-events-none"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="bg-white p-8 sm:p-14 border border-amber-200/80 rounded-3xl text-center max-w-4xl mx-auto space-y-6 shadow-sm relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-200/20 pointer-events-none blur-3xl opacity-50"></div>
-            
-            <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-amber-300/80 bg-amber-50 text-amber-900 text-xs uppercase tracking-widest font-bold mx-auto shadow-sm">
-              <Home className="w-4 h-4 text-gold-600" />
-              <span>Managed Properties Portfolio</span>
-            </div>
+      <section id="portfolio" className="py-20 sm:py-28 bg-white text-slate-900 relative">
+        <div id="properties" className="absolute -top-24 left-0 pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
+                Managed Properties Portfolio
+              </h2>
 
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Onboarding Premier <span className="text-gold-gradient-light">Properties</span>
-            </h2>
+              <p className="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl [text-wrap:pretty]">
+                We are currently onboarding residential and commercial properties across Lekki Phase 1, Ikoyi, Victoria Island, Ikeja GRA, and Abeokuta into our management register.
+              </p>
 
-            <p className="text-slate-700 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              We are currently onboarding selected residential and commercial assets across Lekki Phase 1, Ikoyi, Victoria Island, Ikeja GRA, and Abeokuta into our management register.
-            </p>
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onOpenContact && onOpenContact({ service: 'Full Property Management' })}
+                  className="min-h-[44px] px-6 py-3 rounded-lg bg-[#8A6218] hover:bg-[#724F12] text-white font-medium text-sm sm:text-base transition-colors duration-200 inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50"
+                >
+                  <span>Onboard Your Property</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-            <div className="grid sm:grid-cols-3 gap-4 pt-4 max-w-2xl mx-auto text-left">
-              <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200/80">
-                <span className="text-amber-900 font-bold text-xs uppercase tracking-wider block">90% Net Payout</span>
-                <span className="text-xs text-slate-600">Prompt remittance directly to your bank account</span>
-              </div>
-              <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200/80">
-                <span className="text-amber-900 font-bold text-xs uppercase tracking-wider block">Vetted Tenants</span>
-                <span className="text-xs text-slate-600">Verified identification, income, and solvent guarantors</span>
-              </div>
-              <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200/80">
-                <span className="text-amber-900 font-bold text-xs uppercase tracking-wider block">24/7 Portal</span>
-                <span className="text-xs text-slate-600">Real-time digital statements and photo inspections</span>
+                <a
+                  href="#calculator"
+                  className="min-h-[44px] px-6 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 hover:border-slate-500 font-medium text-sm sm:text-base transition-colors duration-200 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50"
+                >
+                  Calculate Rental Yield
+                </a>
               </div>
             </div>
 
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button
-                onClick={() => onOpenContact && onOpenContact({ service: 'Full Property Management' })}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gold-gradient text-slate-950 font-bold text-sm uppercase tracking-wider hover:brightness-110 transition-all flex items-center justify-center space-x-2 shadow-md"
-              >
-                <span>Onboard Your Property</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              
-              <a
-                href="#calculator"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-50 border border-amber-300/80 text-amber-900 font-bold text-sm uppercase tracking-wider hover:bg-gold-gradient hover:text-slate-950 transition-all text-center"
-              >
-                Calculate Rental Yield
-              </a>
+            <div className="lg:col-span-5 space-y-3.5">
+              <div className="bg-white p-5 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-lg font-semibold text-slate-900">90% Net Payout</h3>
+                <p className="text-sm text-slate-600 mt-1">
+                  Prompt rent remittance transferred directly to your bank account.
+                </p>
+              </div>
+              <div className="bg-white p-5 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-lg font-semibold text-slate-900">Vetted Tenants</h3>
+                <p className="text-sm text-slate-600 mt-1">
+                  Verified identification, income records, and solvent guarantors.
+                </p>
+              </div>
+              <div className="bg-white p-5 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-lg font-semibold text-slate-900">24/7 Owner Portal</h3>
+                <p className="text-sm text-slate-600 mt-1">
+                  Digital rent statements and dated photographic inspection reports.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -102,48 +104,47 @@ export default function PropertySlider({ onOpenContact }) {
     );
   }
 
-  // Derive unique categories dynamically from actual properties
-  const dynamicCategories = ['All', ...new Set(properties.map(p => p.propertyType).filter(Boolean))];
+  const dynamicCategories = ['All', ...new Set(properties.map((p) => p.propertyType).filter(Boolean))];
 
-  const filteredProperties = activeCategory === 'All'
-    ? properties
-    : properties.filter(p => p.propertyType?.toLowerCase() === activeCategory.toLowerCase());
+  const filteredProperties =
+    activeCategory === 'All'
+      ? properties
+      : properties.filter((p) => p.propertyType?.toLowerCase() === activeCategory.toLowerCase());
 
   return (
-    <section id="portfolio" className="py-24 bg-white text-slate-900 relative overflow-hidden">
-      <div id="properties" className="absolute -top-24 left-0 pointer-events-none"></div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+    <section id="portfolio" className="py-20 sm:py-28 bg-white text-slate-900 relative">
+      <div id="properties" className="absolute -top-24 left-0 pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-slate-200 pb-6 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-slate-200 gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full border border-amber-300/80 bg-amber-50 text-amber-900 text-xs uppercase tracking-widest font-bold shadow-sm">
-              <span>MANAGED PORTFOLIO &amp; LISTINGS</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Featured <span className="text-gold-gradient-light">Properties</span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
+              Featured Properties
             </h2>
-            <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-              Explore managed residences, commercial spaces, and premier developments under Royal Haven care.
+            <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
+              Managed residences, commercial spaces, and developments under Royal Haven oversight.
             </p>
           </div>
 
-          {/* Category Filter Tabs */}
           {dynamicCategories.length > 2 && (
-            <div className="flex flex-wrap gap-2">
-              {dynamicCategories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 text-xs uppercase tracking-wider font-bold rounded-xl transition-all duration-300 ${
-                    activeCategory === cat
-                      ? 'bg-gold-gradient text-slate-950 shadow-sm'
-                      : 'bg-amber-50/80 text-slate-700 border border-amber-200/80 hover:border-gold-500/60'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter properties by type">
+              {dynamicCategories.map((cat) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2 ${
+                      isActive
+                        ? 'bg-[#8A6218] border-[#8A6218] text-white'
+                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400 hover:text-slate-900'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -162,70 +163,68 @@ export default function PropertySlider({ onOpenContact }) {
             navigation
             pagination={{ clickable: true, dynamicBullets: true }}
             autoplay={{ delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true }}
-            className="rounded-2xl !pb-14"
+            className="rounded-xl !pb-14"
           >
             {filteredProperties.map((prop) => (
               <SwiperSlide key={prop.id} className="h-auto">
-                <div 
+                <article
                   onClick={() => setSelectedProperty(prop)}
-                  className="bg-white rounded-2xl overflow-hidden h-full flex flex-col justify-between border border-amber-200/80 hover:border-gold-500/60 shadow-sm hover:shadow-md group cursor-pointer hover:-translate-y-1.5 transition-all duration-300"
+                  className="bg-white rounded-xl overflow-hidden h-full flex flex-col justify-between border border-slate-200 hover:border-slate-300 group cursor-pointer transition-colors duration-200"
                 >
                   <div>
-                    {/* Property Image Container */}
-                    <div className="relative h-64 overflow-hidden bg-slate-100">
-                      <img 
-                        src={prop.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80'} 
-                        alt={prop.title} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    {/* Property Image */}
+                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                      <img
+                        src={prop.coverImage || FALLBACK_IMAGE}
+                        alt={prop.title}
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                      
-                      {/* Top Badges */}
-                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                        <span className="bg-white/95 border border-amber-200/80 text-amber-950 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider backdrop-blur-md shadow-sm">
-                          {prop.propertyType}
-                        </span>
-                        <span className={`px-2.5 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider backdrop-blur-md ${
-                          prop.status === 'Available' ? 'bg-emerald-900/90 text-emerald-100 border border-emerald-500/50' :
-                          prop.status === 'Rented' ? 'bg-amber-900/90 text-amber-100 border border-amber-500/50' :
-                          'bg-slate-900/90 text-slate-100 border border-slate-700'
-                        }`}>
-                          {prop.listingType} &bull; {prop.status}
-                        </span>
-                      </div>
-
-                      {/* Bottom Price in Cover */}
-                      <div className="absolute bottom-3 left-4 right-4">
-                        <span className="text-xl font-bold font-serif text-white block drop-shadow-sm">
-                          {prop.price}
+                      <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                        <span className="bg-slate-900/85 text-white px-2.5 py-1 rounded-md text-xs font-medium">
+                          {prop.status}
                         </span>
                       </div>
                     </div>
 
-                    {/* Content Details */}
+                    {/* Card Details */}
                     <div className="p-6 space-y-3">
-                      <div className="flex items-center text-xs text-amber-800 font-semibold">
-                        <MapPin className="w-3.5 h-3.5 mr-1 shrink-0 text-gold-600" />
-                        <span className="truncate">{prop.location}</span>
+                      <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
+                        <span className="font-medium text-slate-700">{prop.propertyType}</span>
+                        <span>{prop.listingType}</span>
                       </div>
 
-                      <h3 className="font-serif text-lg sm:text-xl font-bold text-slate-900 group-hover:text-amber-800 transition-colors leading-snug line-clamp-2">
+                      <h3 className="font-serif text-xl font-semibold text-slate-900 leading-snug line-clamp-2">
                         {prop.title}
                       </h3>
 
-                      {/* Specs Row */}
+                      <div className="flex items-center text-sm text-slate-600">
+                        <MapPin className="w-4 h-4 mr-1.5 shrink-0 text-slate-500" strokeWidth={1.75} />
+                        <span className="truncate">{prop.location}</span>
+                      </div>
+
+                      <div className="pt-1 font-serif text-xl font-semibold text-slate-900 tabular-nums">
+                        {prop.price}
+                      </div>
+
                       {(prop.bedrooms > 0 || prop.bathrooms > 0) && (
-                        <div className="flex items-center space-x-4 pt-2 text-xs text-slate-600">
+                        <div className="flex items-center gap-5 pt-2 text-sm text-slate-600 tabular-nums">
                           {prop.bedrooms > 0 && (
-                            <span className="flex items-center">
-                              <BedDouble className="w-4 h-4 text-gold-600 mr-1.5" />
-                              {prop.bedrooms} {prop.bedrooms === 1 ? 'Bed' : 'Beds'}
+                            <span className="flex items-center gap-1.5">
+                              <BedDouble className="w-4 h-4 text-slate-500" strokeWidth={1.75} />
+                              <span>
+                                {prop.bedrooms} {prop.bedrooms === 1 ? 'Bed' : 'Beds'}
+                              </span>
                             </span>
                           )}
                           {prop.bathrooms > 0 && (
-                            <span className="flex items-center">
-                              <Bath className="w-4 h-4 text-gold-600 mr-1.5" />
-                              {prop.bathrooms} {prop.bathrooms === 1 ? 'Bath' : 'Baths'}
+                            <span className="flex items-center gap-1.5">
+                              <Bath className="w-4 h-4 text-slate-500" strokeWidth={1.75} />
+                              <span>
+                                {prop.bathrooms} {prop.bathrooms === 1 ? 'Bath' : 'Baths'}
+                              </span>
                             </span>
                           )}
                         </div>
@@ -233,198 +232,197 @@ export default function PropertySlider({ onOpenContact }) {
                     </div>
                   </div>
 
-                  {/* Action Footer */}
-                  <div className="p-6 pt-0">
+                  {/* Card Footer */}
+                  <div className="px-6 pb-6 pt-0">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelectedProperty(prop);
                       }}
-                      className="w-full py-2.5 rounded-xl bg-amber-50 border border-amber-300/80 text-amber-950 text-xs font-bold uppercase tracking-wider hover:bg-gold-gradient hover:text-slate-950 transition-all duration-300 flex items-center justify-center space-x-1.5 shadow-sm cursor-pointer"
+                      className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-sm font-medium hover:border-[#8A6218] hover:text-[#8A6218] transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] focus-visible:ring-offset-2"
                     >
-                      <Eye className="w-4 h-4" />
+                      <Eye className="w-4 h-4" strokeWidth={1.75} />
                       <span>View Full Details</span>
                     </button>
                   </div>
-                </div>
+                </article>
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
-
       </div>
 
-      {/* Enlarged Property Details Modal via Portal at Root document.body */}
-      {selectedProperty && typeof document !== 'undefined' && createPortal(
-        <div 
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setSelectedProperty(null);
-            }
-          }}
-          className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 md:p-8 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-fadeIn"
-          style={{ isolation: 'isolate' }}
-        >
-          {/* Horizontal Rectangle Modal on Desktop */}
-          <div className="relative w-full max-w-5xl bg-white rounded-3xl border border-amber-200 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col lg:flex-row">
-            
-            {/* Prominent High-Contrast Close Button */}
-            <button
-              onClick={() => setSelectedProperty(null)}
-              aria-label="Close property modal"
-              className="absolute top-4 right-4 z-50 p-2.5 text-slate-700 hover:text-slate-950 bg-white/95 hover:bg-white rounded-full transition-all border border-slate-300 shadow-md cursor-pointer flex items-center space-x-1"
-            >
-              <X className="w-5 h-5" />
-              <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">Close</span>
-            </button>
+      {/* Property Details Modal */}
+      {selectedProperty &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="property-modal-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) {
+                setSelectedProperty(null);
+              }
+            }}
+            className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 md:p-8 bg-slate-950/75 overflow-y-auto"
+            style={{ isolation: 'isolate' }}
+          >
+            <div className="relative w-full max-w-5xl bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col lg:flex-row">
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => setSelectedProperty(null)}
+                aria-label="Close property modal"
+                className="absolute top-4 right-4 z-50 min-h-[44px] min-w-[44px] px-3 text-slate-700 hover:text-slate-950 bg-white hover:bg-slate-50 rounded-lg transition-colors duration-200 border border-slate-300 cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218]"
+              >
+                <X className="w-4 h-4" />
+                <span className="text-xs font-medium hidden sm:inline">Close</span>
+              </button>
 
-            {/* LEFT COLUMN: Cover Image, Price, Specs & WhatsApp Trigger (Desktop: 45% width) */}
-            <div className="lg:w-5/12 bg-slate-900 text-white p-6 sm:p-8 flex flex-col justify-between shrink-0 relative overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-800">
-              <div className="space-y-5 relative z-10">
-                {/* Cover Image */}
-                <div className="h-52 sm:h-64 rounded-2xl overflow-hidden border border-white/10 shadow-lg relative bg-slate-950">
-                  <img 
-                    src={selectedProperty.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80'} 
-                    alt={selectedProperty.title} 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-3 left-3 bg-slate-950/90 backdrop-blur-md text-amber-300 border border-gold-500/50 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-sm">
-                    {selectedProperty.propertyType}
+              {/* Left Column: Dark Architectural Summary */}
+              <div className="lg:w-5/12 bg-slate-900 text-slate-50 p-6 sm:p-8 flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-slate-800">
+                <div className="space-y-5">
+                  <div className="aspect-[16/10] rounded-xl overflow-hidden border border-slate-800 bg-slate-950 relative">
+                    <img
+                      src={selectedProperty.coverImage || FALLBACK_IMAGE}
+                      alt={selectedProperty.title}
+                      width="800"
+                      height="500"
+                      className="w-full h-full object-cover"
+                    />
+                    <span className="absolute top-3 left-3 bg-slate-900/90 text-white border border-slate-700 px-2.5 py-1 rounded-md text-xs font-medium">
+                      {selectedProperty.status}
+                    </span>
                   </div>
-                  <div className="absolute top-3 right-3 bg-emerald-950/90 text-emerald-300 border border-emerald-500/50 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-sm">
-                    {selectedProperty.listingType} &bull; {selectedProperty.status}
+
+                  <div className="space-y-1">
+                    <span className="text-xs text-slate-400 block">
+                      {selectedProperty.propertyType} ({selectedProperty.listingType})
+                    </span>
+                    <span className="text-2xl sm:text-3xl font-serif font-semibold text-[#E5C17B] tabular-nums block">
+                      {selectedProperty.price}
+                    </span>
+                  </div>
+
+                  {(selectedProperty.bedrooms > 0 || selectedProperty.bathrooms > 0) && (
+                    <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800 tabular-nums">
+                      {selectedProperty.bedrooms > 0 ? (
+                        <div className="bg-slate-800/80 p-3 rounded-lg border border-slate-700/70">
+                          <span className="text-xs text-slate-400 block">Bedrooms</span>
+                          <span className="text-sm font-medium text-white flex items-center gap-1.5 mt-0.5">
+                            <BedDouble className="w-4 h-4 text-slate-300" strokeWidth={1.75} />
+                            {selectedProperty.bedrooms} {selectedProperty.bedrooms === 1 ? 'Bed' : 'Beds'}
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="bg-slate-800/80 p-3 rounded-lg border border-slate-700/70 text-slate-300 text-xs flex items-center">
+                          <span>Commercial / Open</span>
+                        </div>
+                      )}
+
+                      {selectedProperty.bathrooms > 0 && (
+                        <div className="bg-slate-800/80 p-3 rounded-lg border border-slate-700/70">
+                          <span className="text-xs text-slate-400 block">Bathrooms</span>
+                          <span className="text-sm font-medium text-white flex items-center gap-1.5 mt-0.5">
+                            <Bath className="w-4 h-4 text-slate-300" strokeWidth={1.75} />
+                            {selectedProperty.bathrooms} {selectedProperty.bathrooms === 1 ? 'Bath' : 'Baths'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/70 flex items-start gap-2.5 text-sm text-slate-200">
+                    <MapPin className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <div>
+                      <span className="text-xs text-slate-400 block">Location</span>
+                      <span>{selectedProperty.location}</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Price Display */}
-                <div>
-                  <span className="text-xs text-amber-300/80 font-bold uppercase tracking-widest block">Asking Price / Rent</span>
-                  <span className="text-2xl sm:text-3xl font-serif font-bold text-white text-gold-gradient">
-                    {selectedProperty.price}
-                  </span>
+                <div className="pt-6 mt-6 border-t border-slate-800 space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedProperty(null);
+                      onOpenContact && onOpenContact();
+                    }}
+                    className="w-full min-h-[44px] py-3 px-4 rounded-lg text-sm font-medium bg-[#8A6218] hover:bg-[#724F12] text-white transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C17B]"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>Book Inspection</span>
+                  </button>
+
+                  <a
+                    href={`https://wa.me/2348153785297?text=Hello%20Royal%20Haven%2C%20I%20am%20interested%20in%20inquiring%20about%3A%20${encodeURIComponent(selectedProperty.title)}%20located%20at%20${encodeURIComponent(selectedProperty.location)}.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[44px] py-3 px-4 rounded-lg text-sm font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white transition-colors duration-200 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Inquire on WhatsApp</span>
+                  </a>
                 </div>
+              </div>
 
-                {/* Specs Box (Only displayed if bedrooms or bathrooms provided) */}
-                {(selectedProperty.bedrooms > 0 || selectedProperty.bathrooms > 0) && (
-                  <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
-                    {selectedProperty.bedrooms > 0 ? (
-                      <div className="bg-slate-800/80 p-3 rounded-xl border border-white/5">
-                        <span className="text-[11px] text-slate-400 block">Bedrooms</span>
-                        <span className="text-sm font-bold text-white flex items-center mt-0.5">
-                          <BedDouble className="w-4 h-4 text-gold-400 mr-1.5" />
-                          {selectedProperty.bedrooms} {selectedProperty.bedrooms === 1 ? 'Bed' : 'Beds'}
-                        </span>
-                      </div>
-                    ) : (
-                      <div className="bg-slate-800/80 p-3 rounded-xl border border-white/5 text-slate-400 text-xs flex items-center">
-                        <span>Commercial / Open</span>
-                      </div>
-                    )}
-
-                    {selectedProperty.bathrooms > 0 && (
-                      <div className="bg-slate-800/80 p-3 rounded-xl border border-white/5">
-                        <span className="text-[11px] text-slate-400 block">Bathrooms</span>
-                        <span className="text-sm font-bold text-white flex items-center mt-0.5">
-                          <Bath className="w-4 h-4 text-gold-400 mr-1.5" />
-                          {selectedProperty.bathrooms} {selectedProperty.bathrooms === 1 ? 'Bath' : 'Baths'}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Location Box */}
-                <div className="bg-slate-800/80 p-3.5 rounded-xl border border-white/5 flex items-start space-x-2.5 text-xs text-slate-300">
-                  <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+              {/* Right Column: Narrative */}
+              <div className="lg:w-7/12 p-6 sm:p-10 flex flex-col justify-between overflow-y-auto max-h-[85vh] overscroll-contain">
+                <div className="space-y-6">
                   <div>
-                    <span className="font-bold text-white block">Location / Neighborhood</span>
-                    <span>{selectedProperty.location}</span>
+                    <div className="flex items-center text-sm text-slate-600 mb-2">
+                      <MapPin className="w-4 h-4 mr-1.5 text-slate-500" strokeWidth={1.75} />
+                      <span>{selectedProperty.location}</span>
+                    </div>
+                    <h2
+                      id="property-modal-title"
+                      className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 leading-snug pr-16"
+                    >
+                      {selectedProperty.title}
+                    </h2>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h3 className="font-serif text-lg font-semibold text-slate-900 border-b border-slate-200 pb-2">
+                      Property Overview &amp; Key Features
+                    </h3>
+                    <p className="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                      {selectedProperty.description ||
+                        'Management details, property condition reports, and viewing arrangements are handled directly by Royal Haven Realty & Property Managers Ltd.'}
+                    </p>
+                  </div>
+
+                  <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 space-y-1.5">
+                    <h4 className="font-semibold text-slate-900">Royal Haven Verified Listing</h4>
+                    <p className="leading-relaxed">
+                      Every listing under our care undergoes title verification, tenant vetting, and scheduled physical inspections to protect landlord and tenant interests.
+                    </p>
                   </div>
                 </div>
-              </div>
 
-              {/* Direct Inquire Actions on Left Side */}
-              <div className="pt-6 mt-6 border-t border-white/10 space-y-2.5 relative z-10">
-                <a
-                  href={`https://wa.me/2348153785297?text=Hello%20Royal%20Haven%2C%20I%20am%20interested%20in%20inquiring%20about%3A%20${encodeURIComponent(selectedProperty.title)}%20located%20at%20${encodeURIComponent(selectedProperty.location)}.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl text-xs uppercase tracking-widest font-bold bg-[#25D366] hover:bg-[#20bd5a] text-white transition-all flex items-center justify-center space-x-2 shadow-sm"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Inquire on WhatsApp</span>
-                </a>
-
-                <button
-                  onClick={() => {
-                    setSelectedProperty(null);
-                    onOpenContact();
-                  }}
-                  className="w-full py-3 rounded-xl text-xs uppercase tracking-widest font-bold bg-gold-gradient hover:brightness-110 text-slate-950 transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>Book Inspection</span>
-                </button>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: Property Details & Narrative (Desktop: 55% width) */}
-            <div className="lg:w-7/12 p-6 sm:p-10 flex flex-col justify-between overflow-y-auto max-h-[85vh] overscroll-contain">
-              <div className="space-y-6">
-                {/* Title */}
-                <div>
-                  <div className="flex items-center text-xs text-gold-700 font-bold mb-2">
-                    <MapPin className="w-3.5 h-3.5 mr-1.5" />
-                    <span>{selectedProperty.location}</span>
+                <div className="pt-8 mt-8 border-t border-slate-200 flex items-center justify-between gap-4">
+                  <div className="text-left">
+                    <span className="text-xs text-slate-600 block">Managed by</span>
+                    <span className="text-sm font-medium text-slate-900">
+                      Royal Haven Realty &amp; Property Managers Ltd.
+                    </span>
                   </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-950 leading-snug pr-12 lg:pr-14">
-                    {selectedProperty.title}
-                  </h2>
-                </div>
 
-                {/* Property Description */}
-                <div className="space-y-3">
-                  <h4 className="font-serif text-base sm:text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
-                    Property Overview &amp; Key Features
-                  </h4>
-                  <p className="text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-                    {selectedProperty.description || 'Professional management details, property condition reports, and viewing arrangements are handled directly by Royal Haven Realty & Property Managers Ltd.'}
-                  </p>
-                </div>
-
-                {/* Verification & Trust Banner */}
-                <div className="bg-amber-50 p-4 sm:p-5 rounded-2xl border border-amber-300 text-xs text-slate-800 space-y-1.5">
-                  <h5 className="font-bold text-amber-950 uppercase tracking-wider">Royal Haven Verified Listing</h5>
-                  <p className="leading-relaxed">
-                    All listings under our care undergo title verification, tenancy vetting, and scheduled physical inspections to ensure transparency and investment security.
-                  </p>
-                </div>
-              </div>
-
-              {/* Bottom Close Action */}
-              <div className="pt-8 mt-8 border-t border-slate-200 flex items-center justify-between gap-4">
-                <div className="text-left">
-                  <span className="text-xs text-slate-700 font-semibold block">Managed by</span>
-                  <span className="text-[11px] text-slate-600">Royal Haven Realty & Property Managers Ltd.</span>
-                </div>
-
-                <div className="flex items-center space-x-3">
                   <button
                     type="button"
                     onClick={() => setSelectedProperty(null)}
-                    className="px-6 py-2.5 text-xs uppercase tracking-wider font-bold rounded-xl text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer"
+                    className="min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-lg text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218]"
                   >
                     Close
                   </button>
                 </div>
               </div>
             </div>
-
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

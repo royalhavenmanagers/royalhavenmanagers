@@ -1,4 +1,4 @@
-const CACHE_NAME = 'royalhaven-pwa-v2';
+const CACHE_NAME = 'royalhaven-pwa-v3';
 const STATIC_ASSETS = [
   '/',
   '/manifest.json',
@@ -61,7 +61,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => {
           return caches.match(request).then((cached) => {
-            return cached || caches.match('/admin') || caches.match('/');
+            return cached || caches.match('/');
           });
         })
     );

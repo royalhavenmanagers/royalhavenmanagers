@@ -27,3 +27,26 @@ If you want automatic confirmation emails sent from your own domain rather than 
 2. Add royalhaven.com.ng
 3. Add the three DNS records provided by Resend to your domain registrar
 4. Update RESEND_SENDER_EMAIL in Vercel to inquiries@royalhaven.com.ng
+
+### 4. Supabase Security and Schema Deployment
+Apply the tightened database rules and rotate the previously exposed service key.
+1. Open your Supabase Dashboard and go to Project Settings -> API
+2. Rotate the `service_role` key (`SUPABASE_SERVICE_ROLE_KEY`) and copy the new key for Vercel
+3. Open the SQL Editor in Supabase and run `supabase_schema_portal.sql` first
+4. Next, run `supabase_schema.sql` in the SQL Editor so `public.is_staff()` and the tightened Row Level Security policies on `posts`, `properties`, and `inquiries` are active
+5. Open Table Editor -> `public.profiles` and confirm every staff account has a staff role (`super_admin`, `property_manager`, `accountant`, or `maintenance_staff`)
+
+### 5. Vercel Environment Variables and Redeploy
+Add the required server and client environment variables so portal sync, admin login, and contact emails work in production.
+1. Open your Royal Haven project in Vercel and go to Settings -> Environment Variables
+2. Set `SUPABASE_SERVICE_ROLE_KEY` to the newly rotated service role key from Supabase
+3. Confirm `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set to your Supabase project URL and anon key
+4. Set `VITE_ADMIN_PASSWORD` to a strong password for Admin Portal access
+5. Set `RESEND_API_KEY` and `RESEND_SENDER_EMAIL` for consultation email delivery
+6. Go to Deployments and trigger a fresh Redeploy so the updated environment variables take effect
+
+### 6. Founder Content Updates (Pending Confirmation)
+Once the founder confirms the final office details, update the centralized data so every page stays in sync.
+1. Collect the new physical office address, map coordinates or Google Maps link, and any updated phone numbers, office hours, or team details
+2. Update the `office` block (and any contact or leadership fields) in `src/data/companyData.js` — the Navbar, Footer, and ContactModal pull from this single file
+3. Update the matching address and business details in the `RealEstateAgent` JSON-LD block inside `index.html`

@@ -1,201 +1,247 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Mail, Menu, X, ChevronRight, ShieldCheck, Lock } from 'lucide-react';
+import { Phone, Mail, Menu, X, ChevronRight, Lock, Download } from 'lucide-react';
 import { companyData } from '../data/companyData';
 
 export default function Navbar({ onOpenContact }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const primaryCorridor =
+    companyData.office?.primaryCorridor || 'Lagos & Ogun State';
+
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 16);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About Us', href: '#about' },
+    { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
-    { name: 'Income Calculator', href: '#calculator' },
+    { name: 'Calculator', href: '#calculator' },
     ...(companyData.showPortfolio ? [{ name: 'Portfolio', href: '#portfolio' }] : []),
     { name: 'Leadership', href: '#leadership' },
-    { name: 'Blog', href: '#blog' },
+    { name: 'Insights', href: '#blog' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
     <>
-      {/* Top Announcement & Direct Contact Bar */}
-      <div className="bg-amber-50/95 border-b border-amber-200/80 text-sm py-2 text-slate-700 hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-          <div className="flex items-center space-x-6">
-            <span className="flex items-center text-amber-950 font-bold">
-              <ShieldCheck className="w-4 h-4 text-gold-600 mr-2 shrink-0" />
-              Royal Haven Realty &amp; Property Managers Ltd.
+      {/* Direct contact utility strip */}
+      <div className="hidden md:block bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-4 min-w-0">
+            <span className="font-medium text-slate-900 truncate">
+              {companyData.name}
             </span>
-            <span className="text-amber-300">|</span>
-            <span className="text-slate-600 font-medium">Lagos State &amp; Ogun State Environs</span>
+            <span className="text-slate-300" aria-hidden="true">|</span>
+            <span className="truncate">{primaryCorridor}</span>
           </div>
 
-          <div className="flex items-center space-x-6">
-            <a href={`tel:${companyData.phones[0]}`} className="flex items-center text-slate-700 hover:text-gold-700 transition-colors font-medium">
-              <Phone className="w-4 h-4 text-gold-600 mr-1.5" />
+          <div className="flex items-center gap-5 shrink-0">
+            <a
+              href={`tel:${companyData.phones[0]}`}
+              className="inline-flex items-center gap-1.5 text-slate-700 hover:text-slate-900 transition-colors tabular-nums-lining"
+            >
+              <Phone className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
               <span>{companyData.formattedPhones[0]}</span>
             </a>
-            <a href={`mailto:${companyData.email}`} className="flex items-center text-slate-700 hover:text-gold-700 transition-colors font-medium">
-              <Mail className="w-4 h-4 text-gold-600 mr-1.5" />
+            <a
+              href={`mailto:${companyData.email}`}
+              className="inline-flex items-center gap-1.5 text-slate-700 hover:text-slate-900 transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
               <span>{companyData.email}</span>
-            </a>
-            <a href="#portal" className="flex items-center text-amber-900 hover:text-gold-700 transition-colors font-bold border-l border-amber-200 pl-4">
-              <Lock className="w-3.5 h-3.5 mr-1 text-gold-600" />
-              <span>Owner Portal</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Light Glass Navbar */}
-      <header className={`sticky top-0 z-40 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/95 backdrop-blur-md border-b border-amber-200/60 py-3.5 shadow-sm' 
-          : 'bg-white/80 backdrop-blur-sm border-b border-slate-100 py-4'
-      }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          
-          {/* Logo */}
-          <a href="#home" className="flex items-center space-x-3.5 group">
-            <img 
-              src="/images/logo-emblem.jpg" 
-              alt="Royal Haven Logo" 
-              className="h-12 sm:h-14 w-auto object-contain rounded-xl group-hover:scale-105 transition-transform duration-300"
+      {/* Main sticky architectural header */}
+      <header
+        className={`sticky top-0 z-40 bg-white border-b border-slate-200 transition-shadow duration-200 ${
+          isScrolled ? 'shadow-sm' : ''
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+          {/* Brand mark */}
+          <a
+            href="#home"
+            className="flex items-center gap-3 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 rounded-md"
+          >
+            <img
+              src="/images/logo-emblem.jpg"
+              alt="Royal Haven emblem"
+              width="44"
+              height="44"
+              className="h-11 w-11 object-contain rounded-lg border border-slate-200 shrink-0"
             />
             <div className="flex flex-col">
-              <span className="font-serif text-xl sm:text-2xl font-black tracking-wider text-slate-950 leading-tight">
-                ROYAL <span className="text-gold-gradient-light">HAVEN</span>
+              <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 leading-none">
+                Royal Haven
               </span>
-              <span className="text-[10px] sm:text-xs uppercase tracking-widest text-slate-900 font-sans font-extrabold">
-                Realty & Property Managers Ltd.
+              <span className="text-xs text-slate-600 font-medium mt-1 leading-none">
+                Realty &amp; Property Managers
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-7">
+          {/* Primary navigation */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-base text-slate-800 hover:text-gold-600 font-semibold tracking-wide transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gold-500 hover:after:w-full after:transition-all after:duration-300"
+                className="text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors py-2 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-brass hover:after:w-full after:transition-[width] after:duration-200"
               >
                 {link.name}
               </a>
             ))}
           </nav>
 
-          {/* Right Call To Action Button */}
-          <div className="hidden sm:flex items-center space-x-3">
+          {/* Primary & secondary actions */}
+          <div className="hidden sm:flex items-center gap-3">
             <a
               href="#portal"
-              className="px-4 py-2.5 text-xs uppercase tracking-wider font-bold rounded-xl text-slate-900 bg-amber-50 hover:bg-gold-500 hover:text-slate-950 border border-gold-500/40 transition-all duration-300 shadow-sm flex items-center space-x-1.5"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 text-sm font-medium text-slate-900 bg-white border border-slate-300 hover:border-slate-900 rounded-lg transition-colors"
             >
-              <Lock className="w-3.5 h-3.5 text-gold-600" />
+              <Lock className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
               <span>Owner Portal</span>
             </a>
 
             <button
+              type="button"
               onClick={onOpenContact}
-              className="relative inline-flex items-center justify-center px-5 py-2.5 text-xs uppercase tracking-wider font-bold rounded-xl text-slate-950 bg-gold-gradient hover:brightness-110 transition-all duration-300 shadow-sm hover:shadow-md group"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 text-sm font-medium text-white bg-brass hover:bg-brass-hover rounded-lg transition-colors cursor-pointer"
             >
-              <span>Contact Us</span>
-              <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+              <span>Book consultation</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile menu toggle */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-            className="lg:hidden p-2.5 rounded-xl border border-amber-300/70 text-slate-900 bg-amber-50/50 hover:bg-amber-100 transition-colors"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-300 text-slate-900 bg-white hover:bg-slate-50 transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </header>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Accessible mobile drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden bg-white/98 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-8 animate-fadeIn overflow-y-auto">
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          className="fixed inset-0 z-50 lg:hidden bg-white flex flex-col justify-between p-6 overflow-y-auto"
+        >
           <div>
-            <div className="flex items-center justify-between pb-6 border-b border-slate-200">
-              <div className="flex items-center space-x-3">
-                <img src="/images/logo-emblem.jpg" alt="Logo" className="h-12 w-auto object-contain rounded-lg" />
-                <span className="font-serif text-xl font-black text-slate-950">
-                  ROYAL <span className="text-gold-gradient-light">HAVEN</span>
-                </span>
-              </div>
-              <button 
+            <div className="flex items-center justify-between pb-5 border-b border-slate-200">
+              <a
+                href="#home"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 text-slate-700 hover:text-slate-950 rounded-lg border border-slate-200"
+                className="flex items-center gap-3"
               >
-                <X className="w-6 h-6" />
+                <img
+                  src="/images/logo-emblem.jpg"
+                  alt="Royal Haven emblem"
+                  width="40"
+                  height="40"
+                  className="h-10 w-10 object-contain rounded-lg border border-slate-200"
+                />
+                <span className="font-serif text-xl font-semibold text-slate-900">
+                  Royal Haven
+                </span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-300 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="flex flex-col space-y-5 mt-6">
+            <nav aria-label="Mobile navigation" className="flex flex-col mt-4 divide-y divide-slate-100">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-lg font-semibold text-slate-900 hover:text-gold-600 transition-colors flex items-center justify-between border-b border-slate-100 py-3 min-h-[48px]"
+                  className="min-h-[48px] py-3 text-base font-medium text-slate-900 hover:text-brass transition-colors flex items-center justify-between"
                 >
                   <span>{link.name}</span>
-                  <ChevronRight className="w-5 h-5 text-gold-500" />
+                  <ChevronRight className="w-4 h-4 text-slate-400" aria-hidden="true" />
                 </a>
               ))}
-              
+
               <a
                 href="#portal"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-bold text-amber-900 hover:text-amber-950 flex items-center space-x-2 border-b border-slate-100 py-3 min-h-[48px]"
+                className="min-h-[48px] py-3 text-base font-medium text-slate-900 hover:text-brass transition-colors flex items-center gap-2"
               >
-                <Lock className="w-4 h-4 text-gold-600 shrink-0" />
+                <Lock className="w-4 h-4 text-slate-600 shrink-0" aria-hidden="true" />
                 <span>Property Owner Portal</span>
               </a>
 
               <a
-                href={companyData.brochureUrl || "/royal-haven-company-profile.pdf"}
+                href={companyData.brochureUrl || '/royal-haven-company-profile.pdf'}
                 download
-                className="text-sm font-semibold text-slate-700 hover:text-gold-600 flex items-center space-x-2 py-2 min-h-[44px]"
+                className="min-h-[48px] py-3 text-sm font-medium text-slate-700 hover:text-brass transition-colors flex items-center gap-2"
               >
-                <span>Download Company Profile (PDF)</span>
+                <Download className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+                <span>Download company profile (PDF)</span>
               </a>
-            </div>
+            </nav>
           </div>
 
-          <div className="space-y-4 pt-6 border-t border-slate-200">
-            <a 
+          <div className="space-y-3 pt-6 border-t border-slate-200">
+            <a
               href={`tel:${companyData.phones[0]}`}
-              className="flex items-center justify-center space-x-2 py-4 rounded-xl border border-amber-300 text-slate-900 text-base font-semibold bg-amber-50/50"
+              className="flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-sm font-medium hover:border-slate-900 transition-colors tabular-nums-lining"
             >
-              <Phone className="w-5 h-5 text-gold-600" />
-              <span>Call Us: {companyData.phones[0]}</span>
+              <Phone className="w-4 h-4 text-slate-600" aria-hidden="true" />
+              <span>Call {companyData.formattedPhones[0]}</span>
             </a>
 
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenContact();
               }}
-              className="w-full py-4 text-center text-sm uppercase tracking-widest font-bold rounded-xl text-slate-950 bg-gold-gradient shadow-sm"
+              className="w-full min-h-[48px] px-4 py-3 text-center text-sm font-medium rounded-lg text-white bg-brass hover:bg-brass-hover transition-colors cursor-pointer"
             >
-              Request Consultation
+              Book consultation
             </button>
           </div>
         </div>

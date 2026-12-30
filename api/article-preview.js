@@ -37,8 +37,8 @@ const DEFAULT_ARTICLES = [
   }
 ];
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://pspftbflzfkbpndvhike.supabase.co';
-const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzcGZ0YmZsemZrYnBuZHZoaWtlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNjkzNjQsImV4cCI6MjEwMzk0NTM2NH0.OmVIINkXoqf9bnJQp9TQNfrimOnyOwskhpqIi9QnYm4';
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
+const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY;
 
 async function fetchArticleFromSupabase(targetSlug) {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
@@ -133,9 +133,9 @@ export default async function handler(req, res) {
   <meta name="twitter:card" content="summary_large_image">
   <script>window.location.replace('/#blog');</script>
 </head>
-<body style="background:#08080A;color:#fff;font-family:sans-serif;padding:40px;text-align:center;">
-  <h2>Royal Haven Realty & Property Managers Ltd.</h2>
-  <p><a href="/#blog" style="color:#D4AF37;">Click here to browse our real estate articles</a></p>
+<body style="background:#F8FAFC;color:#0F172A;font-family:system-ui,-apple-system,sans-serif;padding:40px;text-align:center;">
+  <h2 style="font-family:Georgia,serif;">Royal Haven Realty &amp; Property Managers Ltd.</h2>
+  <p style="margin-top:12px;"><a href="/#blog" style="color:#8A6218;font-weight:600;">Browse our property management insights</a></p>
 </body>
 </html>`;
 
@@ -204,8 +204,8 @@ export default async function handler(req, res) {
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #08080A;
-      color: #E2E8F0;
+      background-color: #F8FAFC;
+      color: #0F172A;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       min-height: 100vh;
       display: flex;
@@ -216,18 +216,17 @@ export default async function handler(req, res) {
     .card {
       max-width: 640px;
       width: 100%;
-      background: #121217;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
       text-align: left;
     }
     .image-wrap {
       width: 100%;
       height: 280px;
       position: relative;
-      background: #000;
+      background: #0F172A;
       overflow: hidden;
     }
     .image-wrap img {
@@ -239,29 +238,26 @@ export default async function handler(req, res) {
       position: absolute;
       top: 16px;
       left: 16px;
-      background: rgba(8, 8, 10, 0.85);
-      color: #D4AF37;
-      border: 1px solid #D4AF37;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
     }
     .content {
       padding: 28px;
     }
     h1 {
-      font-size: 22px;
-      line-height: 1.4;
-      color: #FFFFFF;
+      font-size: 24px;
+      line-height: 1.3;
+      color: #0F172A;
       margin-bottom: 12px;
       font-family: Georgia, serif;
     }
     p {
-      color: #94A3B8;
-      font-size: 14px;
+      color: #334155;
+      font-size: 15px;
       line-height: 1.6;
       margin-bottom: 24px;
     }
@@ -271,23 +267,21 @@ export default async function handler(req, res) {
       justify-content: center;
       width: 100%;
       padding: 14px 20px;
-      background: linear-gradient(135deg, #D4AF37 0%, #AA7C11 100%);
-      color: #08080A;
-      font-weight: 700;
+      background: #8A6218;
+      color: #FFFFFF;
+      font-weight: 600;
       font-size: 14px;
-      letter-spacing: 0.5px;
       border-radius: 8px;
       text-decoration: none;
-      text-transform: uppercase;
-      transition: opacity 0.2s ease;
+      transition: background-color 0.2s ease;
     }
     .btn:hover {
-      opacity: 0.92;
+      background: #724F12;
     }
     .redirect-note {
       text-align: center;
       font-size: 12px;
-      color: #64748B;
+      color: #475569;
       margin-top: 14px;
     }
   </style>

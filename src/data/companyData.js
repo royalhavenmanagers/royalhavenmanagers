@@ -2,12 +2,21 @@ export const companyData = {
   name: "Royal Haven Realty & Property Managers Ltd.",
   shortName: "Royal Haven",
   domain: "royalhaven.com.ng",
-  tagline: "Excellence in Property. Royalty in Service.",
+  tagline: "Disciplined Property Management. Dependable Returns.",
   motto: "Building Trust. Managing Excellence. Creating Value.",
   phones: ["08153785297", "08120850733"],
   formattedPhones: ["+234 815 378 5297", "+234 812 085 0733"],
   whatsapp: "2348153785297",
   email: "royalhavenrealtyproperty@gmail.com",
+  office: {
+    address: "Lagos & Ogun State Operational Hub (Address update pending)",
+    primaryCorridor: "Lekki Peninsula, Victoria Island, Ikoyi & Ikeja GRA, Lagos State",
+    ogunCoverage: "Abeokuta, Sagamu, Mowe & Surrounding Environs",
+    hours: "Monday – Saturday: 8:00 AM – 6:00 PM",
+    mapQuery: "Lekki+Phase+1,+Lagos,+Nigeria",
+    mapEmbedUrl: "https://maps.google.com/maps?q=Lekki+Phase+1,+Lagos,+Nigeria&t=&z=12&ie=UTF8&iwloc=&output=embed",
+    mapDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Lekki+Phase+1+Lagos+Nigeria"
+  },
   locations: [
     { city: "Lagos", state: "Lagos State", country: "Nigeria", region: "Lagos State & Surrounding Environs" },
     { city: "Ogun", state: "Ogun State", country: "Nigeria", region: "Ogun State & Surrounding Environs" }
@@ -25,40 +34,40 @@ export const companyData = {
     { label: "Trust", value: "Building Trust" },
     { label: "Excellence", value: "Managing Excellence" },
     { label: "Value", value: "Creating Value" },
-    { label: "Service", value: "Royalty in Service" }
+    { label: "Stewardship", value: "Accountable Service" }
   ],
   about: {
     title: "ABOUT ROYAL HAVEN",
-    subtitle: "Professional Property Management & Asset Protection Solutions",
-    description: "Royal Haven Realty & Property Managers Ltd. is a dedicated property management company committed to delivering reliable, transparent, and value-driven management solutions for landlords and property owners.",
+    subtitle: "Structured Property Management & Asset Stewardship",
+    description: "Royal Haven Realty & Property Managers Ltd. manages residential and commercial properties across Lagos and Ogun State, combining structured tenant vetting, scheduled inspections, and direct rent remittance.",
     quote: "Building Trust. Managing Excellence. Creating Value.",
-    vision: "To be the most trusted and preferred property management company in Nigeria, setting the standard for excellence, transparency, and reliable rent remittance.",
-    mission: "To deliver world-class property management solutions that maximize rental yield, protect investments, ensure peace of mind, and build enduring relationships with property owners."
+    vision: "To set the standard for transparent property management, asset preservation, and timely rent remittance across Nigeria.",
+    mission: "To deliver disciplined property management that protects asset value, maintains steady rental income, and provides clear reporting to property owners."
   },
   values: [
     {
       title: "INTEGRITY",
-      description: "We do the right thing, always."
+      description: "Every lease, maintenance quote, and rent remittance is handled honestly and documented clearly."
     },
     {
       title: "PROFESSIONALISM",
-      description: "We uphold the highest standards in everything we do."
+      description: "Consistent procedures across tenant screening, inspections, and statutory compliance."
     },
     {
       title: "TRANSPARENCY",
-      description: "We believe in clear communication and honest dealings."
+      description: "Itemized statements, photo-backed inspection reports, and direct communication with owners."
     },
     {
       title: "ACCOUNTABILITY",
-      description: "We take responsibility and deliver on our promises."
+      description: "Clear timelines and measurable follow-through on rent collection and facility upkeep."
     },
     {
       title: "EXCELLENCE",
-      description: "We are committed to continuous improvement and outstanding results."
+      description: "Proactive asset maintenance designed to preserve structural condition and rental value."
     },
     {
       title: "CLIENT SATISFACTION",
-      description: "We put our clients' needs first and exceed expectations."
+      description: "Responsive representation for both resident and diaspora landlords across every stage of tenancy."
     }
   ],
   partners: [
@@ -99,64 +108,64 @@ export const companyData = {
       title: "PROPERTY MANAGEMENT",
       icon: "Building2",
       image: "/images/services/property-management.jpg",
-      description: "We manage your property with professionalism, transparency, and maximum care to ensure value and peace of mind.",
-      features: ["Professional upkeep & care", "Day-to-day oversight", "Regular property reporting", "Peace of mind for owners"]
+      description: "End-to-end management covering rent collection, tenant relations, lease enforcement, and periodic owner reporting.",
+      features: ["Rent collection & remittance", "Day-to-day tenancy oversight", "Itemized financial statements", "Lease renewal management"]
     },
     {
       id: "facility-maintenance",
       title: "FACILITY & MAINTENANCE MANAGEMENT",
       icon: "Wrench",
       image: "/images/services/facility-maintenance.jpg",
-      description: "We coordinate routine upkeep, rapid repair response, and vetted artisan supervision to ensure your property remains in pristine condition.",
-      features: ["Routine property upkeep", "Vetted contractor supervision", "Prompt emergency repairs", "Cost-effective asset care"]
+      description: "Scheduled preventative maintenance, rapid repair coordination, and vetted contractor supervision to keep buildings sound.",
+      features: ["Routine property upkeep", "Vetted contractor supervision", "Prompt repair dispatch", "Transparent maintenance billing"]
     },
     {
       id: "lettings-leasing",
       title: "LETTINGS & LEASING",
       icon: "Key",
       image: "/images/services/lettings-leasing.jpg",
-      description: "We connect landlords with quality tenants and handle all leasing processes professionally and efficiently.",
-      features: ["Landlord & tenant matching", "Leasing documentation", "Efficient lease execution", "Professional tenant relations"]
+      description: "Targeted marketing, prospect viewings, and structured lease execution to minimize vacancy periods.",
+      features: ["Qualified tenant placement", "Tenancy agreement preparation", "Move-in inventory checks", "Structured handover process"]
     },
     {
       id: "surveying-valuation",
       title: "ESTATE SURVEYING & VALUATION",
       icon: "Compass",
       image: "/images/services/surveying-valuation.jpg",
-      description: "We provide accurate survey and valuation reports to support informed decisions and secure property investments.",
-      features: ["Accurate survey reports", "Valuation assessments", "Investment decision support", "Asset verification"]
+      description: "Accurate property surveys and market valuations to support acquisitions, financing, and rental pricing.",
+      features: ["Boundary & survey verification", "Current market valuations", "Rental yield benchmarks", "Asset condition reviews"]
     },
     {
       id: "tenant-screening",
       title: "TENANT SCREENING",
       icon: "UserCheck",
       image: "/images/services/tenant-screening.jpg",
-      description: "We conduct thorough background checks to ensure reliable tenants and protect your investments.",
-      features: ["Thorough background checks", "Document verification", "Reliable tenant selection", "Investment protection"]
+      description: "Multi-step identity, employment, and reference checks before any tenancy agreement is signed.",
+      features: ["Government ID verification", "Employment & income review", "Prior landlord references", "Guarantor documentation"]
     },
     {
       id: "property-documentation",
       title: "PROPERTY DOCUMENTATION",
       icon: "FileText",
       image: "/images/services/property-documentation.jpg",
-      description: "We handle documentation and verification with accuracy, ensuring your property is legally protected.",
-      features: ["Legal verification", "Document handling", "Accuracy & compliance", "Legal property protection"]
+      description: "Drafting, verification, and secure archiving of tenancy agreements, title documents, and compliance records.",
+      features: ["Title & document verification", "Custom tenancy agreements", "Regulatory compliance checks", "Digital document vault"]
     },
     {
       id: "property-inspection",
       title: "PROPERTY INSPECTION",
       icon: "ClipboardCheck",
       image: "/images/services/property-inspection.jpg",
-      description: "We carry out regular property inspections and provide reports to maintain standards and prevent issues.",
-      features: ["Regular physical inspections", "Detailed condition reports", "Preventative maintenance", "Standard enforcement"]
+      description: "Scheduled physical inspections with dated photographs and condition reports to catch wear early.",
+      features: ["Scheduled physical audits", "Photo-backed condition reports", "Preventative issue tracking", "Occupancy standard checks"]
     },
     {
       id: "property-advisory",
       title: "PROPERTY MANAGEMENT ADVISORY",
       icon: "TrendingUp",
       image: "/images/services/property-advisory.jpg",
-      description: "We provide expert advice on rental yield maximization, tenant retention strategies, and optimizing your property ROI.",
-      features: ["Rental yield optimization", "Tenant retention strategies", "Preventative care planning", "Tailored owner guidance"]
+      description: "Practical guidance on rent structuring, tenant retention, and capital improvements to strengthen long-term yield.",
+      features: ["Rental pricing strategy", "Tenant retention planning", "Capex & upkeep prioritization", "Portfolio performance reviews"]
     }
   ],
   leadership: [
@@ -165,7 +174,7 @@ export const companyData = {
       title: "CEO & Managing Director",
       role: "Strategic Vision & Executive Oversight",
       images: ["/images/team/ceo-navy-suit.jpg", "/images/team/ceo-taupe-suit.jpg"],
-      bio: "Leading Royal Haven Realty & Property Managers Ltd. with dedication to excellence, transparency, and royalty-grade property management across Lagos State, Ogun State, and surrounding environs.",
+      bio: "Oversees portfolio operations, client advisory, and asset stewardship for Royal Haven Realty & Property Managers Ltd. across Lagos State, Ogun State, and surrounding environs.",
       quote: "Every property under our care is managed with the same level of commitment as if it were our own."
     }
   ],
@@ -173,32 +182,32 @@ export const companyData = {
     {
       step: "01",
       title: "Initial Consultation",
-      description: "We understand your goals, evaluate your property needs, and provide expert guidance on the best management strategy."
+      description: "We review your property portfolio, ownership objectives, and management scope to outline a clear plan."
     },
     {
       step: "02",
       title: "Property Inspection",
-      description: "We conduct a thorough inspection and evaluation to determine the property's condition, value, and management requirements."
+      description: "We conduct a physical audit to document the building's condition, maintenance needs, and rental positioning."
     },
     {
       step: "03",
       title: "Agreement & Onboarding",
-      description: "We agree on terms, sign the management agreement, and onboard your property into our management system."
+      description: "We finalize management terms, execute the agreement, and record your property and documents in our portal."
     },
     {
       step: "04",
       title: "Tenant Selection",
-      description: "We market your property, screen tenants thoroughly, verify documents, and select reliable tenants that protect your investment."
+      description: "We market vacant units, screen applicants thoroughly, verify supporting documents, and execute the lease."
     },
     {
       step: "05",
       title: "Property Management",
-      description: "We handle rent collection, maintenance, repairs, inspections, compliance, and all day-to-day management activities."
+      description: "We oversee rent collection, routine inspections, maintenance supervision, and day-to-day tenant compliance."
     },
     {
       step: "06",
       title: "Reporting & Rent Remittance",
-      description: "We provide regular reports and financial statements, and remit rent to you promptly and transparently."
+      description: "We issue itemized statements and inspection summaries, and remit net rent directly to your designated account."
     }
   ],
   testimonials: [
