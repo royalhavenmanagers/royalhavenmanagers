@@ -6,6 +6,8 @@ const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 const isConfigured = Boolean(SUPABASE_URL && SUPABASE_KEY && !SUPABASE_URL.includes("your_project_url"));
 
+const isJwtToken = (value) => typeof value === 'string' && value.split('.').length === 3;
+
 const getAuthHeaders = async () => {
   let token = SUPABASE_KEY;
   try {
@@ -16,14 +18,17 @@ const getAuthHeaders = async () => {
       }
     }
   } catch {
-    // Fallback to anon key for public reads
+    // Fallback to anon/publishable key for public reads
   }
-  return {
+  const headers = {
     "Content-Type": "application/json",
     "apikey": SUPABASE_KEY,
-    "Authorization": `Bearer ${token}`,
     "Prefer": "return=representation"
   };
+  if (isJwtToken(token)) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
 };
 
 export const supabaseApi = {

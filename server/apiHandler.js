@@ -266,14 +266,18 @@ export async function handleContactSubmission(body, env = process.env) {
         created_at: new Date().toISOString()
       };
 
+      const dbHeaders = {
+        'apikey': supabaseKey,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      };
+      if (typeof supabaseKey === 'string' && supabaseKey.split('.').length === 3) {
+        dbHeaders['Authorization'] = `Bearer ${supabaseKey}`;
+      }
+
       const dbRes = await fetch(`${supabaseUrl}/rest/v1/inquiries`, {
         method: 'POST',
-        headers: {
-          'apikey': supabaseKey,
-          'Authorization': `Bearer ${supabaseKey}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=minimal'
-        },
+        headers: dbHeaders,
         body: JSON.stringify(dbPayload)
       });
 
