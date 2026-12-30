@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Calculator, Building2, UserCheck, Wrench, FileText, Clock } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Calculator, Building2, UserCheck, Wrench, FileText, Clock, MapPin } from 'lucide-react';
 import Hero from '../components/Hero';
 import PropertySlider from '../components/PropertySlider';
 import Testimonials from '../components/Testimonials';
@@ -84,7 +85,13 @@ export default function HomePage({ onOpenContact }) {
             </a>
           </div>
 
-          <div className="apple-panel overflow-hidden grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black/[0.07]">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="apple-panel overflow-hidden grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black/[0.07]"
+          >
             {CORE_SERVICES.map((svc) => {
               const Icon = svc.icon;
               return (
@@ -104,14 +111,20 @@ export default function HomePage({ onOpenContact }) {
                 </a>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 3. Compact Rental Income Calculator Callout Band */}
+      {/* 3. Animated Dark Mesh Rental Income Calculator Callout Band */}
       <section className="py-10 sm:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-900 text-slate-50 rounded-[22px] p-6 sm:p-8 lg:p-10 shadow-[0_14px_40px_rgba(15,23,42,0.16)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="animated-dark-mesh text-slate-50 rounded-[22px] p-6 sm:p-8 lg:p-10 shadow-[0_16px_44px_rgba(15,23,42,0.2)] flex flex-col md:flex-row md:items-center justify-between gap-6 border border-white/10"
+          >
             <div className="space-y-2.5 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-sm font-medium text-[#E5C17B]">
                 <Calculator className="w-4 h-4" />
@@ -128,11 +141,48 @@ export default function HomePage({ onOpenContact }) {
             <a
               href="/calculator"
               onClick={(e) => handleLink(e, '/calculator')}
-              className="w-full md:w-auto min-h-[48px] px-7 py-3 rounded-full bg-[#8A6218] hover:bg-[#724F12] text-white text-[15px] font-medium apple-press inline-flex items-center justify-center gap-2 shrink-0"
+              className="w-full md:w-auto min-h-[48px] px-7 py-3 rounded-full bg-[#8A6218] hover:bg-[#724F12] text-white text-[15px] font-medium apple-press inline-flex items-center justify-center gap-2 shrink-0 shadow-[0_6px_20px_rgba(138,98,24,0.35)]"
             >
               <span>Open Income Calculator</span>
               <ArrowRight className="w-4 h-4" />
             </a>
+          </motion.div>
+
+          {/* Local SEO Coverage Strip: Lagos, Ogun State & Diaspora */}
+          <div className="mt-6 grid sm:grid-cols-3 gap-3 sm:gap-4">
+            {[
+              {
+                href: '/property-management-lagos',
+                title: 'Lagos Property Managers',
+                desc: 'Lekki, Ikoyi, VI, Ikeja GRA, Magodo & Ajah',
+              },
+              {
+                href: '/property-management-ogun',
+                title: 'Ogun State Managers',
+                desc: 'Abeokuta, Arepo, Mowe, Ibafo, Sagamu & Ota',
+              },
+              {
+                href: '/diaspora-landlords',
+                title: 'Diaspora Landlords',
+                desc: 'UK, USA & Canada remote stewardship + 24/7 Portal',
+              },
+            ].map((loc) => (
+              <a
+                key={loc.href}
+                href={loc.href}
+                onClick={(e) => handleLink(e, loc.href)}
+                className="apple-card p-4 sm:p-5 flex items-center justify-between gap-3 group"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-base font-serif font-semibold text-[#1D1D1F] group-hover:text-[#8A6218] transition-colors">
+                    <MapPin className="w-4 h-4 text-[#8A6218] shrink-0" />
+                    <span className="truncate">{loc.title}</span>
+                  </div>
+                  <p className="text-sm text-slate-600 mt-0.5 line-clamp-1">{loc.desc}</p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#8A6218] group-hover:translate-x-0.5 transition-all shrink-0" />
+              </a>
+            ))}
           </div>
         </div>
       </section>

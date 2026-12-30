@@ -16,6 +16,7 @@ const BlogPage = lazy(() => import('./pages/BlogPage'));
 const ArticlePage = lazy(() => import('./pages/ArticlePage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
+const LocationSeoPage = lazy(() => import('./pages/LocationSeoPage'));
 const AdminPortal = lazy(() => import('./components/AdminPortal'));
 const OwnerPortal = lazy(() => import('./components/portal/OwnerPortal'));
 const OwnerLogin = lazy(() => import('./components/portal/OwnerLogin'));
@@ -92,6 +93,9 @@ function resolveRoute() {
   if (path === '/blog' || path === '/articles' || path === '/insights') return { page: 'blog', slug: null };
   if (path === '/privacy' || path === '/privacy-policy') return { page: 'privacy', slug: null };
   if (path === '/terms' || path === '/terms-of-service') return { page: 'terms', slug: null };
+  if (path === '/property-management-lagos') return { page: 'location', slug: 'lagos' };
+  if (path === '/property-management-ogun') return { page: 'location', slug: 'ogun' };
+  if (path === '/diaspora-landlords') return { page: 'location', slug: 'diaspora' };
 
   return { page: 'home', slug: null };
 }
@@ -192,6 +196,11 @@ function MainApp() {
             {routeState.page === 'terms' && (
               <Suspense fallback={<VaultLoader />}>
                 <TermsPage />
+              </Suspense>
+            )}
+            {routeState.page === 'location' && (
+              <Suspense fallback={<VaultLoader />}>
+                <LocationSeoPage locationKey={routeState.slug} onOpenContact={handleOpenContact} />
               </Suspense>
             )}
           </motion.div>

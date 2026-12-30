@@ -20,6 +20,9 @@
 ## Core Pages
 - [Homepage](https://www.royalhaven.com.ng/): Overview, key management terms (90% net payout, 24–48 hr remittance, 10% flat fee), core services snapshot, testimonials, and landlord FAQ.
 - [Services](https://www.royalhaven.com.ng/services): Full catalog of 8 services — Property Management, Facility & Maintenance Management, Lettings & Leasing, Estate Surveying & Valuation, Tenant Screening, Property Documentation, Property Inspection, and Property Management Advisory.
+- [Property Management in Lagos](https://www.royalhaven.com.ng/property-management-lagos): Residential, commercial, and facility management across Lekki Phase 1, Ikoyi, Victoria Island, Ikeja GRA, Magodo, Ajah, and Surulere.
+- [Property Management in Ogun State](https://www.royalhaven.com.ng/property-management-ogun): On-ground estate management, tenant screening, and rent collection across Abeokuta, Arepo, Magboro, Mowe, Ibafo, Sagamu, and Sango-Ota.
+- [Diaspora Landlords (UK, USA, Canada)](https://www.royalhaven.com.ng/diaspora-landlords): Remote property stewardship with photo-verified inspections, 90% direct rent remittance, and 24/7 Owner Portal access.
 - [Landlord Rental Income Calculator](https://www.royalhaven.com.ng/calculator): Free multi-currency (NGN, USD, GBP, CAD) estimator calculating annual and monthly 90% net landlord payout under Royal Haven's 10% flat fee.
 - [About & Executive Leadership](https://www.royalhaven.com.ng/about): Company profile, vision, mission, core values, and Managing Director Ibrahim Ridwan Olasunkanmi.
 - [Journal & Landlord Insights](https://www.royalhaven.com.ng/blog): Guides on tenant screening, rental yield optimization, and estate surveying in Lagos and Ogun State.

@@ -211,6 +211,9 @@ export default function Footer({ onOpenContact }) {
               <li><a href="/calculator" onClick={(e) => handleLink(e, '/calculator')} className="text-slate-300 hover:text-white transition-colors">Income Calculator</a></li>
               <li><a href="/about" onClick={(e) => handleLink(e, '/about')} className="text-slate-300 hover:text-white transition-colors">About &amp; Leadership</a></li>
               <li><a href="/blog" onClick={(e) => handleLink(e, '/blog')} className="text-slate-300 hover:text-white transition-colors">Journal &amp; Insights</a></li>
+              <li><a href="/property-management-lagos" onClick={(e) => handleLink(e, '/property-management-lagos')} className="text-slate-300 hover:text-white transition-colors">Lagos Managers</a></li>
+              <li><a href="/property-management-ogun" onClick={(e) => handleLink(e, '/property-management-ogun')} className="text-slate-300 hover:text-white transition-colors">Ogun State Managers</a></li>
+              <li><a href="/diaspora-landlords" onClick={(e) => handleLink(e, '/diaspora-landlords')} className="text-slate-300 hover:text-white transition-colors">Diaspora Landlords</a></li>
             </ul>
           </div>
 

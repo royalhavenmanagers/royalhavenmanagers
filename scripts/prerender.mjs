@@ -94,6 +94,57 @@ const ROUTES = [
       'Terms governing use of royalhaven.com.ng, the Landlord Rental Income Calculator, and the Property Owner Portal under the laws of the Federal Republic of Nigeria.',
   },
   {
+    path: '/property-management-lagos',
+    title: 'Property Management Company in Lagos (Lekki, Ikoyi, VI, Ikeja) | Royal Haven',
+    description:
+      'Trusted property managers in Lagos State. Full-service residential & commercial property management, tenant screening, facility maintenance, service charge administration, and 90% net rent remittance.',
+    h1: 'Trusted Property Managers in Lagos State',
+    summary:
+      'Royal Haven manages residential and commercial properties across Lekki Phase 1, Ikoyi, Victoria Island, Ikeja GRA, Magodo, Ajah, and Surulere with 90% net rent remitted in 24–48 hours.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Property Management in Lagos State',
+      serviceType: 'Property & Facility Management',
+      provider: { '@type': 'RealEstateAgent', name: 'Royal Haven Realty & Property Managers Ltd.', url: SITE_URL },
+      areaServed: ['Lekki Phase 1', 'Ikoyi', 'Victoria Island', 'Ikeja GRA', 'Magodo', 'Ajah', 'Surulere'],
+    },
+  },
+  {
+    path: '/property-management-ogun',
+    title: 'Property Managers in Ogun State (Abeokuta, Mowe, Ibafo, Arepo, Sagamu) | Royal Haven',
+    description:
+      'Professional property & estate management in Ogun State covering Abeokuta, Mowe, Ibafo, Arepo, Magboro, Sango-Ota, and Sagamu. Vetted tenants, routine inspections, and prompt 90% rent remittance.',
+    h1: 'Professional Property Managers in Ogun State',
+    summary:
+      'On-ground estate management, tenant screening, routine photo inspections, and 90% net rent remittance across Abeokuta, Arepo, Magboro, Mowe, Ibafo, Sagamu, and Sango-Ota.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Property Management in Ogun State',
+      serviceType: 'Property & Estate Management',
+      provider: { '@type': 'RealEstateAgent', name: 'Royal Haven Realty & Property Managers Ltd.', url: SITE_URL },
+      areaServed: ['Abeokuta', 'Arepo', 'Magboro', 'Mowe', 'Ibafo', 'Sagamu', 'Sango-Ota'],
+    },
+  },
+  {
+    path: '/diaspora-landlords',
+    title: 'Diaspora Landlord Property Management in Nigeria (UK, USA, Canada) | Royal Haven',
+    description:
+      'Manage your Nigerian property from the UK, USA, or Canada without caretaker stress. Royal Haven provides 90% net rent remittance, photo-verified inspections, vetted tenants, and a 24/7 Owner Portal.',
+    h1: 'Hands-Free Property Management for Diaspora Landlords',
+    summary:
+      'Zero caretaker leakage for UK, US, and Canada-based Nigerian landlords. Track 90% direct rent remittances and dated photo inspection reports from anywhere via the 24/7 Owner Portal.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Diaspora Landlord Property Management Nigeria',
+      serviceType: 'Remote Property Management',
+      provider: { '@type': 'RealEstateAgent', name: 'Royal Haven Realty & Property Managers Ltd.', url: SITE_URL },
+      areaServed: ['Lagos State, Nigeria', 'Ogun State, Nigeria'],
+    },
+  },
+  {
     path: '/article/key-things-about-tenant-screening-lagos-ogun',
     title: 'Key Things Property Owners in Lagos & Ogun State Must Know About Tenant Screening | Royal Haven',
     description:

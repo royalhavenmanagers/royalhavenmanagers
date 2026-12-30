@@ -106,6 +106,61 @@
   }
 }
 
+/* Animated Hero Mesh Gradient & Dark Shimmer Band */
+@keyframes meshDrift1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -28px, 0) scale(1.1); }
+}
+@keyframes meshDrift2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-36px, 32px, 0) scale(1.08); }
+}
+@keyframes meshDrift3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, 24px, 0) scale(1.12); }
+}
+@keyframes darkMeshShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-mesh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  will-change: transform;
+  pointer-events: none;
+}
+.hero-mesh-orb-1 {
+  top: -120px;
+  left: -80px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0) 70%);
+  animation: meshDrift1 14s ease-in-out infinite;
+}
+.hero-mesh-orb-2 {
+  top: 10%;
+  right: -100px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(99, 102, 241, 0.08) 45%, rgba(255, 255, 255, 0) 72%);
+  animation: meshDrift2 17s ease-in-out infinite;
+}
+.hero-mesh-orb-3 {
+  bottom: -140px;
+  left: 30%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(202, 138, 4, 0.18) 0%, rgba(14, 165, 233, 0.08) 50%, rgba(255, 255, 255, 0) 72%);
+  animation: meshDrift3 15s ease-in-out infinite;
+}
+.animated-dark-mesh {
+  background: linear-gradient(125deg, #0F172A 0%, #172554 38%, #1E293B 68%, #2B2112 100%);
+  background-size: 240% 240%;
+  animation: darkMeshShift 14s ease-in-out infinite;
+}
+
 /* Flat architectural scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

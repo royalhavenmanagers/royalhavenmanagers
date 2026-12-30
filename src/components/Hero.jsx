@@ -1,12 +1,32 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
 import { companyData } from '../data/companyData';
 import { navigateTo } from '../utils/seo';
+import HeroBackdrop from './HeroBackdrop';
 
 const APPLE_EASE = [0.16, 1, 0.3, 1];
 
 export default function Hero({ onOpenContact }) {
+  const [remitPercent, setRemitPercent] = useState(90);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let current = 60;
+    setRemitPercent(current);
+    const interval = setInterval(() => {
+      current += 3;
+      if (current >= 90) {
+        setRemitPercent(90);
+        clearInterval(interval);
+      } else {
+        setRemitPercent(current);
+      }
+    }, 28);
+    return () => clearInterval(interval);
+  }, []);
+
   const primaryCorridor =
     companyData.office?.primaryCorridor ||
     'Lekki, Ikoyi, Victoria Island, Ikeja GRA, and Ogun State';
@@ -14,9 +34,10 @@ export default function Hero({ onOpenContact }) {
   return (
     <section
       id="home"
-      className="bg-white pt-8 pb-12 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24"
+      className="relative overflow-hidden bg-gradient-to-br from-[#F8FAFC] via-white to-[#FBF8F1] pt-8 pb-12 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <HeroBackdrop />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Left column: Editorial copy & actions */}
           <motion.div
@@ -78,7 +99,7 @@ export default function Hero({ onOpenContact }) {
               <div className="px-2 sm:px-4">
                 <dt className="text-xs sm:text-sm text-slate-600 font-semibold">Net remittance</dt>
                 <dd className="mt-1 font-serif text-2xl sm:text-[2rem] font-bold text-[#8A6218] tabular-nums-lining leading-none">
-                  90%
+                  {remitPercent}%
                 </dd>
               </div>
               <div className="px-2 sm:px-4">
@@ -104,13 +125,13 @@ export default function Hero({ onOpenContact }) {
             className="lg:col-span-5"
           >
             <figure>
-              <div className="overflow-hidden rounded-[22px] border border-black/[0.07] bg-[#F5F5F7] shadow-[0_14px_40px_rgba(0,0,0,0.08)] aspect-[16/10] lg:aspect-[4/5]">
+              <div className="overflow-hidden rounded-[22px] border border-black/[0.07] bg-[#F5F5F7] shadow-[0_14px_40px_rgba(0,0,0,0.08)] aspect-[16/10] lg:aspect-[4/5] group">
                 <img
                   src="/images/hero-property.jpg"
                   alt="Managed residential property under Royal Haven stewardship in Lagos"
                   width="960"
                   height="1200"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
               <figcaption className="mt-3 text-sm text-slate-600 leading-relaxed">
