@@ -32,8 +32,7 @@ Do them in the order listed below — **Steps 1 & 2 (Supabase + Vercel) are the 
 2. Go to **Settings -> Environment Variables** and add/update:
    - `SUPABASE_SERVICE_ROLE_KEY` = *(the NEW rotated `service_role` key from Step 1)*
    - `VITE_SUPABASE_URL` = *(your Supabase Project URL)*
-   - `VITE_SUPABASE_ANON_KEY` = *(your Supabase `anon` public key)*
-   - `VITE_ADMIN_PASSWORD` = *(a strong private password for local Admin fallback)*
+   - `VITE_SUPABASE_ANON_KEY` = *(your Supabase `sb_publishable_...` key)*
    - `RESEND_API_KEY` = *(your Resend API key from https://resend.com/api-keys)*
    - `RESEND_SENDER_EMAIL` = `Royal Haven Inquiries <onboarding@resend.dev>` *(until Step 3 is verified)*
    - `EMAIL_RECEIVER` = `royalhavenrealtyproperty@gmail.com`

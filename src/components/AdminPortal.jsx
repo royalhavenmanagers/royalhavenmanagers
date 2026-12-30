@@ -1109,50 +1109,47 @@ export default function AdminPortal({ onReturnHome }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     setAuthError('');
-    setAuthLoading(true);
+    setAuthInfo('');
 
+    const normalizedEmail = adminEmail.trim().toLowerCase();
+    if (!normalizedEmail || !password) {
+      setAuthError('Enter your staff email and password to sign in.');
+      return;
+    }
+
+    if (!supabase) {
+      setAuthError('Supabase Auth is not configured.');
+      return;
+    }
+
+    setAuthLoading(true);
     const STAFF_ROLES = ['super_admin', 'property_manager', 'accountant', 'maintenance_staff'];
 
-    // Primary: Supabase Auth for staff accounts (provides JWT for RLS & /api/portal-sync)
-    if (adminEmail.trim() && supabase) {
-      try {
-        const data = await authApi.signIn(adminEmail.trim().toLowerCase(), password);
-        if (data?.user) {
-          const { data: prof, error: profErr } = await supabase
-            .from('profiles')
-            .select('role')
-            .eq('id', data.user.id)
-            .single();
+    try {
+      const data = await authApi.signIn(normalizedEmail, password);
+      if (data?.user) {
+        const { data: prof, error: profErr } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', data.user.id)
+          .single();
 
-          if (profErr || !prof || !STAFF_ROLES.includes(prof.role)) {
-            await authApi.signOut();
-            setAuthError('This account does not have staff privileges in public.profiles.');
-            setAuthLoading(false);
-            return;
-          }
-
-          setIsAuth(true);
-          loadData();
-          portalStore.syncWithCloud();
+        if (profErr || !prof || !STAFF_ROLES.includes(prof.role)) {
+          await authApi.signOut();
+          setAuthError('This account does not have staff privileges in public.profiles.');
           setAuthLoading(false);
           return;
         }
-      } catch (err) {
-        setAuthError(err.message || 'Invalid staff email or password.');
-        setAuthLoading(false);
-        return;
-      }
-    }
 
-    // Secondary: Local env password fallback (only when staff email is omitted)
-    const res = blogStore.login(password);
-    if (res.success) {
-      setIsAuth(true);
-      loadData();
-    } else {
-      setAuthError(res.error || 'Enter your staff email and password to sign in.');
+        setIsAuth(true);
+        loadData();
+        portalStore.syncWithCloud();
+      }
+    } catch (err) {
+      setAuthError(err.message || 'Invalid staff email or password.');
+    } finally {
+      setAuthLoading(false);
     }
-    setAuthLoading(false);
   };
 
   const handleForgotPassword = async () => {
@@ -1211,24 +1208,29 @@ export default function AdminPortal({ onReturnHome }) {
     setIsAuth(false);
   };
 
-  const handleChangePassword = (e) => {
+  const handleChangePassword = async (e) => {
     e.preventDefault();
     setPwdError('');
     setPwdSuccess('');
+
+    if (!newPwd || newPwd.trim().length < 8) {
+      setPwdError("New password must be at least 8 characters.");
+      return;
+    }
 
     if (newPwd !== confirmPwd) {
       setPwdError("New password and confirmation do not match.");
       return;
     }
 
-    const res = blogStore.changePassword(currentPwd, newPwd);
-    if (res.success) {
-      setPwdSuccess(res.message || "Password updated successfully!");
+    try {
+      await authApi.updatePassword(newPwd.trim());
+      setPwdSuccess("Your Supabase staff password has been updated!");
       setCurrentPwd('');
       setNewPwd('');
       setConfirmPwd('');
-    } else {
-      setPwdError(res.error || "Failed to update password.");
+    } catch (err) {
+      setPwdError(err.message || "Failed to update password. Please sign in again and retry.");
     }
   };
 
@@ -1473,14 +1475,15 @@ export default function AdminPortal({ onReturnHome }) {
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <label htmlFor="admin-email" className="block text-xs font-semibold text-slate-800 mb-1.5">
-                  Staff Email (Supabase Auth)
+                  Staff Email
                 </label>
                 <input
                   id="admin-email"
                   type="email"
+                  required
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
-                  placeholder="staff@royalhaven.com.ng"
+                  placeholder="royalhavenrealtyproperty@gmail.com"
                   autoComplete="email"
                   className="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-[#8A6218] transition-colors"
                 />
