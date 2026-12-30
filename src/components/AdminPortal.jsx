@@ -10,7 +10,7 @@ import { blogStore } from '../data/blogStore';
 import { propertyStore } from '../data/propertyStore';
 import { portalStore } from '../data/portalStore';
 import { analyticsStore } from '../data/analyticsStore';
-import { compressImageFile } from '../utils/imageCompressor';
+import { compressImageFile, isImageFile } from '../utils/imageCompressor';
 import { supabase, authApi } from '../lib/supabaseClient';
 import { useAuth } from '../context/AuthContext';
 
@@ -646,21 +646,45 @@ export default function AdminPortal({ onReturnHome }) {
   // -------------------------------------------------------------
   // DOCUMENT VAULT HANDLERS
   // -------------------------------------------------------------
-  const handleDocumentFileUpload = (file) => {
+  const handleDocumentFileUpload = async (file) => {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const sizeInMb = (file.size / (1024 * 1024)).toFixed(1);
-      const ext = file.name.split('.').pop().toUpperCase();
-      setDocFormData(prev => ({
-        ...prev,
-        fileName: file.name,
-        fileSize: `${sizeInMb} MB (${ext})`,
-        fileUrl: reader.result,
-        title: prev.title || file.name.replace(/\.[^/.]+$/, "")
-      }));
-    };
-    reader.readAsDataURL(file);
+    try {
+      const ext = (file.name.split('.').pop() || 'FILE').toUpperCase();
+      if (isImageFile(file)) {
+        const compressed = await compressImageFile(file, 1080, 0.76);
+        const kb = Math.round((compressed.length * 3) / 4 / 1024);
+        setDocFormData(prev => ({
+          ...prev,
+          fileName: file.name,
+          fileSize: `${kb} KB (Optimized ${ext})`,
+          fileUrl: compressed,
+          title: prev.title || file.name.replace(/\.[^/.]+$/, "")
+        }));
+        showNotification("Document image optimized and ready to save.");
+        return;
+      }
+
+      if (file.size > 2.5 * 1024 * 1024) {
+        alert("PDF/document files over 2.5 MB cannot be stored directly in the browser vault. Please compress the PDF or paste a Google Drive / cloud link instead.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const sizeInMb = (file.size / (1024 * 1024)).toFixed(2);
+        setDocFormData(prev => ({
+          ...prev,
+          fileName: file.name,
+          fileSize: `${sizeInMb} MB (${ext})`,
+          fileUrl: reader.result,
+          title: prev.title || file.name.replace(/\.[^/.]+$/, "")
+        }));
+      };
+      reader.onerror = () => alert("Could not read this file. Please try again.");
+      reader.readAsDataURL(file);
+    } catch (err) {
+      alert(err.message || "Failed to process document file.");
+    }
   };
 
   const handleSaveDocument = (e) => {
@@ -704,19 +728,26 @@ export default function AdminPortal({ onReturnHome }) {
   // -------------------------------------------------------------
   // ROUTINE INSPECTIONS HANDLERS
   // -------------------------------------------------------------
-  const handleInspectionPhotoUpload = (files) => {
+  const handleInspectionPhotoUpload = async (files) => {
     if (!files || files.length === 0) return;
-    const fileArray = Array.from(files);
-    fileArray.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setInspFormData(prev => ({
-          ...prev,
-          photos: [...(prev.photos || []), reader.result]
-        }));
-      };
-      reader.readAsDataURL(file);
-    });
+    const fileArray = Array.from(files).slice(0, 6);
+    setIsUploadingImage(true);
+    try {
+      const compressedPhotos = [];
+      for (const file of fileArray) {
+        const dataUrl = await compressImageFile(file, 960, 0.72);
+        compressedPhotos.push(dataUrl);
+      }
+      setInspFormData(prev => ({
+        ...prev,
+        photos: [...(prev.photos || []), ...compressedPhotos]
+      }));
+      showNotification(`${compressedPhotos.length} inspection photo(s) compressed and attached!`);
+    } catch (err) {
+      alert(err.message || "Failed to process inspection photo(s).");
+    } finally {
+      setIsUploadingImage(false);
+    }
   };
 
   const handleSaveInspection = (e) => {
@@ -1183,21 +1214,21 @@ export default function AdminPortal({ onReturnHome }) {
     setArticleSubTab('editor');
   };
 
-  const handleDeleteArticle = (id) => {
+  const handleDeleteArticle = async (id) => {
     if (window.confirm("Are you sure you want to delete this blog post permanently?")) {
-      const updated = blogStore.deletePost(id);
-      setPosts(updated);
-      showNotification("Article deleted successfully.");
+      const result = await blogStore.deletePost(id);
+      setPosts(Array.isArray(result?.posts) ? result.posts : blogStore.getPosts());
+      showNotification(result?.cloudSynced ? "Article deleted from live database." : "Article deleted locally.");
     }
   };
 
-  const handleToggleArticleStatus = (id) => {
-    const updated = blogStore.togglePublishStatus(id);
-    setPosts(updated);
+  const handleToggleArticleStatus = async (id) => {
+    const updated = await blogStore.togglePublishStatus(id);
+    setPosts(Array.isArray(updated) ? updated : blogStore.getPosts());
     showNotification("Publish status updated.");
   };
 
-  const handleSaveArticle = (e) => {
+  const handleSaveArticle = async (e) => {
     e.preventDefault();
     if (!articleFormData.title || !articleFormData.content) {
       alert("Please fill in both the Title and Article Content.");
@@ -1209,25 +1240,30 @@ export default function AdminPortal({ onReturnHome }) {
       ...(editingArticleId ? { id: editingArticleId } : {})
     };
 
-    blogStore.savePost(payload);
+    const result = await blogStore.savePost(payload);
     loadData();
     setArticleSubTab('list');
-    showNotification(editingArticleId ? "Article updated successfully!" : "New article published successfully!");
+    if (result?.cloudSynced) {
+      showNotification(editingArticleId ? "Article updated & synced to live database!" : "New article published & synced to live database!");
+    } else {
+      showNotification(editingArticleId ? "Article saved locally (sign in with Supabase staff email to sync live)." : "Article saved locally (sign in with Supabase staff email to sync live).");
+    }
   };
 
   // Article Image File Upload
   const handleArticleImageUpload = async (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (!file) return;
     try {
       setIsUploadingImage(true);
-      const dataUrl = await compressImageFile(file, 1200, 0.82);
+      const dataUrl = await compressImageFile(file, 1080, 0.78);
       setArticleFormData(prev => ({ ...prev, coverImage: dataUrl }));
       showNotification("Article image uploaded and compressed successfully!");
     } catch (err) {
       alert(err.message);
     } finally {
       setIsUploadingImage(false);
+      e.target.value = '';
     }
   };
 
@@ -1290,25 +1326,30 @@ export default function AdminPortal({ onReturnHome }) {
       ...(editingPropertyId ? { id: editingPropertyId } : {})
     };
 
-    await propertyStore.saveProperty(payload);
+    const result = await propertyStore.saveProperty(payload);
     loadData();
     setPropertySubTab('list');
-    showNotification(editingPropertyId ? "Property updated successfully!" : "New property listed successfully!");
+    if (result?.cloudSynced) {
+      showNotification(editingPropertyId ? "Property updated & synced to live database!" : "New property listed & synced to live database!");
+    } else {
+      showNotification(editingPropertyId ? "Property saved locally (sign in with Supabase staff email to sync live)." : "Property saved locally (sign in with Supabase staff email to sync live).");
+    }
   };
 
   // Property Image File Upload
   const handlePropertyImageUpload = async (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (!file) return;
     try {
       setIsUploadingImage(true);
-      const dataUrl = await compressImageFile(file, 1280, 0.85);
+      const dataUrl = await compressImageFile(file, 1080, 0.78);
       setPropertyFormData(prev => ({ ...prev, coverImage: dataUrl }));
       showNotification("Property image uploaded and optimized successfully!");
     } catch (err) {
       alert(err.message);
     } finally {
       setIsUploadingImage(false);
+      e.target.value = '';
     }
   };
 
@@ -4975,18 +5016,35 @@ export default function AdminPortal({ onReturnHome }) {
                   <input
                     type="file"
                     accept=".pdf,image/*"
-                    onChange={(e) => {
-                      const file = e.target.files[0];
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
                       if (!file) return;
-                      const reader = new FileReader();
-                      reader.onload = () => {
-                        setMaintenanceFormData(prev => ({
-                          ...prev,
-                          invoiceUrl: reader.result,
-                          invoiceName: file.name
-                        }));
-                      };
-                      reader.readAsDataURL(file);
+                      try {
+                        if (isImageFile(file)) {
+                          const compressed = await compressImageFile(file, 1080, 0.76);
+                          setMaintenanceFormData(prev => ({
+                            ...prev,
+                            invoiceUrl: compressed,
+                            invoiceName: file.name
+                          }));
+                        } else if (file.size > 2.5 * 1024 * 1024) {
+                          alert("Invoice PDF is over 2.5 MB. Please upload a smaller PDF or photo.");
+                        } else {
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            setMaintenanceFormData(prev => ({
+                              ...prev,
+                              invoiceUrl: reader.result,
+                              invoiceName: file.name
+                            }));
+                          };
+                          reader.readAsDataURL(file);
+                        }
+                      } catch (err) {
+                        alert(err.message || "Failed to process invoice file.");
+                      } finally {
+                        e.target.value = '';
+                      }
                     }}
                     className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-gold-400 hover:file:bg-slate-800 cursor-pointer"
                   />

@@ -131,17 +131,28 @@ function verifyAdminPassword(candidate) {
   return { configured: false, valid: false };
 }
 
+function safeSavePosts(posts) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    return true;
+  } catch (err) {
+    console.warn("localStorage quota reached for blog posts:", err.message);
+    return false;
+  }
+}
+
 export const blogStore = {
   getPosts: () => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
       }
     } catch (e) {
       console.error("Error reading blog store:", e);
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ARTICLES));
+    safeSavePosts(DEFAULT_ARTICLES);
     return DEFAULT_ARTICLES;
   },
 
@@ -150,7 +161,7 @@ export const blogStore = {
     if (supabaseApi.isAvailable()) {
       const cloudPosts = await supabaseApi.fetchPosts();
       if (cloudPosts && cloudPosts.length > 0) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudPosts));
+        safeSavePosts(cloudPosts);
         return cloudPosts;
       }
     }
@@ -166,43 +177,56 @@ export const blogStore = {
     const posts = blogStore.getPosts();
     let updated;
     let targetPost;
-    
+    let cloudSynced = false;
+
+    const generatedSlug =
+      (postData.slug || postData.title || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '') || `article-${Date.now()}`;
+
     if (postData.id) {
-      // Edit existing
-      targetPost = { ...postData, date: new Date().toISOString().split('T')[0] };
-      updated = posts.map(p => p.id === postData.id ? targetPost : p);
-      if (supabaseApi.isAvailable()) {
-        supabaseApi.updatePost(targetPost);
-      }
-    } else {
-      // Create new
       targetPost = {
         ...postData,
-        id: `blog-${Date.now()}`,
-        slug: postData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
+        slug: generatedSlug,
+        date: postData.date || new Date().toISOString().split('T')[0]
+      };
+      updated = posts.map(p => p.id === postData.id ? targetPost : p);
+      if (supabaseApi.isAvailable()) {
+        const res = await supabaseApi.updatePost(targetPost);
+        cloudSynced = Boolean(res);
+      }
+    } else {
+      const newId = `blog-${Date.now()}`;
+      targetPost = {
+        ...postData,
+        id: newId,
+        slug: generatedSlug || newId,
         date: new Date().toISOString().split('T')[0],
-        readTime: `${Math.max(3, Math.ceil((postData.content || '').split(' ').length / 150))} min read`,
+        readTime: `${Math.max(3, Math.ceil((postData.content || '').split(/\s+/).length / 150))} min read`,
         status: postData.status || "published",
         author: postData.author || "Royal Haven Management Team"
       };
       updated = [targetPost, ...posts];
       if (supabaseApi.isAvailable()) {
-        supabaseApi.insertPost(targetPost);
+        const res = await supabaseApi.insertPost(targetPost);
+        cloudSynced = Boolean(res);
       }
     }
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    return updated;
+    safeSavePosts(updated);
+    return { posts: updated, post: targetPost, cloudSynced };
   },
 
   deletePost: async (id) => {
     const posts = blogStore.getPosts();
     const updated = posts.filter(p => p.id !== id);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    safeSavePosts(updated);
+    let cloudSynced = false;
     if (supabaseApi.isAvailable()) {
-      supabaseApi.deletePost(id);
+      cloudSynced = Boolean(await supabaseApi.deletePost(id));
     }
-    return updated;
+    return { posts: updated, cloudSynced };
   },
 
   togglePublishStatus: async (id) => {
@@ -215,9 +239,9 @@ export const blogStore = {
       }
       return p;
     });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    safeSavePosts(updated);
     if (supabaseApi.isAvailable() && target) {
-      supabaseApi.updatePost(target);
+      await supabaseApi.updatePost(target);
     }
     return updated;
   },

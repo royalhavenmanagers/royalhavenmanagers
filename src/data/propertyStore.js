@@ -12,6 +12,16 @@ const isDemoId = (id) => {
          id.startsWith('prop-lekki');
 };
 
+function safeSaveProperties(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    return true;
+  } catch (err) {
+    console.warn("localStorage quota reached for properties:", err.message);
+    return false;
+  }
+}
+
 export const propertyStore = {
   // Synchronous read (defaults to real properties added by admin or synced from cloud)
   getProperties: () => {
@@ -22,7 +32,7 @@ export const propertyStore = {
         if (Array.isArray(parsed)) {
           const cleaned = parsed.filter(p => !isDemoId(p.id));
           if (cleaned.length !== parsed.length) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
+            safeSaveProperties(cleaned);
           }
           return cleaned;
         }
@@ -38,7 +48,7 @@ export const propertyStore = {
     if (supabaseApi.isAvailable()) {
       const cloudProps = await supabaseApi.fetchProperties();
       if (cloudProps && Array.isArray(cloudProps)) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudProps));
+        safeSaveProperties(cloudProps);
         return cloudProps;
       }
     }
@@ -48,11 +58,18 @@ export const propertyStore = {
   saveProperty: async (propData) => {
     const properties = propertyStore.getProperties();
     const isEditing = Boolean(propData.id);
+    const generatedSlug =
+      (propData.slug || propData.title || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '') || `prop-${Date.now()}`;
 
     let savedProp;
+    let cloudSynced = false;
     if (isEditing) {
       savedProp = {
         ...propData,
+        slug: generatedSlug,
         updatedAt: new Date().toISOString()
       };
       const idx = properties.findIndex(p => p.id === propData.id);
@@ -61,37 +78,39 @@ export const propertyStore = {
       } else {
         properties.unshift(savedProp);
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+      safeSaveProperties(properties);
 
       if (supabaseApi.isAvailable()) {
-        supabaseApi.updateProperty(savedProp);
+        cloudSynced = Boolean(await supabaseApi.updateProperty(savedProp));
       }
     } else {
+      const newId = `prop-${Date.now()}`;
       savedProp = {
         ...propData,
-        id: `prop-${Date.now()}`,
-        slug: propData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
+        id: newId,
+        slug: generatedSlug || newId,
         createdAt: new Date().toISOString()
       };
       properties.unshift(savedProp);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+      safeSaveProperties(properties);
 
       if (supabaseApi.isAvailable()) {
-        supabaseApi.insertProperty(savedProp);
+        cloudSynced = Boolean(await supabaseApi.insertProperty(savedProp));
       }
     }
 
-    return savedProp;
+    return { property: savedProp, cloudSynced };
   },
 
   deleteProperty: async (id) => {
     let properties = propertyStore.getProperties();
     properties = properties.filter(p => p.id !== id);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+    safeSaveProperties(properties);
 
+    let cloudSynced = false;
     if (supabaseApi.isAvailable()) {
-      supabaseApi.deleteProperty(id);
+      cloudSynced = Boolean(await supabaseApi.deleteProperty(id));
     }
-    return true;
+    return { deleted: true, cloudSynced };
   }
 };
