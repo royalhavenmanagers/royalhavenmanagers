@@ -11,10 +11,16 @@ import {
   Download,
 } from 'lucide-react';
 import { companyData } from '../data/companyData';
+import { navigateTo } from '../utils/seo';
 
 export default function Footer({ onOpenContact }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLink = (e, path) => {
+    e.preventDefault();
+    navigateTo(path);
   };
 
   const office = companyData.office || {};
@@ -200,25 +206,20 @@ export default function Footer({ onOpenContact }) {
               Navigation
             </h3>
             <ul className="space-y-2.5">
-              <li><a href="#home" className="text-slate-300 hover:text-white transition-colors">Home</a></li>
-              <li><a href="#about" className="text-slate-300 hover:text-white transition-colors">About Royal Haven</a></li>
-              <li><a href="#services" className="text-slate-300 hover:text-white transition-colors">Services</a></li>
-              <li><a href="#calculator" className="text-slate-300 hover:text-white transition-colors">Income Calculator</a></li>
-              {companyData.showPortfolio && (
-                <li><a href="#portfolio" className="text-slate-300 hover:text-white transition-colors">Property Portfolio</a></li>
-              )}
-              <li><a href="#leadership" className="text-slate-300 hover:text-white transition-colors">Leadership</a></li>
-              <li><a href="#testimonials" className="text-slate-300 hover:text-white transition-colors">Client Reviews</a></li>
-              <li><a href="#blog" className="text-slate-300 hover:text-white transition-colors">Insights &amp; Articles</a></li>
+              <li><a href="/" onClick={(e) => handleLink(e, '/')} className="text-slate-300 hover:text-white transition-colors">Home</a></li>
+              <li><a href="/services" onClick={(e) => handleLink(e, '/services')} className="text-slate-300 hover:text-white transition-colors">Services</a></li>
+              <li><a href="/calculator" onClick={(e) => handleLink(e, '/calculator')} className="text-slate-300 hover:text-white transition-colors">Income Calculator</a></li>
+              <li><a href="/about" onClick={(e) => handleLink(e, '/about')} className="text-slate-300 hover:text-white transition-colors">About &amp; Leadership</a></li>
+              <li><a href="/blog" onClick={(e) => handleLink(e, '/blog')} className="text-slate-300 hover:text-white transition-colors">Journal &amp; Insights</a></li>
             </ul>
           </div>
 
           {/* Client resources */}
           <div className="col-span-1 lg:col-span-2 space-y-3">
             <h3 className="font-serif text-base font-medium text-slate-50">
-              Client access
+              Client &amp; Legal
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               <li>
                 <a
                   href="#portal"
@@ -235,17 +236,18 @@ export default function Footer({ onOpenContact }) {
                   className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
                 >
                   <Download className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
-                  <span>Company Profile (PDF)</span>
+                  <span>Company Profile</span>
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenContact}
-                  className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Book a consultation
-                </button>
+                <a href="/privacy" onClick={(e) => handleLink(e, '/privacy')} className="text-slate-300 hover:text-white transition-colors">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="/terms" onClick={(e) => handleLink(e, '/terms')} className="text-slate-300 hover:text-white transition-colors">
+                  Terms of Service
+                </a>
               </li>
             </ul>
           </div>

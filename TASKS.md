@@ -50,3 +50,12 @@ Once the founder confirms the final office details, update the centralized data 
 1. Collect the new physical office address, map coordinates or Google Maps link, and any updated phone numbers, office hours, or team details
 2. Update the `office` block (and any contact or leadership fields) in `src/data/companyData.js` — the Navbar, Footer, and ContactModal pull from this single file
 3. Update the matching address and business details in the `RealEstateAgent` JSON-LD block inside `index.html`
+
+### 7. Bing Webmaster Tools, IndexNow & AI Search (ChatGPT / Perplexity)
+Bing powers Microsoft Copilot and feeds ChatGPT Search — verifying here boosts both Bing and AI search visibility.
+1. Open https://www.bing.com/webmasters and sign in (you can import directly from Google Search Console in 1 click)
+2. Add `https://www.royalhaven.com.ng/` and submit `https://www.royalhaven.com.ng/sitemap.xml`
+3. Verify your live AI guide is reachable at `https://www.royalhaven.com.ng/llms.txt`
+4. Verify your IndexNow key file is reachable at `https://www.royalhaven.com.ng/rh7a9c4e2f8b1d6a3e5c0f9b2d4e8a1c.txt`
+5. Optional: ping IndexNow after publishing new blog articles to trigger instant Bing/AI re-indexing:
+   `https://api.indexnow.org/indexnow?url=https://www.royalhaven.com.ng/blog&key=rh7a9c4e2f8b1d6a3e5c0f9b2d4e8a1c`

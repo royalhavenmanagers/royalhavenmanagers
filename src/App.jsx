@@ -1,34 +1,29 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Services from './components/Services';
-import LandlordCalculator from './components/LandlordCalculator';
-import PropertySlider from './components/PropertySlider';
-import Leadership from './components/Leadership';
-import WhyChooseUs from './components/WhyChooseUs';
-import PartnersSection from './components/PartnersSection';
-import Testimonials from './components/Testimonials';
-import BlogSection from './components/BlogSection';
 import ContactModal from './components/ContactModal';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { companyData } from './data/companyData';
 import { analyticsStore } from './data/analyticsStore';
 
-// Code-split heavy management portals to optimize landing page load speed & eliminate large chunks
+// Code-split dedicated pages & portals for fast initial load
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const CalculatorPage = lazy(() => import('./pages/CalculatorPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const ArticlePage = lazy(() => import('./pages/ArticlePage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
 const AdminPortal = lazy(() => import('./components/AdminPortal'));
 const OwnerPortal = lazy(() => import('./components/portal/OwnerPortal'));
 const OwnerLogin = lazy(() => import('./components/portal/OwnerLogin'));
 
-function VaultLoader({ message = "Accessing Royal Haven Secure Vault..." }) {
+function VaultLoader({ message = 'Loading Royal Haven...' }) {
   return (
-    <div className="min-h-screen bg-[#060608] flex flex-col items-center justify-center text-amber-300 font-serif space-y-3">
-      <div className="w-8 h-8 border-2 border-gold-500 border-t-transparent rounded-full animate-spin"></div>
-      <p className="text-xs uppercase tracking-widest font-sans font-bold text-slate-300">
-        {message}
-      </p>
+    <div className="min-h-[60vh] bg-slate-50 flex flex-col items-center justify-center text-slate-900 space-y-3">
+      <div className="w-7 h-7 border-2 border-[#8A6218] border-t-transparent rounded-full animate-spin" />
+      <p className="text-xs font-medium text-slate-600">{message}</p>
     </div>
   );
 }
@@ -55,36 +50,63 @@ function OwnerPortalShell({ onReturnHome }) {
   );
 }
 
+function resolveRoute() {
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  const searchParams = new URLSearchParams(window.location.search);
+
+  // Portals
+  if (path === '/admin' || hash === 'admin' || searchParams.get('route') === 'admin') {
+    return { page: 'admin', slug: null };
+  }
+  if (
+    path === '/portal' ||
+    path.startsWith('/portal/') ||
+    hash === 'portal' ||
+    hash.startsWith('portal') ||
+    searchParams.get('route') === 'portal'
+  ) {
+    return { page: 'portal', slug: null };
+  }
+
+  // Direct article links (?article=slug, /article/slug, /articles/slug, #article/slug)
+  const queryArticle = searchParams.get('article');
+  if (queryArticle) {
+    return { page: 'article', slug: decodeURIComponent(queryArticle) };
+  }
+  if (path.startsWith('/article/') || path.startsWith('/articles/')) {
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    if (parts.length >= 2) {
+      return { page: 'article', slug: decodeURIComponent(parts[1]) };
+    }
+  }
+  if (hash.startsWith('article/')) {
+    return { page: 'article', slug: decodeURIComponent(hash.replace('article/', '')) };
+  }
+
+  // Dedicated SEO pages
+  if (path === '/services') return { page: 'services', slug: null };
+  if (path === '/calculator') return { page: 'calculator', slug: null };
+  if (path === '/about') return { page: 'about', slug: null };
+  if (path === '/blog' || path === '/articles' || path === '/insights') return { page: 'blog', slug: null };
+  if (path === '/privacy' || path === '/privacy-policy') return { page: 'privacy', slug: null };
+  if (path === '/terms' || path === '/terms-of-service') return { page: 'terms', slug: null };
+
+  return { page: 'home', slug: null };
+}
+
 function MainApp() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [contactInitialData, setContactInitialData] = useState(null);
-  const [currentRoute, setCurrentRoute] = useState('home');
+  const [routeState, setRouteState] = useState(() => resolveRoute());
 
   useEffect(() => {
-    // Record pageview for analytics
     analyticsStore.recordView();
 
     const handleRouteChange = () => {
-      const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
-      const hash = window.location.hash.replace('#', '').toLowerCase();
-      const searchParams = new URLSearchParams(window.location.search);
-      
-      if (path === '/admin' || hash === 'admin' || searchParams.get('route') === 'admin') {
-        setCurrentRoute('admin');
-      } else if (
-        path === '/portal' || 
-        path.startsWith('/portal') || 
-        hash === 'portal' || 
-        hash.startsWith('portal') || 
-        searchParams.get('route') === 'portal'
-      ) {
-        setCurrentRoute('portal');
-      } else {
-        setCurrentRoute('home');
-      }
+      setRouteState(resolveRoute());
     };
 
-    handleRouteChange();
     window.addEventListener('hashchange', handleRouteChange);
     window.addEventListener('popstate', handleRouteChange);
     return () => {
@@ -97,21 +119,20 @@ function MainApp() {
     setContactInitialData(initialData);
     setIsContactOpen(true);
   };
+
   const handleCloseContact = () => {
     setIsContactOpen(false);
     setContactInitialData(null);
   };
 
   const handleReturnHome = () => {
-    if (window.location.pathname === '/admin' || window.location.pathname.startsWith('/portal')) {
-      window.history.pushState(null, '', '/');
-    }
+    window.history.pushState(null, '', '/');
     window.location.hash = '';
-    setCurrentRoute('home');
+    setRouteState({ page: 'home', slug: null });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  // If viewing admin route, render AdminPortal
-  if (currentRoute === 'admin') {
+  if (routeState.page === 'admin') {
     return (
       <Suspense fallback={<VaultLoader message="Loading Admin Workspace..." />}>
         <AdminPortal onReturnHome={handleReturnHome} />
@@ -119,50 +140,59 @@ function MainApp() {
     );
   }
 
-  // If viewing owner portal route, render OwnerPortalShell
-  if (currentRoute === 'portal') {
+  if (routeState.page === 'portal') {
     return <OwnerPortalShell onReturnHome={handleReturnHome} />;
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-gold-500 selection:text-slate-950">
-      {/* Sticky Header */}
-      <Navbar onOpenContact={handleOpenContact} />
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#8A6218] selection:text-white flex flex-col">
+      <Navbar onOpenContact={handleOpenContact} currentPage={routeState.page} />
 
-      {/* Main Page Sections */}
-      <main>
-        <Hero onOpenContact={handleOpenContact} />
-        <About />
-        <Services onOpenContact={handleOpenContact} />
-        
-        {/* Landlord Rental Income & Remittance Calculator */}
-        <LandlordCalculator onOpenContact={handleOpenContact} />
-
-        {/* Dynamic Managed Properties Slider */}
-        <PropertySlider onOpenContact={handleOpenContact} />
-        
-        <Leadership onOpenContact={handleOpenContact} />
-        <WhyChooseUs onOpenContact={handleOpenContact} />
-        
-        {/* Client Reviews / Social Proof */}
-        <Testimonials />
-        
-        {/* Partners & Corporate Clients Section */}
-        <PartnersSection />
-
-        {/* Public Blog & Insights Section */}
-        <BlogSection onOpenContact={handleOpenContact} />
+      <main className="flex-1">
+        {routeState.page === 'home' && <HomePage onOpenContact={handleOpenContact} />}
+        {routeState.page === 'services' && (
+          <Suspense fallback={<VaultLoader />}>
+            <ServicesPage onOpenContact={handleOpenContact} />
+          </Suspense>
+        )}
+        {routeState.page === 'calculator' && (
+          <Suspense fallback={<VaultLoader />}>
+            <CalculatorPage onOpenContact={handleOpenContact} />
+          </Suspense>
+        )}
+        {routeState.page === 'about' && (
+          <Suspense fallback={<VaultLoader />}>
+            <AboutPage onOpenContact={handleOpenContact} />
+          </Suspense>
+        )}
+        {routeState.page === 'blog' && (
+          <Suspense fallback={<VaultLoader />}>
+            <BlogPage onOpenContact={handleOpenContact} />
+          </Suspense>
+        )}
+        {routeState.page === 'article' && (
+          <Suspense fallback={<VaultLoader />}>
+            <ArticlePage slug={routeState.slug} onOpenContact={handleOpenContact} />
+          </Suspense>
+        )}
+        {routeState.page === 'privacy' && (
+          <Suspense fallback={<VaultLoader />}>
+            <PrivacyPage />
+          </Suspense>
+        )}
+        {routeState.page === 'terms' && (
+          <Suspense fallback={<VaultLoader />}>
+            <TermsPage />
+          </Suspense>
+        )}
       </main>
 
-      {/* Footer */}
       <Footer onOpenContact={handleOpenContact} />
-
-      {/* Floating Interactive Elements */}
       <WhatsAppWidget />
-      <ContactModal 
-        isOpen={isContactOpen} 
-        onClose={handleCloseContact} 
-        initialData={contactInitialData} 
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={handleCloseContact}
+        initialData={contactInitialData}
       />
     </div>
   );

@@ -152,7 +152,7 @@ export default async function handler(req, res) {
   }
 
   const articleUrl = `${siteDomain}/article/${article.slug}`;
-  const directAppUrl = `/?article=${encodeURIComponent(article.slug)}#blog`;
+  const directAppUrl = `/?article=${encodeURIComponent(article.slug)}`;
   const fullRedirectUrl = `${siteDomain}${directAppUrl}`;
 
   const title = `${article.title} | Royal Haven Realty`;

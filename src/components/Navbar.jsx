@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Mail, Menu, X, ChevronRight, Lock, Download } from 'lucide-react';
 import { companyData } from '../data/companyData';
+import { navigateTo } from '../utils/seo';
 
-export default function Navbar({ onOpenContact }) {
+export default function Navbar({ onOpenContact, currentPage = 'home' }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -33,14 +34,23 @@ export default function Navbar({ onOpenContact }) {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Calculator', href: '#calculator' },
-    ...(companyData.showPortfolio ? [{ name: 'Portfolio', href: '#portfolio' }] : []),
-    { name: 'Leadership', href: '#leadership' },
-    { name: 'Insights', href: '#blog' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/', page: 'home' },
+    { name: 'Services', href: '/services', page: 'services' },
+    { name: 'Calculator', href: '/calculator', page: 'calculator' },
+    { name: 'About', href: '/about', page: 'about' },
+    { name: 'Journal', href: '/blog', page: 'blog' },
+    { name: 'Contact', href: '#contact', page: null },
   ];
+
+  const handleNavClick = (e, href) => {
+    if (href.startsWith('#')) {
+      setMobileMenuOpen(false);
+      return;
+    }
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    navigateTo(href);
+  };
 
   return (
     <>
@@ -83,7 +93,8 @@ export default function Navbar({ onOpenContact }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
           {/* Brand mark */}
           <a
-            href="#home"
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
             className="flex items-center gap-3 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 rounded-md"
           >
             <img
@@ -105,15 +116,26 @@ export default function Navbar({ onOpenContact }) {
 
           {/* Primary navigation */}
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors py-2 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-brass hover:after:w-full after:transition-[width] after:duration-200"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isCurrent =
+                link.page &&
+                (currentPage === link.page || (link.page === 'blog' && currentPage === 'article'));
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className={`text-sm font-medium transition-colors py-2 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-brass after:transition-[width] after:duration-200 ${
+                    isCurrent
+                      ? 'text-slate-900 after:w-full'
+                      : 'text-slate-700 hover:text-slate-900 after:w-0 hover:after:w-full'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Primary & secondary actions */}
@@ -166,8 +188,8 @@ export default function Navbar({ onOpenContact }) {
           <div>
             <div className="flex items-center justify-between pb-5 border-b border-slate-200">
               <a
-                href="#home"
-                onClick={() => setMobileMenuOpen(false)}
+                href="/"
+                onClick={(e) => handleNavClick(e, '/')}
                 className="flex items-center gap-3"
               >
                 <img
@@ -196,7 +218,7 @@ export default function Navbar({ onOpenContact }) {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="min-h-[48px] py-3 text-base font-medium text-slate-900 hover:text-brass transition-colors flex items-center justify-between"
                 >
                   <span>{link.name}</span>

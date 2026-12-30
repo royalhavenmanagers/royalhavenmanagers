@@ -1,0 +1,249 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Calculator, Building2, UserCheck, Wrench, FileText, Clock } from 'lucide-react';
+import Hero from '../components/Hero';
+import PropertySlider from '../components/PropertySlider';
+import Testimonials from '../components/Testimonials';
+import PartnersSection from '../components/PartnersSection';
+import FaqSection from '../components/FaqSection';
+import { companyData } from '../data/companyData';
+import { blogStore } from '../data/blogStore';
+import { applyRouteSeo, navigateTo } from '../utils/seo';
+
+const CORE_SERVICES = [
+  {
+    icon: Building2,
+    title: 'Property Management',
+    summary: 'Full day-to-day oversight, scheduled reporting, and 90% net rent remittance.',
+  },
+  {
+    icon: UserCheck,
+    title: 'Tenant Screening',
+    summary: 'ID, employment, bank statement, and solvent guarantor verification.',
+  },
+  {
+    icon: Wrench,
+    title: 'Facility Maintenance',
+    summary: 'Preventative upkeep and vetted artisan supervision with transparent quotes.',
+  },
+  {
+    icon: FileText,
+    title: 'Legal Documentation',
+    summary: 'Tenancy agreements, compliance records, and title verification.',
+  },
+];
+
+export default function HomePage({ onOpenContact }) {
+  const [recentPosts, setRecentPosts] = useState([]);
+  const ceo = companyData.leadership[0];
+
+  useEffect(() => {
+    applyRouteSeo({
+      title: 'Royal Haven Realty & Property Managers Ltd. | Property Management Lagos & Ogun State',
+      description:
+        'Hands-free property management in Lagos and Ogun State. 90% net rent remitted within 24–48 hours, vetted tenants, photo-verified inspections, and 24/7 landlord portal access.',
+      path: '/',
+    });
+
+    setRecentPosts(blogStore.getPublishedPosts().slice(0, 3));
+    blogStore.fetchPostsAsync().then((all) => {
+      if (Array.isArray(all) && all.length > 0) {
+        setRecentPosts(all.filter((p) => p.status === 'published').slice(0, 3));
+      }
+    });
+  }, []);
+
+  const handleLink = (e, path) => {
+    e.preventDefault();
+    navigateTo(path);
+  };
+
+  return (
+    <>
+      {/* 1. Editorial Hero */}
+      <Hero onOpenContact={onOpenContact} />
+
+      {/* 2. Core 4 Services Snapshot */}
+      <section className="py-12 sm:py-16 bg-slate-50 text-slate-900 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-9">
+            <div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                Core Management Services
+              </h2>
+              <p className="text-sm text-slate-600 mt-1">
+                Structured stewardship for residential and commercial landlords.
+              </p>
+            </div>
+            <a
+              href="/services"
+              onClick={(e) => handleLink(e, '/services')}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8A6218] hover:text-[#724F12] transition-colors shrink-0"
+            >
+              <span>View all 8 services</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            {CORE_SERVICES.map((svc) => {
+              const Icon = svc.icon;
+              return (
+                <a
+                  key={svc.title}
+                  href="/services"
+                  onClick={(e) => handleLink(e, '/services')}
+                  className="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors space-y-2.5 block"
+                >
+                  <Icon className="w-5 h-5 text-slate-700" strokeWidth={1.75} />
+                  <h3 className="font-serif text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                    {svc.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {svc.summary}
+                  </p>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Compact Rental Income Calculator Callout Band */}
+      <section className="py-10 sm:py-14 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-slate-900 text-slate-50 rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-[#E5C17B]">
+                <Calculator className="w-4 h-4" />
+                <span>Landlord Income Estimator (NGN, USD, GBP, CAD)</span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+                Calculate your 90% net rental payout in 30 seconds.
+              </h2>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Model your annual and monthly remittance under our flat 10% management fee — with zero hidden charges.
+              </p>
+            </div>
+
+            <a
+              href="/calculator"
+              onClick={(e) => handleLink(e, '/calculator')}
+              className="w-full md:w-auto min-h-[48px] px-6 py-3 rounded-lg bg-[#8A6218] hover:bg-[#724F12] text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+            >
+              <span>Open Income Calculator</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Managed Portfolio */}
+      <PropertySlider onOpenContact={onOpenContact} />
+
+      {/* 5. Compact Executive Leadership Trust Strip */}
+      <section className="py-10 sm:py-14 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-center gap-4 sm:gap-6">
+              <div className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
+                <img
+                  src={ceo.images[0]}
+                  alt={ceo.name}
+                  width="192"
+                  height="224"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <p className="font-serif text-lg sm:text-xl font-semibold text-slate-900 leading-snug">
+                  {ceo.name}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600">{ceo.title}</p>
+                <p className="font-serif italic text-sm sm:text-base text-slate-800 max-w-xl leading-snug pt-0.5">
+                  &ldquo;{ceo.quote}&rdquo;
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="/about"
+              onClick={(e) => handleLink(e, '/about')}
+              className="w-full md:w-auto min-h-[44px] px-5 py-2.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-slate-900 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+            >
+              <span>About Royal Haven</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Testimonials & Partners */}
+      <Testimonials />
+      <PartnersSection />
+
+      {/* 7. Compact Journal Preview Strip (3 Latest Articles -> /article/:slug & /blog) */}
+      {recentPosts.length > 0 && (
+        <section className="py-12 sm:py-16 bg-slate-50 border-t border-slate-200 text-slate-900">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-9">
+              <div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                  Landlord Guides &amp; Market Notes
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  Practical insights on tenant screening, rental yield, and property law in Nigeria.
+                </p>
+              </div>
+              <a
+                href="/blog"
+                onClick={(e) => handleLink(e, '/blog')}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8A6218] hover:text-[#724F12] transition-colors shrink-0"
+              >
+                <span>View all articles</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
+              {recentPosts.map((post) => {
+                const articleHref = `/article/${encodeURIComponent(post.slug || post.id)}`;
+                return (
+                  <a
+                    key={post.id}
+                    href={articleHref}
+                    onClick={(e) => handleLink(e, articleHref)}
+                    className="bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors group"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-xs text-slate-600">
+                        <span className="font-medium text-[#8A6218]">{post.category}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5" />
+                          {post.readTime || '4 min read'}
+                        </span>
+                      </div>
+                      <h3 className="font-serif text-lg font-semibold text-slate-900 group-hover:text-[#8A6218] transition-colors leading-snug line-clamp-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                        {post.summary}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-900 group-hover:text-[#8A6218]">
+                      <span>Read article</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 8. Visible FAQ Accordion (matches FAQPage JSON-LD for Google & AI Search) */}
+      <FaqSection onOpenContact={onOpenContact} />
+    </>
+  );
+}

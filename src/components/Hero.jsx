@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Download } from 'lucide-react';
 import { companyData } from '../data/companyData';
+import { navigateTo } from '../utils/seo';
 
 export default function Hero({ onOpenContact }) {
   const primaryCorridor =
@@ -41,7 +42,11 @@ export default function Hero({ onOpenContact }) {
                 </button>
 
                 <a
-                  href="#calculator"
+                  href="/calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('/calculator');
+                  }}
                   className="inline-flex items-center justify-center min-h-[46px] px-6 py-3 text-sm font-medium rounded-lg text-slate-900 bg-white border border-slate-300 hover:border-slate-900 transition-colors"
                 >
                   Calculate rental income
