@@ -233,6 +233,19 @@ for (const route of ROUTES) {
     .replace(/<meta (?:name|property)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${escapeAttr(route.title)}" />`)
     .replace(/<meta (?:name|property)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${escapeAttr(route.description)}" />`);
 
+  const hasVisibleFaq = [
+    '/services',
+    '/calculator',
+    '/property-management-lagos',
+    '/property-management-ogun',
+    '/diaspora-landlords',
+  ].includes(route.path);
+
+  // Google Structured Data compliance: remove FAQPage schema from routes that do not visibly render the FAQ
+  if (!hasVisibleFaq) {
+    html = html.replace(/<script id="rh-faq-schema" type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+  }
+
   if (route.schema) {
     const ldScript = `\n    <script id="rh-route-schema" type="application/ld+json">${JSON.stringify(route.schema)}</script>\n  </head>`;
     html = html.replace('</head>', ldScript);
