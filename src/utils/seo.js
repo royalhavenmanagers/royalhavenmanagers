@@ -64,10 +64,10 @@ export function applyRouteSeo({
   upsertMeta('property', 'og:title', title);
   upsertMeta('property', 'og:description', description);
   upsertMeta('property', 'og:image', absoluteImage);
-  upsertMeta('property', 'twitter:url', canonicalUrl);
-  upsertMeta('property', 'twitter:title', title);
-  upsertMeta('property', 'twitter:description', description);
-  upsertMeta('property', 'twitter:image', absoluteImage);
+  upsertMeta('name', 'twitter:url', canonicalUrl);
+  upsertMeta('name', 'twitter:title', title);
+  upsertMeta('name', 'twitter:description', description);
+  upsertMeta('name', 'twitter:image', absoluteImage);
 
   upsertJsonLd('rh-route-schema', schema);
 

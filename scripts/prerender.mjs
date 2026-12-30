@@ -178,9 +178,9 @@ for (const route of ROUTES) {
     .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${canonical}" />`)
     .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escapeAttr(route.title)}" />`)
     .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeAttr(route.description)}" />`)
-    .replace(/<meta property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${canonical}" />`)
-    .replace(/<meta property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${escapeAttr(route.title)}" />`)
-    .replace(/<meta property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${escapeAttr(route.description)}" />`);
+    .replace(/<meta (?:name|property)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${canonical}" />`)
+    .replace(/<meta (?:name|property)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${escapeAttr(route.title)}" />`)
+    .replace(/<meta (?:name|property)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${escapeAttr(route.description)}" />`);
 
   if (route.schema) {
     const ldScript = `\n    <script id="rh-route-schema" type="application/ld+json">${JSON.stringify(route.schema)}</script>\n  </head>`;
