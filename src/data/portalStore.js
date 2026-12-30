@@ -27,6 +27,16 @@ const STORAGE_KEY_INQUIRIES = "royalhaven_leads_inbox";
 const STORAGE_KEY_ONBOARDING_SUBMISSIONS = "royalhaven_portal_onboarding_submissions";
 const STORAGE_KEY_OWNERS = "royalhaven_portal_owners";
 
+const safeSetItem = (key, value) => {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    console.warn('localStorage quota reached for', key, err.message);
+    return false;
+  }
+};
+
 let isSyncing = false;
 let syncDebounceTimer = null;
 
@@ -92,7 +102,7 @@ export const portalStore = {
             deduplicated.push(p);
           }
           if (deduplicated.length !== parsed.length) {
-            localStorage.setItem(STORAGE_KEY_PROPERTIES, JSON.stringify(deduplicated));
+            safeSetItem(STORAGE_KEY_PROPERTIES, JSON.stringify(deduplicated));
           }
           return deduplicated;
         }
@@ -112,7 +122,7 @@ export const portalStore = {
         if (Array.isArray(parsed)) {
           const cleaned = parsed.filter(t => !isDemoId(t.id));
           if (cleaned.length !== parsed.length) {
-            localStorage.setItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(cleaned));
+            safeSetItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(cleaned));
           }
           return cleaned;
         }
@@ -132,7 +142,7 @@ export const portalStore = {
         if (Array.isArray(parsed)) {
           const cleaned = parsed.filter(m => !isDemoId(m.id));
           if (cleaned.length !== parsed.length) {
-            localStorage.setItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(cleaned));
+            safeSetItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(cleaned));
           }
           return cleaned;
         }
@@ -152,7 +162,7 @@ export const portalStore = {
         if (Array.isArray(parsed)) {
           const cleaned = parsed.filter(i => !isDemoId(i.id));
           if (cleaned.length !== parsed.length) {
-            localStorage.setItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(cleaned));
+            safeSetItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(cleaned));
           }
           return cleaned;
         }
@@ -172,7 +182,7 @@ export const portalStore = {
         if (Array.isArray(parsed)) {
           const cleaned = parsed.filter(d => !isDemoId(d.id));
           if (cleaned.length !== parsed.length) {
-            localStorage.setItem(STORAGE_KEY_DOCUMENTS, JSON.stringify(cleaned));
+            safeSetItem(STORAGE_KEY_DOCUMENTS, JSON.stringify(cleaned));
           }
           return cleaned;
         }
@@ -193,7 +203,7 @@ export const portalStore = {
       fileSize: doc.fileSize || 'Digital Document'
     };
     list.unshift(newDoc);
-    localStorage.setItem(STORAGE_KEY_DOCUMENTS, JSON.stringify(list));
+    safeSetItem(STORAGE_KEY_DOCUMENTS, JSON.stringify(list));
     notifyListeners();
     portalStore.pushToCloud();
     return newDoc;
@@ -202,7 +212,7 @@ export const portalStore = {
   deleteDocument: (id) => {
     const list = portalStore.getDocuments();
     const updated = list.filter(d => d.id !== id);
-    localStorage.setItem(STORAGE_KEY_DOCUMENTS, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_DOCUMENTS, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -227,7 +237,7 @@ export const portalStore = {
         ...property,
         units: property.units && property.units.length > 0 ? property.units : properties[existingIndex].units
       };
-      localStorage.setItem(STORAGE_KEY_PROPERTIES, JSON.stringify(properties));
+      safeSetItem(STORAGE_KEY_PROPERTIES, JSON.stringify(properties));
       result = properties[existingIndex];
     } else {
       const newProp = {
@@ -236,7 +246,7 @@ export const portalStore = {
         units: property.units || []
       };
       properties.unshift(newProp);
-      localStorage.setItem(STORAGE_KEY_PROPERTIES, JSON.stringify(properties));
+      safeSetItem(STORAGE_KEY_PROPERTIES, JSON.stringify(properties));
       result = newProp;
     }
 
@@ -249,7 +259,7 @@ export const portalStore = {
   updateProperty: (id, updates) => {
     const properties = portalStore.getProperties();
     const updated = properties.map(p => (p.id === id ? { ...p, ...updates } : p));
-    localStorage.setItem(STORAGE_KEY_PROPERTIES, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_PROPERTIES, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -259,7 +269,7 @@ export const portalStore = {
     const properties = portalStore.getProperties();
     const target = properties.find(p => p.id === id);
     const updated = properties.filter(p => p.id !== id);
-    localStorage.setItem(STORAGE_KEY_PROPERTIES, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_PROPERTIES, JSON.stringify(updated));
 
     // Also unassign from owners so their profiles don't reference a deleted property
     if (target) {
@@ -273,7 +283,7 @@ export const portalStore = {
           )
         };
       });
-      localStorage.setItem(STORAGE_KEY_OWNERS, JSON.stringify(updatedOwners));
+      safeSetItem(STORAGE_KEY_OWNERS, JSON.stringify(updatedOwners));
     }
     notifyListeners();
     portalStore.pushToCloud();
@@ -290,7 +300,7 @@ export const portalStore = {
       status: tx.status || 'completed'
     };
     transactions.unshift(newTx);
-    localStorage.setItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(transactions));
+    safeSetItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(transactions));
     notifyListeners();
     portalStore.pushToCloud();
     return newTx;
@@ -300,7 +310,7 @@ export const portalStore = {
   deleteTransaction: (id) => {
     const transactions = portalStore.getTransactions();
     const updated = transactions.filter(t => t.id !== id);
-    localStorage.setItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -316,7 +326,7 @@ export const portalStore = {
       status: item.status || 'reported'
     };
     list.unshift(newItem);
-    localStorage.setItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(list));
+    safeSetItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(list));
     notifyListeners();
     portalStore.pushToCloud();
     return newItem;
@@ -326,7 +336,7 @@ export const portalStore = {
   updateMaintenance: (id, updates) => {
     const list = portalStore.getMaintenance();
     const updated = list.map(m => (m.id === id ? { ...m, ...updates } : m));
-    localStorage.setItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -335,7 +345,7 @@ export const portalStore = {
   deleteMaintenance: (id) => {
     const list = portalStore.getMaintenance();
     const updated = list.filter(m => m.id !== id);
-    localStorage.setItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -350,7 +360,7 @@ export const portalStore = {
       inspectionDate: item.inspectionDate || new Date().toISOString().split('T')[0]
     };
     list.unshift(newItem);
-    localStorage.setItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(list));
+    safeSetItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(list));
     notifyListeners();
     portalStore.pushToCloud();
     return newItem;
@@ -359,7 +369,7 @@ export const portalStore = {
   updateInspection: (id, updates) => {
     const list = portalStore.getInspections();
     const updated = list.map(i => (i.id === id ? { ...i, ...updates } : i));
-    localStorage.setItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -368,7 +378,7 @@ export const portalStore = {
   deleteInspection: (id) => {
     const list = portalStore.getInspections();
     const updated = list.filter(i => i.id !== id);
-    localStorage.setItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -383,7 +393,7 @@ export const portalStore = {
         if (Array.isArray(parsed)) {
           const cleaned = parsed.filter(item => item.id !== 'lead-1' && item.id !== 'lead-2');
           if (cleaned.length !== parsed.length) {
-            localStorage.setItem(STORAGE_KEY_INQUIRIES, JSON.stringify(cleaned));
+            safeSetItem(STORAGE_KEY_INQUIRIES, JSON.stringify(cleaned));
           }
           return cleaned;
         }
@@ -403,21 +413,21 @@ export const portalStore = {
       status: "pending"
     };
     inquiries.unshift(newInquiry);
-    localStorage.setItem(STORAGE_KEY_INQUIRIES, JSON.stringify(inquiries));
+    safeSetItem(STORAGE_KEY_INQUIRIES, JSON.stringify(inquiries));
     return newInquiry;
   },
 
   updateInquiryStatus: (id, status) => {
     const inquiries = portalStore.getInquiries();
     const updated = inquiries.map(item => item.id === id ? { ...item, status } : item);
-    localStorage.setItem(STORAGE_KEY_INQUIRIES, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_INQUIRIES, JSON.stringify(updated));
     return updated;
   },
 
   deleteInquiry: (id) => {
     const inquiries = portalStore.getInquiries();
     const updated = inquiries.filter(item => item.id !== id);
-    localStorage.setItem(STORAGE_KEY_INQUIRIES, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_INQUIRIES, JSON.stringify(updated));
     return updated;
   },
 
@@ -458,7 +468,7 @@ export const portalStore = {
     } else {
       list.unshift(newOwner);
     }
-    localStorage.setItem(STORAGE_KEY_OWNERS, JSON.stringify(list));
+    safeSetItem(STORAGE_KEY_OWNERS, JSON.stringify(list));
     notifyListeners();
     if (autoSyncCloud) {
       portalStore.pushToCloud(newOwner);
@@ -494,7 +504,7 @@ export const portalStore = {
         ...updatedData,
         assignedProperties: finalAssigned
       };
-      localStorage.setItem(STORAGE_KEY_OWNERS, JSON.stringify(list));
+      safeSetItem(STORAGE_KEY_OWNERS, JSON.stringify(list));
       notifyListeners();
       portalStore.pushToCloud();
       return list[idx];
@@ -505,7 +515,7 @@ export const portalStore = {
   deleteOwner: (id) => {
     const list = portalStore.getOwners();
     const updated = list.filter(o => o.id !== id);
-    localStorage.setItem(STORAGE_KEY_OWNERS, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_OWNERS, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -534,7 +544,7 @@ export const portalStore = {
       status: sub.status || 'pending'
     };
     list.unshift(newSub);
-    localStorage.setItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(list));
+    safeSetItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(list));
     notifyListeners();
     portalStore.pushToCloud();
     return newSub;
@@ -543,7 +553,7 @@ export const portalStore = {
   updateOnboardingSubmissionStatus: (id, status) => {
     const list = portalStore.getOnboardingSubmissions();
     const updated = list.map(item => item.id === id ? { ...item, status } : item);
-    localStorage.setItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -609,7 +619,7 @@ export const portalStore = {
 
     // Mark submission approved
     const updated = list.map(item => item.id === id ? { ...item, status: 'approved', propertyId: propId } : item);
-    localStorage.setItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
 
@@ -619,7 +629,7 @@ export const portalStore = {
   deleteOnboardingSubmission: (id) => {
     const list = portalStore.getOnboardingSubmissions();
     const updated = list.filter(item => item.id !== id);
-    localStorage.setItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(updated));
+    safeSetItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(updated));
     notifyListeners();
     portalStore.pushToCloud();
     return updated;
@@ -712,36 +722,36 @@ export const portalStore = {
       });
 
       const updatedOwnersList = Array.from(ownersMap.values());
-      localStorage.setItem(STORAGE_KEY_OWNERS, JSON.stringify(updatedOwnersList));
+      safeSetItem(STORAGE_KEY_OWNERS, JSON.stringify(updatedOwnersList));
 
       // 2. Authoritative Cloud Sync for Managed Properties
       if (cloudData && Array.isArray(cloudData.properties)) {
-        localStorage.setItem(STORAGE_KEY_PROPERTIES, JSON.stringify(cloudData.properties));
+        safeSetItem(STORAGE_KEY_PROPERTIES, JSON.stringify(cloudData.properties));
       }
 
       // 3. Authoritative Cloud Sync for Transactions / Remittances
       if (cloudData && Array.isArray(cloudData.transactions)) {
-        localStorage.setItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(cloudData.transactions));
+        safeSetItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(cloudData.transactions));
       }
 
       // 4. Authoritative Cloud Sync for Inspections
       if (cloudData && Array.isArray(cloudData.inspections)) {
-        localStorage.setItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(cloudData.inspections));
+        safeSetItem(STORAGE_KEY_INSPECTIONS, JSON.stringify(cloudData.inspections));
       }
 
       // 5. Authoritative Cloud Sync for Documents
       if (cloudData && Array.isArray(cloudData.documents)) {
-        localStorage.setItem(STORAGE_KEY_DOCUMENTS, JSON.stringify(cloudData.documents));
+        safeSetItem(STORAGE_KEY_DOCUMENTS, JSON.stringify(cloudData.documents));
       }
 
       // 6. Authoritative Cloud Sync for Maintenance
       if (cloudData && Array.isArray(cloudData.maintenance)) {
-        localStorage.setItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(cloudData.maintenance));
+        safeSetItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(cloudData.maintenance));
       }
 
       // 7. Authoritative Cloud Sync for Onboarding Submissions
       if (cloudData && Array.isArray(cloudData.onboardingSubmissions)) {
-        localStorage.setItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(cloudData.onboardingSubmissions));
+        safeSetItem(STORAGE_KEY_ONBOARDING_SUBMISSIONS, JSON.stringify(cloudData.onboardingSubmissions));
       }
 
       notifyListeners();

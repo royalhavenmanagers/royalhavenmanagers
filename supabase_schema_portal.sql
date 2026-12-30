@@ -246,7 +246,15 @@ FOR SELECT USING (id = auth.uid() OR public.is_staff());
 
 DROP POLICY IF EXISTS "Profiles update self" ON public.profiles;
 CREATE POLICY "Profiles update self" ON public.profiles
-FOR UPDATE USING (id = auth.uid() OR public.is_staff());
+FOR UPDATE
+USING (id = auth.uid() OR public.is_staff())
+WITH CHECK (
+    public.is_staff()
+    OR (
+        id = auth.uid()
+        AND role = (SELECT p.role FROM public.profiles p WHERE p.id = auth.uid())
+    )
+);
 
 -- Properties: Staff full access; Owners read ONLY their assigned properties
 DROP POLICY IF EXISTS "Staff all on portal_properties" ON public.portal_properties;
@@ -353,17 +361,19 @@ FOR SELECT USING (public.is_staff());
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
+    -- Always assign 'property_owner' on public signup to prevent role self-escalation;
+    -- staff roles must be granted explicitly by an administrator in Supabase.
     INSERT INTO public.profiles (id, email, full_name, role)
     VALUES (
         NEW.id,
         NEW.email,
         COALESCE(NEW.raw_user_meta_data->>'full_name', split_part(NEW.email, '@', 1)),
-        COALESCE(NEW.raw_user_meta_data->>'role', 'property_owner')
+        'property_owner'
     )
     ON CONFLICT (id) DO NOTHING;
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
