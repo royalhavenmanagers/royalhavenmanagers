@@ -8,9 +8,9 @@ import { applyRouteSeo, navigateTo } from '../utils/seo';
 export default function ServicesPage({ onOpenContact }) {
   useEffect(() => {
     applyRouteSeo({
-      title: 'Property Management Services in Lagos & Ogun State | Royal Haven',
+      title: 'Property Management Services Nigeria | Royal Haven',
       description:
-        'Explore Royal Haven’s 8 property management services: tenant screening, facility maintenance, lettings & leasing, estate surveying, documentation, inspections, and advisory.',
+        'Explore Royal Haven’s 8 property management services in Nigeria: tenant screening, facility maintenance, lettings, surveying, and inspections.',
       path: '/services',
       breadcrumbs: [
         { name: 'Home', path: '/' },

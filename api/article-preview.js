@@ -159,9 +159,20 @@ export default async function handler(req, res) {
   const directAppUrl = `/?article=${encodeURIComponent(article.slug)}`;
   const fullRedirectUrl = `${siteDomain}${directAppUrl}`;
 
-  const title = `${article.title} | Royal Haven Realty`;
+  const clamp = (str, max) => {
+    const clean = String(str || '').replace(/\s+/g, ' ').trim();
+    if (clean.length <= max) return clean;
+    const cut = clean.slice(0, max - 1);
+    const sp = cut.lastIndexOf(' ');
+    return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[,;:\-–|]+$/, '')}…`;
+  };
+
   const rawTitle = article.title;
-  const description = article.summary || "Insightful real estate analysis, property management, and asset protection by Royal Haven Realty & Property Managers Ltd.";
+  const title = rawTitle.length <= 44 ? `${rawTitle} | Royal Haven` : clamp(rawTitle, 60);
+  const description = clamp(
+    article.summary || "Practical real estate analysis, property management, and asset protection insights by Royal Haven Realty & Property Managers Ltd.",
+    155
+  );
 
   const html = `<!DOCTYPE html>
 <html lang="en">

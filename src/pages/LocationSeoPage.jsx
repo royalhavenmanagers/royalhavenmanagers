@@ -6,9 +6,9 @@ import { applyRouteSeo, navigateTo } from '../utils/seo';
 export const LOCATION_PAGES = {
   lagos: {
     path: '/property-management-lagos',
-    seoTitle: 'Property Management Company in Lagos (Lekki, Ikoyi, VI, Ikeja) | Royal Haven',
+    seoTitle: 'Property Managers in Lagos State | Royal Haven',
     seoDescription:
-      'Trusted property managers in Lagos State. Full-service residential & commercial property management, tenant screening, facility maintenance, service charge administration, and 90% net rent remittance.',
+      'Trusted property managers in Lagos (Lekki, Ikoyi, VI, Ikeja, Magodo). Vetted tenants, facility care, and 90% net rent remitted in 48 hours.',
     badge: 'Lagos State Property Management',
     h1: 'Trusted Property Managers in Lagos State',
     lead:
@@ -40,9 +40,9 @@ export const LOCATION_PAGES = {
   },
   ogun: {
     path: '/property-management-ogun',
-    seoTitle: 'Property Managers in Ogun State (Abeokuta, Mowe, Ibafo, Arepo, Sagamu) | Royal Haven',
+    seoTitle: 'Property Managers in Ogun State | Royal Haven',
     seoDescription:
-      'Professional property & estate management in Ogun State covering Abeokuta, Mowe, Ibafo, Arepo, Magboro, Sango-Ota, and Sagamu. Vetted tenants, routine inspections, and prompt 90% rent remittance.',
+      'Professional property managers in Ogun State (Abeokuta, Arepo, Mowe, Ibafo, Sagamu). Vetted tenants, photo inspections, and 90% rent payout.',
     badge: 'Ogun State & Lagos-Ibadan Corridor',
     h1: 'Professional Property Managers in Ogun State',
     lead:
@@ -74,9 +74,9 @@ export const LOCATION_PAGES = {
   },
   diaspora: {
     path: '/diaspora-landlords',
-    seoTitle: 'Diaspora Landlord Property Management in Nigeria (UK, USA, Canada) | Royal Haven',
+    seoTitle: 'Diaspora Landlord Management Nigeria | Royal Haven',
     seoDescription:
-      'Manage your Nigerian property from the UK, USA, or Canada without caretaker stress. Royal Haven provides 90% net rent remittance, photo-verified inspections, vetted tenants, and a 24/7 Owner Portal.',
+      'Manage your Nigerian property from the UK, USA, or Canada with 90% net rent remittance, photo-verified inspections, and a 24/7 Owner Portal.',
     badge: 'Diaspora Landlord Stewardship',
     h1: 'Hands-Free Property Management for Diaspora Landlords',
     lead:

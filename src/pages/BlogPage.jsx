@@ -6,9 +6,9 @@ import { applyRouteSeo, navigateTo } from '../utils/seo';
 export default function BlogPage({ onOpenContact }) {
   useEffect(() => {
     applyRouteSeo({
-      title: 'Nigeria Property Management Journal & Landlord Guides | Royal Haven',
+      title: 'Nigeria Property Management Guides | Royal Haven',
       description:
-        'Read practical guides on tenant screening, maximizing rental yield, estate surveying, and landlord asset protection across Lagos and Ogun State, Nigeria.',
+        'Read practical landlord guides on tenant screening, rental yield optimization, estate surveying, and asset protection across Nigeria.',
       path: '/blog',
       breadcrumbs: [
         { name: 'Home', path: '/' },

@@ -39,9 +39,9 @@ export default function HomePage({ onOpenContact }) {
 
   useEffect(() => {
     applyRouteSeo({
-      title: 'Royal Haven Realty & Property Managers Ltd. | Property Management Lagos & Ogun State',
+      title: 'Property Managers in Nigeria | Royal Haven Realty',
       description:
-        'Hands-free property management in Lagos and Ogun State. 90% net rent remitted within 24–48 hours, vetted tenants, photo-verified inspections, and 24/7 landlord portal access.',
+        'Trusted property managers in Nigeria. 90% net rent remitted in 48 hours, vetted tenants, photo inspections, and 24/7 landlord portal access.',
       path: '/',
     });
 

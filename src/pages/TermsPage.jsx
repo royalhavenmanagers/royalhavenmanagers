@@ -6,9 +6,9 @@ import { applyRouteSeo, navigateTo } from '../utils/seo';
 export default function TermsPage() {
   useEffect(() => {
     applyRouteSeo({
-      title: 'Terms of Service | Royal Haven Realty & Property Managers Ltd.',
+      title: 'Terms of Service | Royal Haven Realty Nigeria',
       description:
-        'Terms governing use of the Royal Haven website, rental income calculator, and Property Owner Portal.',
+        'Read the terms of service governing the Royal Haven Realty website, landlord rental income calculator, and 24/7 Property Owner Portal.',
       path: '/terms',
       breadcrumbs: [
         { name: 'Home', path: '/' },

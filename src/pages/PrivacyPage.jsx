@@ -6,9 +6,9 @@ import { applyRouteSeo, navigateTo } from '../utils/seo';
 export default function PrivacyPage() {
   useEffect(() => {
     applyRouteSeo({
-      title: 'Privacy Policy | Royal Haven Realty & Property Managers Ltd.',
+      title: 'Privacy Policy | Royal Haven Realty Nigeria',
       description:
-        'How Royal Haven Realty & Property Managers Ltd. collects, uses, and protects landlord, tenant, and website inquiry data under the Nigeria Data Protection Act (NDPA).',
+        'Learn how Royal Haven Realty & Property Managers Ltd. collects, stores, and protects landlord and tenant data under Nigeria’s NDPA framework.',
       path: '/privacy',
       breadcrumbs: [
         { name: 'Home', path: '/' },

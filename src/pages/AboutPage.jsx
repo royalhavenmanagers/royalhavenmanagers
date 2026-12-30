@@ -9,9 +9,9 @@ import { applyRouteSeo, navigateTo } from '../utils/seo';
 export default function AboutPage({ onOpenContact }) {
   useEffect(() => {
     applyRouteSeo({
-      title: 'About Royal Haven & Executive Leadership | Property Managers Nigeria',
+      title: 'About Royal Haven Realty | Property Managers Nigeria',
       description:
-        'Learn about Royal Haven Realty & Property Managers Ltd., our mission, core values, and Managing Director Ibrahim Ridwan Olasunkanmi serving Lagos and Ogun State.',
+        'Meet Royal Haven Realty & Property Managers Ltd., our mission, core values, and Managing Director Ibrahim Ridwan Olasunkanmi serving Nigeria.',
       path: '/about',
       breadcrumbs: [
         { name: 'Home', path: '/' },

@@ -39,6 +39,14 @@ function upsertJsonLd(id, schema) {
   if (!existing) document.head.appendChild(script);
 }
 
+function clampSeoText(text, maxLen) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:\-–|]+$/, '')}…`;
+}
+
 export function applyRouteSeo({
   title,
   description,
@@ -50,23 +58,25 @@ export function applyRouteSeo({
 }) {
   if (typeof document === 'undefined') return;
 
+  const safeTitle = clampSeoText(title, 60);
+  const safeDescription = clampSeoText(description, 155);
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  const canonicalUrl = normalizedPath === '/' ? SITE_URL : `${SITE_URL}${normalizedPath}`;
+  const canonicalUrl = normalizedPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
   const absoluteImage = image?.startsWith('http') ? image : `${SITE_URL}${image || '/images/og-image.jpg'}`;
 
-  document.title = title;
+  document.title = safeTitle;
   upsertCanonical(canonicalUrl);
 
-  upsertMeta('name', 'title', title);
-  upsertMeta('name', 'description', description);
+  upsertMeta('name', 'title', safeTitle);
+  upsertMeta('name', 'description', safeDescription);
   upsertMeta('property', 'og:type', type);
   upsertMeta('property', 'og:url', canonicalUrl);
-  upsertMeta('property', 'og:title', title);
-  upsertMeta('property', 'og:description', description);
+  upsertMeta('property', 'og:title', safeTitle);
+  upsertMeta('property', 'og:description', safeDescription);
   upsertMeta('property', 'og:image', absoluteImage);
   upsertMeta('name', 'twitter:url', canonicalUrl);
-  upsertMeta('name', 'twitter:title', title);
-  upsertMeta('name', 'twitter:description', description);
+  upsertMeta('name', 'twitter:title', safeTitle);
+  upsertMeta('name', 'twitter:description', safeDescription);
   upsertMeta('name', 'twitter:image', absoluteImage);
 
   upsertJsonLd('rh-route-schema', schema);

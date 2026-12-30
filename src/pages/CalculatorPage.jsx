@@ -7,9 +7,9 @@ import { applyRouteSeo, navigateTo } from '../utils/seo';
 export default function CalculatorPage({ onOpenContact }) {
   useEffect(() => {
     applyRouteSeo({
-      title: 'Nigeria Landlord Rental Income Calculator (NGN, USD, GBP, CAD) | Royal Haven',
+      title: 'Nigeria Rental Income Calculator | Royal Haven',
       description:
-        'Calculate your exact 90% net rental income and monthly payout in Nigeria under Royal Haven’s flat 10% property management fee. Supports NGN, USD, GBP, and CAD.',
+        'Calculate your 90% net rental income and monthly payout in Nigeria under Royal Haven’s flat 10% management fee in NGN, USD, GBP, and CAD.',
       path: '/calculator',
       breadcrumbs: [
         { name: 'Home', path: '/' },
