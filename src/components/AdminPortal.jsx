@@ -20,7 +20,10 @@ export default function AdminPortal({ onReturnHome }) {
   const [password, setPassword] = useState('');
   const [showAdminPassword, setShowAdminPassword] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [authInfo, setAuthInfo] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
+  const [isRecoveryMode, setIsRecoveryMode] = useState(false);
+  const [recoveryPassword, setRecoveryPassword] = useState('');
 
   // Primary navigation: 'articles', 'properties', 'inquiries', 'remittances', 'maintenance', 'vault', 'inspections', 'owners', 'traffic', 'security'
   const [activeModule, setActiveModule] = useState('articles');
@@ -222,6 +225,18 @@ export default function AdminPortal({ onReturnHome }) {
 
     checkAdminSession();
 
+    let authSub = null;
+    if (supabase) {
+      const { data } = supabase.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY' && mounted) {
+          setIsRecoveryMode(true);
+          setIsAuth(false);
+          setAuthInfo('Enter a new password for your Royal Haven staff account below.');
+        }
+      });
+      authSub = data?.subscription;
+    }
+
     const handleSyncUpdate = () => {
       if (isAuth || blogStore.isAuthenticated()) {
         loadData();
@@ -233,6 +248,7 @@ export default function AdminPortal({ onReturnHome }) {
 
     return () => {
       mounted = false;
+      if (authSub) authSub.unsubscribe();
       window.removeEventListener('portalStoreUpdated', handleSyncUpdate);
       window.removeEventListener('storage', handleSyncUpdate);
     };
@@ -1139,6 +1155,52 @@ export default function AdminPortal({ onReturnHome }) {
     setAuthLoading(false);
   };
 
+  const handleForgotPassword = async () => {
+    setAuthError('');
+    setAuthInfo('');
+    const email = adminEmail.trim().toLowerCase();
+    if (!email || !email.includes('@')) {
+      setAuthError('Enter your staff email address above first, then click "Forgot password?".');
+      return;
+    }
+    if (!supabase) {
+      setAuthError('Supabase Auth is not configured for password reset.');
+      return;
+    }
+    setAuthLoading(true);
+    try {
+      const redirectTo = `${window.location.origin}/admin`;
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      setAuthInfo(`Password reset link sent to ${email}. Check your inbox (and spam folder).`);
+    } catch (err) {
+      setAuthError(err.message || 'Could not send reset email. Please try again.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleCompleteRecovery = async (e) => {
+    e.preventDefault();
+    setAuthError('');
+    setAuthInfo('');
+    if (!recoveryPassword || recoveryPassword.length < 8) {
+      setAuthError('New password must be at least 8 characters.');
+      return;
+    }
+    setAuthLoading(true);
+    try {
+      await authApi.updatePassword(recoveryPassword);
+      setIsRecoveryMode(false);
+      setRecoveryPassword('');
+      setAuthInfo('Password updated! You can now sign in with your new password.');
+    } catch (err) {
+      setAuthError(err.message || 'Could not update password. Please request a fresh reset link.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
   const handleLogout = async () => {
     try {
       await authApi.signOut();
@@ -1375,6 +1437,39 @@ export default function AdminPortal({ onReturnHome }) {
             </div>
           )}
 
+          {authInfo && (
+            <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs p-3 rounded-xl flex items-center space-x-2">
+              <CheckCircle className="w-4 h-4 shrink-0" />
+              <span>{authInfo}</span>
+            </div>
+          )}
+
+          {isRecoveryMode ? (
+            <form onSubmit={handleCompleteRecovery} className="space-y-4">
+              <div>
+                <label htmlFor="admin-new-password" className="block text-xs font-semibold text-slate-800 mb-1.5">
+                  New Staff Password (min 8 chars)
+                </label>
+                <input
+                  id="admin-new-password"
+                  type="password"
+                  required
+                  minLength={8}
+                  value={recoveryPassword}
+                  onChange={(e) => setRecoveryPassword(e.target.value)}
+                  placeholder="Enter a strong new password"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-[#8A6218]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="w-full min-h-[44px] py-3 text-sm font-semibold rounded-lg text-white bg-[#8A6218] hover:bg-[#724F12] disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                {authLoading ? 'Updating...' : 'Save New Password'}
+              </button>
+            </form>
+          ) : (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label htmlFor="admin-email" className="block text-xs font-semibold text-slate-800 mb-1.5">
@@ -1392,9 +1487,19 @@ export default function AdminPortal({ onReturnHome }) {
             </div>
 
             <div>
-              <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-800 mb-1.5">
-                Password
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-800">
+                  Password
+                </label>
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  disabled={authLoading}
+                  className="text-xs font-medium text-[#8A6218] hover:text-[#724F12] underline underline-offset-2 cursor-pointer"
+                >
+                  Forgot password?
+                </button>
+              </div>
               <div className="relative">
                 <input
                   id="admin-password"
@@ -1428,6 +1533,7 @@ export default function AdminPortal({ onReturnHome }) {
               {authLoading ? 'Signing in...' : 'Sign in to Admin Dashboard'}
             </button>
           </form>
+          )}
 
           <div className="text-center pt-2">
             <button
