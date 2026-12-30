@@ -48,12 +48,12 @@ export default function About() {
         {/* Compact Header */}
         <div className="grid lg:grid-cols-12 gap-3 lg:gap-10 items-end mb-7 sm:mb-10">
           <div className="lg:col-span-5">
-            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
+            <h2 className="font-serif text-[1.75rem] sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
               About Royal Haven
             </h2>
           </div>
           <div className="lg:col-span-7">
-            <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl [text-wrap:pretty]">
+            <p className="text-slate-700 text-base leading-relaxed max-w-2xl [text-wrap:pretty]">
               {companyData.about.description}
             </p>
           </div>
@@ -101,25 +101,25 @@ export default function About() {
                 <blockquote className="font-serif text-xl sm:text-2xl italic font-normal text-slate-900 leading-snug">
                   &ldquo;{companyData.about.quote}&rdquo;
                 </blockquote>
-                <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                <p className="text-slate-700 text-base leading-relaxed">
                   Every property under our care is managed with strict tenant vetting, preventative maintenance, and transparent financial reporting for local and diaspora landlords.
                 </p>
               </div>
 
-              {/* Right Compact 2x2 Operational Pillars (stays 2-col on mobile) */}
-              <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5">
+              {/* Right Compact 2x2 Operational Pillars */}
+              <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5">
                 {PILLARS.map((pillar) => {
                   const Icon = pillar.icon;
                   return (
                     <div
                       key={pillar.title}
-                      className="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 space-y-2"
+                      className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 space-y-2"
                     >
                       <Icon className="w-5 h-5 text-slate-700" strokeWidth={1.75} />
-                      <h3 className="font-serif text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                      <h3 className="font-serif text-lg sm:text-xl font-semibold text-slate-900 leading-snug">
                         {pillar.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <p className="text-[15px] text-slate-700 leading-relaxed">
                         {pillar.description}
                       </p>
                     </div>

@@ -24,7 +24,7 @@ export default function Hero({ onOpenContact }) {
                 care for your Nigerian property.
               </h1>
 
-              <p className="text-sm sm:text-lg text-slate-700 leading-relaxed max-w-[54ch]">
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-[54ch] [text-wrap:pretty]">
                 90% net rent remitted within 48 hours, vetted tenants, and photo-verified inspections across Lagos and Ogun State.
               </p>
             </div>
@@ -35,7 +35,7 @@ export default function Hero({ onOpenContact }) {
                 <button
                   type="button"
                   onClick={onOpenContact}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 text-sm font-medium rounded-lg text-white bg-brass hover:bg-brass-hover transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 text-[15px] font-medium rounded-lg text-white bg-brass hover:bg-brass-hover transition-colors cursor-pointer"
                 >
                   <span>Schedule a consultation</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -47,7 +47,7 @@ export default function Hero({ onOpenContact }) {
                     e.preventDefault();
                     navigateTo('/calculator');
                   }}
-                  className="inline-flex items-center justify-center min-h-[46px] px-6 py-3 text-sm font-medium rounded-lg text-slate-900 bg-white border border-slate-300 hover:border-slate-900 transition-colors"
+                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 text-[15px] font-medium rounded-lg text-slate-900 bg-white border border-slate-300 hover:border-slate-900 transition-colors"
                 >
                   Calculate rental income
                 </a>
@@ -57,7 +57,7 @@ export default function Hero({ onOpenContact }) {
                 <a
                   href={companyData.brochureUrl || '/royal-haven-company-profile.pdf'}
                   download
-                  className="inline-flex items-center gap-2 min-h-[40px] text-xs sm:text-sm font-medium text-slate-700 hover:text-brass transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-slate-700 hover:text-brass transition-colors"
                 >
                   <Download className="w-4 h-4 text-slate-500" aria-hidden="true" />
                   <span>Download company profile (PDF)</span>
@@ -68,19 +68,19 @@ export default function Hero({ onOpenContact }) {
             {/* Factual management terms ledger */}
             <dl className="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50 border border-slate-200 rounded-xl py-4 px-2 sm:py-5 sm:px-4 max-w-xl">
               <div className="px-2 sm:px-4">
-                <dt className="text-[11px] sm:text-xs text-slate-700 font-semibold">Net remittance</dt>
+                <dt className="text-xs sm:text-sm text-slate-700 font-semibold">Net remittance</dt>
                 <dd className="mt-1 font-serif text-2xl sm:text-[2rem] font-bold text-[#8A6218] tabular-nums-lining leading-none">
                   90%
                 </dd>
               </div>
               <div className="px-2 sm:px-4">
-                <dt className="text-[11px] sm:text-xs text-slate-700 font-semibold">Payout window</dt>
+                <dt className="text-xs sm:text-sm text-slate-700 font-semibold">Payout window</dt>
                 <dd className="mt-1 font-serif text-xl sm:text-[2rem] font-bold text-slate-950 tabular-nums-lining leading-none whitespace-nowrap">
                   24–48 hrs
                 </dd>
               </div>
               <div className="px-2 sm:px-4">
-                <dt className="text-[11px] sm:text-xs text-slate-700 font-semibold">Management fee</dt>
+                <dt className="text-xs sm:text-sm text-slate-700 font-semibold">Management fee</dt>
                 <dd className="mt-1 font-serif text-xl sm:text-[2rem] font-bold text-slate-950 tabular-nums-lining leading-none whitespace-nowrap">
                   10% flat
                 </dd>
@@ -100,7 +100,7 @@ export default function Hero({ onOpenContact }) {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <figcaption className="mt-2.5 text-xs text-slate-600 leading-relaxed">
+              <figcaption className="mt-3 text-sm text-slate-600 leading-relaxed">
                 Active residential and commercial management across {primaryCorridor}.
               </figcaption>
             </figure>

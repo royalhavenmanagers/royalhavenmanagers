@@ -126,7 +126,7 @@ export default function Navbar({ onOpenContact, currentPage = 'home' }) {
                   href={link.href}
                   aria-current={isCurrent ? 'page' : undefined}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`text-sm font-medium transition-colors py-2 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-brass after:transition-[width] after:duration-200 ${
+                  className={`text-[15px] font-medium transition-colors py-2 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-brass after:transition-[width] after:duration-200 ${
                     isCurrent
                       ? 'text-slate-900 after:w-full'
                       : 'text-slate-700 hover:text-slate-900 after:w-0 hover:after:w-full'

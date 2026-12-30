@@ -47,18 +47,18 @@ export default function Footer({ onOpenContact }) {
   return (
     <footer
       id="contact"
-      className="bg-slate-900 border-t border-slate-800 pt-12 pb-10 sm:pt-16 sm:pb-12 text-slate-300 text-sm"
+      className="bg-slate-900 border-t border-slate-800 pt-12 pb-10 sm:pt-16 sm:pb-12 text-slate-200 text-[15px]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
         {/* Operational coverage & map block */}
         <div className="bg-navy-900 border border-slate-800 rounded-xl p-5 sm:p-8">
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <h2 className="font-serif text-xl sm:text-3xl font-medium text-slate-50 tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-50 tracking-tight">
                 Operational hub &amp; coverage
               </h2>
 
-              <dl className="space-y-3 text-xs sm:text-sm">
+              <dl className="space-y-3.5 text-sm sm:text-[15px] leading-relaxed">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true" />
                   <div>
@@ -300,7 +300,7 @@ export default function Footer({ onOpenContact }) {
         </div>
 
         {/* Bottom legal & back-to-top bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-xs sm:text-sm">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-300 text-sm">
           <p className="text-center sm:text-left">
             &copy; {new Date().getFullYear()} {companyData.name} All rights reserved.
           </p>

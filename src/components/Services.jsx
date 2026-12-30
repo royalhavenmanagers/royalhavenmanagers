@@ -19,12 +19,12 @@ export default function Services({ onOpenContact }) {
         {/* Compact Split Header */}
         <div className="grid lg:grid-cols-12 gap-3 lg:gap-10 items-end mb-8 sm:mb-12">
           <div className="lg:col-span-5">
-            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
+            <h2 className="font-serif text-[1.75rem] sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
               Our Services
             </h2>
           </div>
           <div className="lg:col-span-7">
-            <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl [text-wrap:pretty]">
+            <p className="text-slate-700 text-base leading-relaxed max-w-2xl [text-wrap:pretty]">
               Property management, tenant vetting, inspections, and legal documentation across Lagos and Ogun State. Tap any service below for details.
             </p>
           </div>
@@ -44,11 +44,11 @@ export default function Services({ onOpenContact }) {
                   className="w-full min-h-[56px] py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6218] rounded-lg"
                 >
                   <div>
-                    <h3 className="font-serif text-lg font-semibold text-slate-900 leading-snug">
+                    <h3 className="font-serif text-xl font-semibold text-slate-900 leading-snug">
                       {title}
                     </h3>
                     {!isOpen && (
-                      <p className="text-xs text-slate-600 line-clamp-1 mt-0.5">
+                      <p className="text-sm text-slate-600 line-clamp-1 mt-0.5">
                         {svc.description}
                       </p>
                     )}
@@ -73,11 +73,11 @@ export default function Services({ onOpenContact }) {
                       />
                     </div>
 
-                    <p className="text-sm text-slate-700 leading-relaxed">
+                    <p className="text-[15px] text-slate-700 leading-relaxed">
                       {svc.description}
                     </p>
 
-                    <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs text-slate-700">
+                    <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-slate-700">
                       {svc.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-1.5 leading-snug">
                           <Check className="w-3.5 h-3.5 text-[#8A6218] shrink-0 mt-0.5" strokeWidth={2} />
@@ -127,11 +127,11 @@ export default function Services({ onOpenContact }) {
                       {title}
                     </h3>
 
-                    <p className="text-slate-700 text-sm leading-relaxed line-clamp-2">
+                    <p className="text-slate-700 text-[15px] leading-relaxed line-clamp-2">
                       {svc.description}
                     </p>
 
-                    <ul className="grid grid-cols-2 gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-slate-700">
+                    <ul className="grid grid-cols-2 gap-x-4 gap-y-2 pt-1 text-sm text-slate-700">
                       {svc.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-2 leading-snug">
                           <Check className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" strokeWidth={2} />

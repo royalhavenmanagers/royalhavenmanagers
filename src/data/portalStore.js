@@ -59,13 +59,13 @@ const DEFAULT_PORTAL_DATA = {
 // Helper to filter out any obsolete demo/sample artifacts from earlier development
 const isDemoId = (id) => {
   if (!id) return false;
-  return id.startsWith('prop-ikeja') || 
-         id.startsWith('prop-magodo') || 
-         id.startsWith('prop-lekki') ||
-         id.startsWith('tx-10') || 
-         id.startsWith('maint-0') || 
-         id.startsWith('insp-0') || 
-         id.startsWith('doc-0');
+  return id.startsWith('prop-ikeja') ||
+    id.startsWith('prop-magodo') ||
+    id.startsWith('prop-lekki') ||
+    id.startsWith('tx-10') ||
+    id.startsWith('maint-0') ||
+    id.startsWith('insp-0') ||
+    id.startsWith('doc-0');
 };
 
 export const portalStore = {
@@ -214,7 +214,7 @@ export const portalStore = {
     const cleanName = (property.name || '').toLowerCase().trim();
     const cleanEmail = (property.ownerEmail || '').toLowerCase().trim();
 
-    const existingIndex = properties.findIndex(p => 
+    const existingIndex = properties.findIndex(p =>
       (property.id && p.id === property.id) ||
       (cleanName && p.name?.toLowerCase().trim() === cleanName && (!cleanEmail || p.ownerEmail?.toLowerCase().trim() === cleanEmail))
     );
@@ -479,8 +479,8 @@ export const portalStore = {
 
   updateOwner: (id, updatedData) => {
     const list = portalStore.getOwners();
-    const idx = list.findIndex(o => 
-      (id && o.id === id) || 
+    const idx = list.findIndex(o =>
+      (id && o.id === id) ||
       (updatedData.originalEmail && o.email?.toLowerCase().trim() === updatedData.originalEmail?.toLowerCase().trim()) ||
       (updatedData.email && o.email?.toLowerCase().trim() === updatedData.email?.toLowerCase().trim())
     );
@@ -489,10 +489,10 @@ export const portalStore = {
       if (updatedData.assignedProperties) {
         finalAssigned = Array.from(new Set(updatedData.assignedProperties.map(p => typeof p === 'string' ? p.trim() : '').filter(Boolean)));
       }
-      list[idx] = { 
-        ...list[idx], 
-        ...updatedData, 
-        assignedProperties: finalAssigned 
+      list[idx] = {
+        ...list[idx],
+        ...updatedData,
+        assignedProperties: finalAssigned
       };
       localStorage.setItem(STORAGE_KEY_OWNERS, JSON.stringify(list));
       notifyListeners();
@@ -593,8 +593,8 @@ export const portalStore = {
     // Link to owner
     if (sub.ownerId || sub.ownerEmail) {
       const owners = portalStore.getOwners();
-      const owner = owners.find(o => 
-        (sub.ownerId && o.id === sub.ownerId) || 
+      const owner = owners.find(o =>
+        (sub.ownerId && o.id === sub.ownerId) ||
         (sub.ownerEmail && o.email?.toLowerCase().trim() === sub.ownerEmail.toLowerCase().trim())
       );
       if (owner) {
@@ -792,7 +792,7 @@ export const portalStore = {
     const demoPropName = 'Grand Imperial Court, Lekki Phase 1';
     const props = portalStore.getProperties();
     const existing = props.find(p => p.name === demoPropName || p.id === 'rh-demo-prop-lekki');
-    
+
     if (!existing) {
       portalStore.addProperty({
         id: 'rh-demo-prop-lekki',

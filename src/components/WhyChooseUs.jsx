@@ -42,10 +42,10 @@ export default function WhyChooseUs({ onOpenContact }) {
               key={pt.title}
               className="p-5 sm:p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"
             >
-              <h3 className="font-serif text-lg sm:text-xl font-semibold text-slate-900">
+              <h3 className="font-serif text-xl font-semibold text-slate-900">
                 {pt.title}
               </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-[15px] text-slate-700 leading-relaxed">
                 {pt.description}
               </p>
             </div>

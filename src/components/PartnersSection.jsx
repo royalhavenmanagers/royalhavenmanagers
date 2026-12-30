@@ -84,10 +84,10 @@ export default function PartnersSection() {
                   </div>
 
                   <div className="space-y-1">
-                    <h3 className="font-serif font-semibold text-slate-900 text-base leading-snug">
+                    <h3 className="font-serif font-semibold text-slate-900 text-base sm:text-lg leading-snug">
                       {partner.name}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-snug">
+                    <p className="text-sm text-slate-600 leading-snug">
                       {partner.category}
                     </p>
                   </div>

@@ -67,24 +67,24 @@ export default function HomePage({ onOpenContact }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-9">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+              <h2 className="font-serif text-[1.75rem] sm:text-4xl font-semibold text-slate-900 tracking-tight">
                 Core Management Services
               </h2>
-              <p className="text-sm text-slate-600 mt-1">
+              <p className="text-base text-slate-600 mt-1.5 [text-wrap:pretty]">
                 Structured stewardship for residential and commercial landlords.
               </p>
             </div>
             <a
               href="/services"
               onClick={(e) => handleLink(e, '/services')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8A6218] hover:text-[#724F12] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#8A6218] hover:text-[#724F12] transition-colors shrink-0"
             >
               <span>View all 8 services</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {CORE_SERVICES.map((svc) => {
               const Icon = svc.icon;
               return (
@@ -92,13 +92,13 @@ export default function HomePage({ onOpenContact }) {
                   key={svc.title}
                   href="/services"
                   onClick={(e) => handleLink(e, '/services')}
-                  className="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors space-y-2.5 block"
+                  className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors space-y-2.5 block"
                 >
                   <Icon className="w-5 h-5 text-slate-700" strokeWidth={1.75} />
-                  <h3 className="font-serif text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl font-semibold text-slate-900 leading-snug">
                     {svc.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-[15px] text-slate-700 leading-relaxed">
                     {svc.summary}
                   </p>
                 </a>
@@ -112,15 +112,15 @@ export default function HomePage({ onOpenContact }) {
       <section className="py-10 sm:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-slate-900 text-slate-50 rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-[#E5C17B]">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-sm font-medium text-[#E5C17B]">
                 <Calculator className="w-4 h-4" />
                 <span>Landlord Income Estimator (NGN, USD, GBP, CAD)</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Calculate your 90% net rental payout in 30 seconds.
               </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-base text-slate-200 leading-relaxed">
                 Model your annual and monthly remittance under our flat 10% management fee — with zero hidden charges.
               </p>
             </div>
@@ -128,7 +128,7 @@ export default function HomePage({ onOpenContact }) {
             <a
               href="/calculator"
               onClick={(e) => handleLink(e, '/calculator')}
-              className="w-full md:w-auto min-h-[48px] px-6 py-3 rounded-lg bg-[#8A6218] hover:bg-[#724F12] text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+              className="w-full md:w-auto min-h-[48px] px-6 py-3 rounded-lg bg-[#8A6218] hover:bg-[#724F12] text-white text-[15px] font-medium transition-colors inline-flex items-center justify-center gap-2 shrink-0"
             >
               <span>Open Income Calculator</span>
               <ArrowRight className="w-4 h-4" />
@@ -156,11 +156,11 @@ export default function HomePage({ onOpenContact }) {
                 />
               </div>
               <div className="space-y-1.5">
-                <p className="font-serif text-lg sm:text-xl font-semibold text-slate-900 leading-snug">
+                <p className="font-serif text-xl sm:text-2xl font-semibold text-slate-900 leading-snug">
                   {ceo.name}
                 </p>
-                <p className="text-xs sm:text-sm text-slate-600">{ceo.title}</p>
-                <p className="font-serif italic text-sm sm:text-base text-slate-800 max-w-xl leading-snug pt-0.5">
+                <p className="text-sm font-medium text-slate-600">{ceo.title}</p>
+                <p className="font-serif italic text-base sm:text-lg text-slate-800 max-w-xl leading-snug pt-0.5">
                   &ldquo;{ceo.quote}&rdquo;
                 </p>
               </div>
@@ -188,17 +188,17 @@ export default function HomePage({ onOpenContact }) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-9">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                <h2 className="font-serif text-[1.75rem] sm:text-4xl font-semibold text-slate-900 tracking-tight">
                   Landlord Guides &amp; Market Notes
                 </h2>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-base text-slate-600 mt-1.5">
                   Practical insights on tenant screening, rental yield, and property law in Nigeria.
                 </p>
               </div>
               <a
                 href="/blog"
                 onClick={(e) => handleLink(e, '/blog')}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8A6218] hover:text-[#724F12] transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#8A6218] hover:text-[#724F12] transition-colors shrink-0"
               >
                 <span>View all articles</span>
                 <ArrowRight className="w-4 h-4" />
@@ -213,26 +213,26 @@ export default function HomePage({ onOpenContact }) {
                     key={post.id}
                     href={articleHref}
                     onClick={(e) => handleLink(e, articleHref)}
-                    className="bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors group"
+                    className="bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors group"
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs text-slate-600">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between text-sm text-slate-600">
                         <span className="font-medium text-[#8A6218]">{post.category}</span>
                         <span className="inline-flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5" />
                           {post.readTime || '4 min read'}
                         </span>
                       </div>
-                      <h3 className="font-serif text-lg font-semibold text-slate-900 group-hover:text-[#8A6218] transition-colors leading-snug line-clamp-2">
+                      <h3 className="font-serif text-xl font-semibold text-slate-900 group-hover:text-[#8A6218] transition-colors leading-snug line-clamp-2">
                         {post.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                      <p className="text-[15px] text-slate-700 leading-relaxed line-clamp-2">
                         {post.summary}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-900 group-hover:text-[#8A6218]">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 group-hover:text-[#8A6218]">
                       <span>Read article</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-4 h-4" />
                     </span>
                   </a>
                 );

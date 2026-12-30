@@ -51,11 +51,11 @@ export default function PropertySlider({ onOpenContact }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-10 grid lg:grid-cols-12 gap-6 sm:gap-10 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
+              <h2 className="font-serif text-[1.75rem] sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight [text-wrap:balance]">
                 Managed Properties Portfolio
               </h2>
 
-              <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl [text-wrap:pretty]">
+              <p className="text-slate-700 text-base leading-relaxed max-w-2xl [text-wrap:pretty]">
                 Onboarding residential and commercial properties across Lekki, Ikoyi, Victoria Island, Ikeja GRA, and Abeokuta.
               </p>
 
@@ -78,22 +78,22 @@ export default function PropertySlider({ onOpenContact }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3">
-              <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200">
-                <h3 className="font-serif text-base sm:text-lg font-bold text-[#8A6218] tabular-nums">90% Payout</h3>
-                <p className="text-xs text-slate-700 font-medium mt-0.5">
+            <div className="lg:col-span-5 grid sm:grid-cols-3 lg:grid-cols-1 gap-3">
+              <div className="bg-white p-4 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-lg font-bold text-[#8A6218] tabular-nums">90% Payout</h3>
+                <p className="text-sm text-slate-700 mt-0.5">
                   Direct bank remittance.
                 </p>
               </div>
-              <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200">
-                <h3 className="font-serif text-base sm:text-lg font-bold text-slate-950">Vetted Tenants</h3>
-                <p className="text-xs text-slate-700 font-medium mt-0.5">
+              <div className="bg-white p-4 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-lg font-bold text-slate-950">Vetted Tenants</h3>
+                <p className="text-sm text-slate-700 mt-0.5">
                   ID &amp; income verified.
                 </p>
               </div>
-              <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200">
-                <h3 className="font-serif text-base sm:text-lg font-bold text-slate-950 tabular-nums">24/7 Portal</h3>
-                <p className="text-xs text-slate-700 font-medium mt-0.5">
+              <div className="bg-white p-4 rounded-xl border border-slate-200">
+                <h3 className="font-serif text-lg font-bold text-slate-950 tabular-nums">24/7 Portal</h3>
+                <p className="text-sm text-slate-700 mt-0.5">
                   Statements &amp; photos.
                 </p>
               </div>
