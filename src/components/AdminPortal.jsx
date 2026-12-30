@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Lock, LogOut, Plus, Edit, Trash2, CheckCircle, 
-  AlertCircle, Eye, EyeOff, FileText, ArrowLeft, Image as ImageIcon, Save, KeyRound, 
+import {
+  Lock, LogOut, Plus, Edit, Trash2, CheckCircle,
+  AlertCircle, Eye, EyeOff, FileText, ArrowLeft, Image as ImageIcon, Save, KeyRound,
   ShieldCheck, Home, Upload, MapPin, Tag, DollarSign, BedDouble, Bath, Sparkles,
   Inbox, Phone, Mail, Calendar, Send, Users, Copy, BarChart3, TrendingUp, Activity, RefreshCw, RotateCcw, ExternalLink, Building2, Wrench, Paperclip,
   ClipboardCheck, FolderArchive, Download
@@ -301,7 +301,7 @@ export default function AdminPortal({ onReturnHome }) {
           }));
           setOwners(fromCloud);
         }
-      }).catch(() => {});
+      }).catch(() => { });
     }
   };
 
@@ -564,7 +564,7 @@ export default function AdminPortal({ onReturnHome }) {
           if (supabase) {
             try {
               await supabase.from('profiles').update({ assigned_properties: updatedProps }).eq('email', existing.email);
-            } catch {}
+            } catch { }
           }
         }
       }
@@ -1420,14 +1420,14 @@ export default function AdminPortal({ onReturnHome }) {
   // -------------------------------------------------------------
   if (!isAuth) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-3xl p-8 border border-amber-200 shadow-2xl space-y-6">
+      <div className="min-h-screen bg-[#F5F5F7] flex items-center justify-center p-4">
+        <div className="w-full max-w-md apple-panel p-7 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 bg-amber-50 rounded-2xl border border-amber-200 flex items-center justify-center mx-auto text-gold-600">
-              <Lock className="w-7 h-7" />
+            <div className="w-14 h-14 bg-[#F5F5F7] rounded-2xl border border-black/[0.08] flex items-center justify-center mx-auto text-[#8A6218]">
+              <Lock className="w-6 h-6" />
             </div>
-            <h2 className="font-serif text-2xl font-bold text-slate-950">Admin Portal Login</h2>
-            <p className="text-xs text-slate-700 font-semibold">Royal Haven Realty & Property Managers Ltd.</p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1D1D1F]">Admin Portal</h2>
+            <p className="text-sm text-slate-600">Royal Haven Realty &amp; Property Managers Ltd.</p>
           </div>
 
           {authError && (
@@ -1470,69 +1470,69 @@ export default function AdminPortal({ onReturnHome }) {
               </button>
             </form>
           ) : (
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label htmlFor="admin-email" className="block text-xs font-semibold text-slate-800 mb-1.5">
-                Staff Email (Supabase Auth)
-              </label>
-              <input
-                id="admin-email"
-                type="email"
-                value={adminEmail}
-                onChange={(e) => setAdminEmail(e.target.value)}
-                placeholder="staff@royalhaven.com.ng"
-                autoComplete="email"
-                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-[#8A6218] transition-colors"
-              />
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-800">
-                  Password
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label htmlFor="admin-email" className="block text-xs font-semibold text-slate-800 mb-1.5">
+                  Staff Email (Supabase Auth)
                 </label>
-                <button
-                  type="button"
-                  onClick={handleForgotPassword}
-                  disabled={authLoading}
-                  className="text-xs font-medium text-[#8A6218] hover:text-[#724F12] underline underline-offset-2 cursor-pointer"
-                >
-                  Forgot password?
-                </button>
-              </div>
-              <div className="relative">
                 <input
-                  id="admin-password"
-                  type={showAdminPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
-                  autoComplete="current-password"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck="false"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-4 pr-11 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-[#8A6218] transition-colors"
+                  id="admin-email"
+                  type="email"
+                  value={adminEmail}
+                  onChange={(e) => setAdminEmail(e.target.value)}
+                  placeholder="staff@royalhaven.com.ng"
+                  autoComplete="email"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-[#8A6218] transition-colors"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowAdminPassword(!showAdminPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#8A6218] p-1 transition-colors"
-                  aria-label={showAdminPassword ? "Hide password" : "Show password"}
-                >
-                  {showAdminPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
               </div>
-            </div>
 
-            <button
-              type="submit"
-              disabled={authLoading}
-              className="w-full min-h-[44px] py-3 text-sm font-semibold rounded-lg text-white bg-[#8A6218] hover:bg-[#724F12] disabled:opacity-60 transition-colors cursor-pointer"
-            >
-              {authLoading ? 'Signing in...' : 'Sign in to Admin Dashboard'}
-            </button>
-          </form>
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-800">
+                    Password
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleForgotPassword}
+                    disabled={authLoading}
+                    className="text-xs font-medium text-[#8A6218] hover:text-[#724F12] underline underline-offset-2 cursor-pointer"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                <div className="relative">
+                  <input
+                    id="admin-password"
+                    type={showAdminPassword ? 'text' : 'password'}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter password"
+                    autoComplete="current-password"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck="false"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-4 pr-11 py-3 text-base sm:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:border-[#8A6218] transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowAdminPassword(!showAdminPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#8A6218] p-1 transition-colors"
+                    aria-label={showAdminPassword ? "Hide password" : "Show password"}
+                  >
+                    {showAdminPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="w-full min-h-[44px] py-3 text-sm font-semibold rounded-lg text-white bg-[#8A6218] hover:bg-[#724F12] disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                {authLoading ? 'Signing in...' : 'Sign in to Admin Dashboard'}
+              </button>
+            </form>
           )}
 
           <div className="text-center pt-2">
@@ -1553,33 +1553,34 @@ export default function AdminPortal({ onReturnHome }) {
   // AUTHENTICATED DASHBOARD VIEW
   // -------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
-      
-      {/* Top Header */}
-      <header className="bg-slate-900 text-white border-b border-amber-500/30 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+    <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F]">
+
+      {/* Top Apple Liquid Glass Header */}
+      <header className="apple-glass-nav sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <img src="/images/logo-emblem.jpg" alt="Logo" className="h-10 w-auto rounded-lg" />
+            <img src="/images/logo-emblem.jpg" alt="Logo" className="h-10 w-10 object-contain rounded-xl border border-black/[0.08] bg-white p-0.5" />
             <div>
-              <h1 className="font-serif text-lg font-bold text-[#E2BD6B]">ROYAL HAVEN ADMIN PORTAL</h1>
-              <p className="text-[10px] text-slate-400">Content, Properties &amp; Platform Controls</p>
+              <h1 className="font-serif text-lg sm:text-xl font-semibold text-[#1D1D1F] leading-tight">Royal Haven Admin</h1>
+              <p className="text-xs text-slate-600">Content, Properties &amp; Platform Controls</p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2.5">
             <button
               onClick={onReturnHome}
-              className="px-3.5 py-1.5 text-xs font-semibold text-slate-200 bg-slate-800 rounded-lg hover:bg-slate-700 transition-colors flex items-center"
+              className="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-[#1D1D1F] rounded-full liquid-glass-btn inline-flex items-center cursor-pointer"
             >
-              <Eye className="w-3.5 h-3.5 mr-1.5" />
-              <span>View Website</span>
+              <Eye className="w-4 h-4 mr-1.5 text-slate-600" />
+              <span className="hidden sm:inline">View Website</span>
+              <span className="sm:hidden">Site</span>
             </button>
 
             <button
               onClick={handleLogout}
-              className="px-3.5 py-1.5 text-xs font-semibold text-red-300 bg-red-950/60 border border-red-800/50 rounded-lg hover:bg-red-900 transition-colors flex items-center"
+              className="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-full hover:bg-red-100 transition-colors inline-flex items-center cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5 mr-1.5" />
+              <LogOut className="w-4 h-4 mr-1.5" />
               <span>Log Out</span>
             </button>
           </div>
@@ -1587,30 +1588,29 @@ export default function AdminPortal({ onReturnHome }) {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        
-        {/* Toast Notification */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        {/* Floating Apple-style Toast Notification (always visible even when scrolled) */}
         {notification && (
-          <div className="bg-emerald-600 text-white px-4 py-3 rounded-xl font-medium text-xs shadow-md flex items-center space-x-2 animate-fadeIn">
-            <CheckCircle className="w-4 h-4 shrink-0" />
+          <div className="fixed top-20 right-4 z-50 max-w-sm bg-[#0F172A]/95 backdrop-blur-xl text-white px-4 py-3 rounded-2xl border border-white/15 font-medium text-sm shadow-[0_12px_32px_rgba(15,23,42,0.28)] flex items-center space-x-2.5">
+            <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{notification}</span>
           </div>
         )}
 
-        {/* Top Module Switcher Bar */}
-        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-amber-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+        {/* Top Module Switcher Bar (horizontally scrollable on mobile) */}
+        <div className="apple-panel p-2.5 sm:p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap w-full">
             {/* Articles Module */}
             <button
               onClick={() => {
                 setActiveModule('articles');
                 setArticleSubTab('list');
               }}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'articles'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'articles'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <FileText className="w-4 h-4" />
               <span>Blog Articles ({posts.length})</span>
@@ -1622,11 +1622,10 @@ export default function AdminPortal({ onReturnHome }) {
                 setActiveModule('properties');
                 setPropertySubTab('list');
               }}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'properties'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'properties'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <Home className="w-4 h-4" />
               <span>Property Listings ({properties.length})</span>
@@ -1635,11 +1634,10 @@ export default function AdminPortal({ onReturnHome }) {
             {/* Inquiries / Leads Module */}
             <button
               onClick={() => setActiveModule('inquiries')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'inquiries'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'inquiries'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <Inbox className="w-4 h-4" />
               <span>Leads Inbox ({inquiries.length})</span>
@@ -1648,11 +1646,10 @@ export default function AdminPortal({ onReturnHome }) {
             {/* Remittances Module */}
             <button
               onClick={() => setActiveModule('remittances')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'remittances'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'remittances'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <DollarSign className="w-4 h-4" />
               <span>Owner Remittances ({remittances.length})</span>
@@ -1661,11 +1658,10 @@ export default function AdminPortal({ onReturnHome }) {
             {/* Maintenance & Invoices Module */}
             <button
               onClick={() => setActiveModule('maintenance')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'maintenance'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'maintenance'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <Wrench className="w-4 h-4" />
               <span>Maintenance &amp; Invoices ({maintenanceList.length})</span>
@@ -1674,11 +1670,10 @@ export default function AdminPortal({ onReturnHome }) {
             {/* Document Vault Module */}
             <button
               onClick={() => setActiveModule('vault')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'vault'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'vault'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <FolderArchive className="w-4 h-4" />
               <span>Document Vault ({documents.length})</span>
@@ -1687,11 +1682,10 @@ export default function AdminPortal({ onReturnHome }) {
             {/* Routine Inspections Module */}
             <button
               onClick={() => setActiveModule('inspections')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'inspections'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'inspections'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>Inspections ({inspections.length})</span>
@@ -1700,11 +1694,10 @@ export default function AdminPortal({ onReturnHome }) {
             {/* Owner Accounts Module */}
             <button
               onClick={() => setActiveModule('owners')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'owners'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'owners'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <Users className="w-4 h-4" />
               <span>Owner Accounts ({owners.length})</span>
@@ -1713,11 +1706,10 @@ export default function AdminPortal({ onReturnHome }) {
             {/* Website Traffic Module */}
             <button
               onClick={() => setActiveModule('traffic')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'traffic'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'traffic'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <BarChart3 className="w-4 h-4" />
               <span>Website Traffic ({trafficStats?.today ?? 0} Today)</span>
@@ -1726,11 +1718,10 @@ export default function AdminPortal({ onReturnHome }) {
             {/* Security Module */}
             <button
               onClick={() => setActiveModule('security')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                activeModule === 'security'
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 ${activeModule === 'security'
                   ? 'bg-slate-900 text-gold-400 shadow-sm'
                   : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
+                }`}
             >
               <KeyRound className="w-4 h-4" />
               <span>Security</span>
@@ -1836,10 +1827,10 @@ export default function AdminPortal({ onReturnHome }) {
                           <tr key={post.id} className="hover:bg-slate-50/80 transition-colors">
                             <td className="p-4">
                               <div className="flex items-center space-x-3">
-                                <img 
-                                  src={post.coverImage} 
-                                  alt="" 
-                                  className="w-12 h-12 object-cover rounded-lg border border-slate-200 shrink-0" 
+                                <img
+                                  src={post.coverImage}
+                                  alt=""
+                                  className="w-12 h-12 object-cover rounded-lg border border-slate-200 shrink-0"
                                 />
                                 <div>
                                   <p className="font-bold text-slate-950 line-clamp-1">{post.title}</p>
@@ -1856,11 +1847,10 @@ export default function AdminPortal({ onReturnHome }) {
                             <td className="p-4">
                               <button
                                 onClick={() => handleToggleArticleStatus(post.id)}
-                                className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${
-                                  post.status === 'published'
+                                className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${post.status === 'published'
                                     ? 'bg-emerald-100 text-emerald-800'
                                     : 'bg-slate-100 text-slate-600'
-                                }`}
+                                  }`}
                               >
                                 {post.status}
                               </button>
@@ -1958,7 +1948,7 @@ export default function AdminPortal({ onReturnHome }) {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-900">
                       Article Cover Image
                     </label>
-                    
+
                     <div className="flex flex-col sm:flex-row items-center gap-4">
                       {/* Image Preview */}
                       {articleFormData.coverImage ? (
@@ -1977,12 +1967,12 @@ export default function AdminPortal({ onReturnHome }) {
                         <label className="inline-flex items-center space-x-2 px-4 py-2.5 bg-slate-900 text-white hover:bg-slate-800 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors">
                           <Upload className="w-4 h-4 text-gold-400" />
                           <span>{isUploadingImage ? 'Compressing Image...' : 'Upload Image from Device'}</span>
-                          <input 
-                            type="file" 
-                            accept="image/*" 
-                            onChange={handleArticleImageUpload} 
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleArticleImageUpload}
                             disabled={isUploadingImage}
-                            className="hidden" 
+                            className="hidden"
                           />
                         </label>
                         <p className="text-[11px] text-slate-500">
@@ -2104,10 +2094,10 @@ export default function AdminPortal({ onReturnHome }) {
                           <tr key={prop.id} className="hover:bg-slate-50/80 transition-colors">
                             <td className="p-4">
                               <div className="flex items-center space-x-3">
-                                <img 
-                                  src={prop.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80'} 
-                                  alt="" 
-                                  className="w-14 h-12 object-cover rounded-lg border border-slate-200 shrink-0" 
+                                <img
+                                  src={prop.coverImage || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80'}
+                                  alt=""
+                                  className="w-14 h-12 object-cover rounded-lg border border-slate-200 shrink-0"
                                 />
                                 <div>
                                   <p className="font-bold text-slate-950 line-clamp-1">{prop.title}</p>
@@ -2125,11 +2115,10 @@ export default function AdminPortal({ onReturnHome }) {
                             </td>
                             <td className="p-4 font-bold text-gold-800 text-sm">{prop.price}</td>
                             <td className="p-4">
-                              <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${
-                                prop.status === 'Available' ? 'bg-emerald-100 text-emerald-800' :
-                                prop.status === 'Rented' ? 'bg-amber-100 text-amber-800' :
-                                'bg-slate-100 text-slate-700'
-                              }`}>
+                              <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${prop.status === 'Available' ? 'bg-emerald-100 text-emerald-800' :
+                                  prop.status === 'Rented' ? 'bg-amber-100 text-amber-800' :
+                                    'bg-slate-100 text-slate-700'
+                                }`}>
                                 {prop.listingType} &bull; {prop.status}
                               </span>
                             </td>
@@ -2308,7 +2297,7 @@ export default function AdminPortal({ onReturnHome }) {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-900">
                       Property Cover Image
                     </label>
-                    
+
                     <div className="flex flex-col sm:flex-row items-center gap-4">
                       {/* Image Preview */}
                       {propertyFormData.coverImage ? (
@@ -2327,12 +2316,12 @@ export default function AdminPortal({ onReturnHome }) {
                         <label className="inline-flex items-center space-x-2 px-4 py-2.5 bg-slate-900 text-white hover:bg-slate-800 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors">
                           <Upload className="w-4 h-4 text-gold-400" />
                           <span>{isUploadingImage ? 'Optimizing Image...' : 'Upload Image from Device'}</span>
-                          <input 
-                            type="file" 
-                            accept="image/*" 
-                            onChange={handlePropertyImageUpload} 
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handlePropertyImageUpload}
                             disabled={isUploadingImage}
-                            className="hidden" 
+                            className="hidden"
                           />
                         </label>
                         <p className="text-[11px] text-slate-500">
@@ -2495,11 +2484,10 @@ export default function AdminPortal({ onReturnHome }) {
                     <div className="space-y-1.5 flex-1">
                       <div className="flex items-center space-x-3">
                         <span className="font-serif font-bold text-base text-slate-950">{lead.name}</span>
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          lead.status === 'contacted' 
-                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' 
+                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${lead.status === 'contacted'
+                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                             : 'bg-amber-100 text-amber-900 border border-amber-300'
-                        }`}>
+                          }`}>
                           {lead.status === 'contacted' ? 'Contacted' : 'Pending'}
                         </span>
                         <span className="text-[11px] text-slate-400 font-mono">{lead.date}</span>
@@ -2524,11 +2512,10 @@ export default function AdminPortal({ onReturnHome }) {
                     <div className="flex items-center space-x-2 shrink-0">
                       <button
                         onClick={() => handleToggleInquiryStatus(lead.id, lead.status)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                          lead.status === 'contacted'
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${lead.status === 'contacted'
                             ? 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                             : 'bg-emerald-600 text-white hover:bg-emerald-700'
-                        }`}
+                          }`}
                       >
                         {lead.status === 'contacted' ? 'Mark Pending' : 'Mark Contacted'}
                       </button>
@@ -2855,11 +2842,10 @@ export default function AdminPortal({ onReturnHome }) {
                           )}
                         </td>
                         <td className="p-3 text-center">
-                          <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                            item.status === 'completed'
+                          <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${item.status === 'completed'
                               ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                               : 'bg-amber-100 text-amber-900 border border-amber-300'
-                          }`}>
+                            }`}>
                             {item.status === 'completed' ? 'Resolved' : 'In Progress'}
                           </span>
                         </td>
@@ -2868,11 +2854,10 @@ export default function AdminPortal({ onReturnHome }) {
                             <button
                               type="button"
                               onClick={() => handleToggleMaintenanceStatus(item)}
-                              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                                item.status === 'completed'
+                              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${item.status === 'completed'
                                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                                   : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300'
-                              }`}
+                                }`}
                             >
                               {item.status === 'completed' ? 'Reopen' : 'Mark Resolved'}
                             </button>
@@ -2946,8 +2931,8 @@ export default function AdminPortal({ onReturnHome }) {
             </div>
 
             {(() => {
-              const filteredDocs = docFilterProp === 'all' 
-                ? documents 
+              const filteredDocs = docFilterProp === 'all'
+                ? documents
                 : documents.filter(d => d.propertyName?.toLowerCase() === docFilterProp.toLowerCase() || d.propertyId === docFilterProp);
 
               if (filteredDocs.length === 0) {
@@ -3220,12 +3205,11 @@ export default function AdminPortal({ onReturnHome }) {
                         </div>
                         <div className="flex items-center space-x-3 text-xs">
                           <span className="text-slate-500 font-medium">{insp.inspectionDate}</span>
-                          <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                            insp.overallCondition === 'Excellent' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' :
-                            insp.overallCondition === 'Good' ? 'bg-blue-100 text-blue-800 border border-blue-300' :
-                            insp.overallCondition === 'Fair' ? 'bg-amber-100 text-amber-800 border border-amber-300' :
-                            'bg-red-100 text-red-800 border border-red-300'
-                          }`}>
+                          <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${insp.overallCondition === 'Excellent' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' :
+                              insp.overallCondition === 'Good' ? 'bg-blue-100 text-blue-800 border border-blue-300' :
+                                insp.overallCondition === 'Fair' ? 'bg-amber-100 text-amber-800 border border-amber-300' :
+                                  'bg-red-100 text-red-800 border border-red-300'
+                            }`}>
                             Condition: {insp.overallCondition}
                           </span>
                           <button
@@ -3630,7 +3614,7 @@ export default function AdminPortal({ onReturnHome }) {
                       </td>
                       <td className="p-3">
                         {(() => {
-                          const assigned = owner.assignedProperties && owner.assignedProperties.length > 0 
+                          const assigned = owner.assignedProperties && owner.assignedProperties.length > 0
                             ? owner.assignedProperties.filter(p => !p.includes('Royal Crest') && !p.includes('Haven Terraces')).join(", ")
                             : null;
                           if (assigned) {
@@ -3778,11 +3762,10 @@ export default function AdminPortal({ onReturnHome }) {
                               {(prop.units || []).map((u, i) => (
                                 <span
                                   key={u.id || i}
-                                  className={`px-2 py-0.5 rounded text-[11px] font-semibold border ${
-                                    u.status === 'occupied'
+                                  className={`px-2 py-0.5 rounded text-[11px] font-semibold border ${u.status === 'occupied'
                                       ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                                       : 'bg-slate-100 text-slate-600 border-slate-200'
-                                  }`}
+                                    }`}
                                 >
                                   {u.unitNumber}: {u.status === 'occupied' ? (u.tenant?.fullName || 'Occupied') : 'Vacant'}
                                 </span>
@@ -3872,22 +3855,20 @@ export default function AdminPortal({ onReturnHome }) {
                           <button
                             type="button"
                             onClick={() => setOnboardPropertyForm(prev => ({ ...prev, ownerMode: 'existing' }))}
-                            className={`px-3 py-1 rounded-md font-bold transition-all cursor-pointer ${
-                              onboardPropertyForm.ownerMode === 'existing'
+                            className={`px-3 py-1 rounded-md font-bold transition-all cursor-pointer ${onboardPropertyForm.ownerMode === 'existing'
                                 ? 'bg-slate-900 text-white'
                                 : 'text-slate-600 hover:text-slate-900'
-                            }`}
+                              }`}
                           >
                             Existing Owner
                           </button>
                           <button
                             type="button"
                             onClick={() => setOnboardPropertyForm(prev => ({ ...prev, ownerMode: 'new' }))}
-                            className={`px-3 py-1 rounded-md font-bold transition-all cursor-pointer ${
-                              onboardPropertyForm.ownerMode === 'new'
+                            className={`px-3 py-1 rounded-md font-bold transition-all cursor-pointer ${onboardPropertyForm.ownerMode === 'new'
                                 ? 'bg-slate-900 text-white'
                                 : 'text-slate-600 hover:text-slate-900'
-                            }`}
+                              }`}
                           >
                             + New Owner
                           </button>
@@ -4446,11 +4427,10 @@ export default function AdminPortal({ onReturnHome }) {
                                     assignedPropertiesText: next.join(', ')
                                   }));
                                 }}
-                                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
-                                  isAssigned
+                                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${isAssigned
                                     ? 'bg-gold-500 text-slate-950 shadow-xs'
                                     : 'bg-white text-slate-600 border border-slate-200 hover:border-gold-400'
-                                }`}
+                                  }`}
                               >
                                 {pTitle}
                               </button>
@@ -4570,7 +4550,7 @@ export default function AdminPortal({ onReturnHome }) {
         {/* ========================================================= */}
         {activeModule === 'traffic' && (
           <div className="space-y-6">
-            
+
             {/* Header & Actions */}
             <div className="bg-white rounded-2xl border border-amber-200 shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
@@ -4638,9 +4618,8 @@ export default function AdminPortal({ onReturnHome }) {
                       return (
                         <div key={idx} className="flex flex-col items-center space-y-2 group min-w-[38px]">
                           {/* Exact View Number Tooltip / Label */}
-                          <span className={`text-[11px] font-extrabold transition-all ${
-                            day.isToday ? 'text-amber-700 font-black scale-110' : 'text-slate-800 group-hover:text-slate-950'
-                          }`}>
+                          <span className={`text-[11px] font-extrabold transition-all ${day.isToday ? 'text-amber-700 font-black scale-110' : 'text-slate-800 group-hover:text-slate-950'
+                            }`}>
                             {day.views}
                           </span>
 
@@ -4648,11 +4627,10 @@ export default function AdminPortal({ onReturnHome }) {
                           <div className="w-full h-44 bg-slate-100 rounded-xl p-1 flex items-end justify-center border border-slate-200/70 group-hover:border-gold-500/50 transition-colors">
                             <div
                               style={{ height: `${heightPercent}%` }}
-                              className={`w-full rounded-lg transition-all duration-500 flex items-center justify-center ${
-                                day.isToday
+                              className={`w-full rounded-lg transition-all duration-500 flex items-center justify-center ${day.isToday
                                   ? 'bg-[#8A6218] text-white shadow-md border border-amber-300'
                                   : 'bg-slate-800 group-hover:bg-slate-700'
-                              }`}
+                                }`}
                             ></div>
                           </div>
 
@@ -4680,7 +4658,7 @@ export default function AdminPortal({ onReturnHome }) {
 
             {/* Daily History Table & Traffic Insights Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              
+
               {/* Daily Log Table (2 Cols) */}
               <div className="lg:col-span-2 bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
                 <div className="p-5 border-b border-slate-100 flex items-center justify-between">
@@ -4708,11 +4686,10 @@ export default function AdminPortal({ onReturnHome }) {
                             {day.dayName} ({day.shortDate})
                           </td>
                           <td className="p-3 text-right">
-                            <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold ${
-                              day.isToday 
-                                ? 'bg-[#8A6218] text-white hover:bg-[#724F12] shadow-sm' 
+                            <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold ${day.isToday
+                                ? 'bg-[#8A6218] text-white hover:bg-[#724F12] shadow-sm'
                                 : 'bg-slate-100 text-slate-900'
-                            }`}>
+                              }`}>
                               {day.views} views
                             </span>
                           </td>
@@ -4879,11 +4856,10 @@ export default function AdminPortal({ onReturnHome }) {
                             <select
                               value={u.status}
                               onChange={(e) => handleUnitFieldChange(idx, 'status', e.target.value)}
-                              className={`px-2 py-1 rounded-lg text-xs font-bold border ${
-                                u.status === 'occupied'
+                              className={`px-2 py-1 rounded-lg text-xs font-bold border ${u.status === 'occupied'
                                   ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                                   : 'bg-amber-50 text-amber-900 border-amber-300'
-                              }`}
+                                }`}
                             >
                               <option value="occupied">Occupied</option>
                               <option value="vacant">Vacant</option>

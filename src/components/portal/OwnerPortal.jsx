@@ -393,7 +393,7 @@ export default function OwnerPortal({ onReturnHome }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#08080A] bg-obsidian-950 text-slate-100 font-sans selection:bg-gold-500 selection:text-slate-950">
+    <div className="min-h-screen bg-[#0B1120] text-slate-100 font-sans selection:bg-[#8A6218] selection:text-white pb-24 md:pb-10">
       
       {/* Administrator Live Session Banner */}
       {profile?.isAdminImpersonating && (
@@ -433,41 +433,39 @@ export default function OwnerPortal({ onReturnHome }) {
         </div>
       )}
 
-      {/* Top Professional Executive Header */}
-      <header className="sticky top-0 z-40 bg-obsidian-900/95 border-b border-gold-500/25 backdrop-blur-md">
+      {/* Top Apple Liquid Glass Executive Header */}
+      <header className="sticky top-0 z-40 bg-[#0F172A]/85 border-b border-white/10 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           
           {/* Logo & Portal Branding */}
           <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-200 via-gold-500 to-amber-600 p-0.5 shadow-sm shrink-0">
-              <div className="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
-                <Building2 className="w-5 h-5 text-amber-300" />
-              </div>
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+              <Building2 className="w-5 h-5 text-[#E5C17B]" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="font-serif text-base sm:text-lg font-bold text-white tracking-wide">
-                  ROYAL HAVEN
+                <h1 className="font-serif text-base sm:text-lg font-semibold text-white tracking-tight">
+                  Royal Haven
                 </h1>
-                <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-gold-500/20 text-amber-300 border border-gold-500/40">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-[#E5C17B] border border-white/15">
                   Owner Portal
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
-                Managed Portfolio of {profile?.full_name || 'Property Owner'}
+              <p className="text-xs text-slate-300">
+                {profile?.full_name || 'Property Owner'}
               </p>
             </div>
           </div>
 
           {/* Quick Action Buttons */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-2.5">
             
             {/* Onboard Property Button */}
             <button
               onClick={() => setShowOnboardModal(true)}
-              className="px-3 py-1.5 rounded-lg bg-[#8A6218] text-white hover:bg-[#724F12] font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center space-x-1 shadow-sm"
+              className="min-h-[40px] px-3.5 py-2 rounded-full liquid-glass-brass text-white font-medium text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5 text-slate-950 stroke-[2.5]" />
+              <Plus className="w-4 h-4 text-white stroke-[2.25]" />
               <span className="hidden sm:inline">Onboard Property</span>
             </button>
 
@@ -476,16 +474,16 @@ export default function OwnerPortal({ onReturnHome }) {
               href={`https://wa.me/${companyData.whatsapp}?text=Hello%20Royal%20Haven,%20I%20am%20reviewing%20my%20Owner%20Portal%20portfolio%20and%20have%20an%20inquiry.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-600/60 text-emerald-300 text-xs font-semibold hover:bg-emerald-900 transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-emerald-600/20 border border-emerald-400/30 text-emerald-200 text-xs font-medium hover:bg-emerald-600/30 transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-300" />
               <span>Owner Concierge</span>
             </a>
 
             {/* Back to Public Website */}
             <button
               onClick={onReturnHome}
-              className="px-3 py-1.5 text-xs font-semibold text-slate-300 bg-obsidian-800 border border-slate-700 rounded-lg hover:border-gold-500/50 hover:text-white transition-all flex items-center space-x-1"
+              className="min-h-[40px] px-3.5 py-2 text-xs font-medium text-slate-200 bg-white/10 border border-white/15 rounded-full hover:bg-white/20 hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Website</span>
@@ -494,7 +492,7 @@ export default function OwnerPortal({ onReturnHome }) {
             {/* Logout */}
             <button
               onClick={logout}
-              className="px-3 py-1.5 text-xs font-semibold text-red-300 bg-red-950/60 border border-red-800/50 rounded-lg hover:bg-red-900 transition-colors flex items-center space-x-1"
+              className="min-h-[40px] px-3.5 py-2 text-xs font-medium text-red-200 bg-red-500/15 border border-red-400/30 rounded-full hover:bg-red-500/25 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Exit</span>
@@ -1656,6 +1654,40 @@ export default function OwnerPortal({ onReturnHome }) {
           </div>
         </div>
       )}
+      {/* Mobile Frosted Liquid Glass Bottom Tab Bar (iOS-style landlord navigation) */}
+      <nav
+        aria-label="Mobile owner portal navigation"
+        className="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-[#0F172A]/92 backdrop-blur-xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_12px_32px_rgba(0,0,0,0.45)] px-1.5 py-1.5 grid grid-cols-5 gap-1"
+      >
+        {[
+          { id: 'overview', label: 'Home', icon: BarChart3 },
+          { id: 'units', label: 'Units', icon: Home },
+          { id: 'financials', label: 'Payouts', icon: DollarSign },
+          { id: 'inspections', label: 'Inspect', icon: ClipboardCheck },
+          { id: 'documents', label: 'Vault', icon: FileText },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setActiveTab(tab.id);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                active
+                  ? 'bg-white/15 text-[#E5C17B]'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }
