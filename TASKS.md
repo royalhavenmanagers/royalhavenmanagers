@@ -22,7 +22,7 @@ All core engineering, security, backend, database, AI assistant, analytics, and 
 Verifying `royalhaven.com.ng` lets automatic confirmation emails go to every landlord directly from `inquiries@royalhaven.com.ng` instead of Resend's sandbox sender.
 1. Open https://resend.com/domains -> **Add Domain** -> enter `royalhaven.com.ng`.
 2. Add the 3 DNS records (**DKIM**, **SPF**, **Return-Path**) at your domain registrar and click **Verify**.
-3. Update `RESEND_SENDER_EMAIL` in Vercel (and local `.env`) to `Royal Haven Inquiries <inquiries@royalhaven.com.ng>` and redeploy.
+3. Done: `royalhaven.com.ng` is already verified in Resend; the code now always sends from `inquiries@royalhaven.com.ng`.
 
 ### 2. Google Business Profile (Google Maps & Local Search)
 1. Open https://business.google.com/create.
@@ -33,6 +33,5 @@ Verifying `royalhaven.com.ng` lets automatic confirmation emails go to every lan
 
 ### 3. Founder Updates (When You Speak With Him)
 Collect these details from the founder so we can update the site in one pass:
-- **New physical office address** + Google Maps link/coordinates
 - **Direct LinkedIn URL** (`linkedin.com/in/...` or `linkedin.com/company/...`) to replace the `https://surl.li/fpiyul` shortener in `src/data/companyData.js` and `index.html`
 - Any updated **phone numbers, office hours, service copy, pricing/fees, or Admin Portal workflow changes**
