@@ -30,7 +30,7 @@ export const companyData = {
     tiktok: "https://www.tiktok.com/@royalhavenng",
     instagram: "https://www.instagram.com/royalhaven_realty",
     twitter: "https://x.com/royalhavenng",
-    linkedin: "https://surl.li/fpiyul"
+    linkedin: "https://www.linkedin.com/in/ibrahim-ridwan-olasunkanmi-b-sc-cpm-crhpp-4720a3388/"
   },
   showPortfolio: true,
   brochureUrl: "/royal-haven-company-profile.pdf",
