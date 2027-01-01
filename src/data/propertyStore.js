@@ -7,9 +7,9 @@ const DEFAULT_PROPERTIES = [];
 
 const isDemoId = (id) => {
   if (!id) return false;
-  return id.startsWith('prop-ikeja') || 
-         id.startsWith('prop-magodo') || 
-         id.startsWith('prop-lekki');
+  return id.startsWith('prop-ikeja') ||
+    id.startsWith('prop-magodo') ||
+    id.startsWith('prop-lekki');
 };
 
 function safeSaveProperties(list) {

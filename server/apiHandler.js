@@ -1,5 +1,15 @@
 // Zero-dependency backend API handler for Resend/Brevo email dispatch and Supabase lead logging
 
+// royalhaven.com.ng is verified in Resend, so always send from the branded domain address.
+// (The onboarding@resend.dev sandbox sender can only deliver to the Resend account owner.)
+export const VERIFIED_SENDER = 'Royal Haven Inquiries <inquiries@royalhaven.com.ng>';
+
+export function resolveEmailSender(env = process.env) {
+  const configured = (env.RESEND_SENDER_EMAIL || '').trim();
+  if (!configured || /resend\.dev/i.test(configured)) return VERIFIED_SENDER;
+  return configured;
+}
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -29,7 +39,7 @@ export async function handleContactSubmission(body, env = process.env) {
 
   const resendApiKey = env.RESEND_API_KEY;
   const brevoApiKey = env.BREVO_API_KEY;
-  const emailSender = env.RESEND_SENDER_EMAIL || 'Royal Haven Inquiries <onboarding@resend.dev>';
+  const emailSender = resolveEmailSender(env);
   const emailReceiver = env.EMAIL_RECEIVER || env.BREVO_RECEIVER_EMAIL || 'royalhavenrealtyproperty@gmail.com';
 
   const supabaseUrl = env.VITE_SUPABASE_URL;

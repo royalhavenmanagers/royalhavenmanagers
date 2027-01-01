@@ -43,6 +43,7 @@ export default function Footer({ onOpenContact }) {
     office.mapDirectionsUrl ||
     office.mapLinkUrl ||
     `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+  const appleMapsUrl = office.appleMapsUrl || '';
 
   return (
     <footer
@@ -59,6 +60,16 @@ export default function Footer({ onOpenContact }) {
               </h2>
 
               <dl className="space-y-3.5 text-sm sm:text-[15px] leading-relaxed">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#E5C17B] shrink-0 mt-1" aria-hidden="true" />
+                  <div>
+                    <dt className="font-medium text-slate-50">Head office</dt>
+                    <dd className="text-slate-300 mt-0.5">
+                      <address className="not-italic">{officeAddress}</address>
+                    </dd>
+                  </div>
+                </div>
+
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true" />
                   <div>
@@ -102,6 +113,18 @@ export default function Footer({ onOpenContact }) {
                   <span>Open in Google Maps</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
+
+                {appleMapsUrl && (
+                  <a
+                    href={appleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-lg border border-slate-700 text-slate-100 hover:border-slate-500 hover:text-white text-sm font-medium transition-colors"
+                  >
+                    <span>Open in Apple Maps</span>
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </div>
 

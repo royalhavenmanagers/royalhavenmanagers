@@ -9,13 +9,18 @@ export const companyData = {
   whatsapp: "2348153785297",
   email: "royalhavenrealtyproperty@gmail.com",
   office: {
-    address: "Lagos & Ogun State Operational Hub (Address update pending)",
+    address: "Suite 31, Grace Shopping Complex, Opposite Opeyemi Event Centre, Beside Hommies Hotel, Ijoko Road, Sango Otta, Ogun State, Nigeria",
+    addressShort: "Suite 31, Grace Shopping Complex, Ijoko Road, Sango Otta, Ogun State",
+    streetAddress: "Suite 31, Grace Shopping Complex, Opposite Opeyemi Event Centre, Beside Hommies Hotel, Ijoko Road",
+    locality: "Sango Otta",
+    region: "Ogun State",
     primaryCorridor: "Lekki Peninsula, Victoria Island, Ikoyi & Ikeja GRA, Lagos State",
     ogunCoverage: "Abeokuta, Sagamu, Mowe & Surrounding Environs",
     hours: "Monday – Saturday: 8:00 AM – 6:00 PM",
-    mapQuery: "Lekki+Phase+1,+Lagos,+Nigeria",
-    mapEmbedUrl: "https://maps.google.com/maps?q=Lekki+Phase+1,+Lagos,+Nigeria&t=&z=12&ie=UTF8&iwloc=&output=embed",
-    mapDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Lekki+Phase+1+Lagos+Nigeria"
+    mapQuery: "Suite+31,+Grace+Shopping+Complex,+Ijoko+Road,+Sango+Otta,+Ogun+State,+Nigeria",
+    mapEmbedUrl: "https://maps.google.com/maps?q=Suite+31,+Grace+Shopping+Complex,+Ijoko+Road,+Sango+Otta,+Ogun+State,+Nigeria&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    mapDirectionsUrl: "https://maps.app.goo.gl/S5vdHKTewKpZKfib8",
+    appleMapsUrl: "https://maps.apple/p/MHUY--IgIMpISs"
   },
   locations: [
     { city: "Lagos", state: "Lagos State", country: "Nigeria", region: "Lagos State & Surrounding Environs" },

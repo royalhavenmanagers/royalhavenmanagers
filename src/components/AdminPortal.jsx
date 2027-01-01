@@ -218,7 +218,25 @@ export default function AdminPortal({ onReturnHome }) {
       }
     }
 
-    checkAdminSession();
+    const recoveryParams = new URLSearchParams(window.location.search);
+    const recoveryTokenHash = recoveryParams.get('token_hash');
+    if (supabase && recoveryTokenHash && recoveryParams.get('type') === 'recovery') {
+      supabase.auth
+        .verifyOtp({ token_hash: recoveryTokenHash, type: 'recovery' })
+        .then(({ error }) => {
+          window.history.replaceState(null, '', window.location.pathname);
+          if (!mounted) return;
+          if (error) {
+            setAuthError('This reset link is invalid or has expired. Please request a new one.');
+          } else {
+            setIsAuth(false);
+            setIsRecoveryMode(true);
+            setAuthInfo('Link verified. Choose a new password for your Royal Haven staff account below.');
+          }
+        });
+    } else {
+      checkAdminSession();
+    }
 
     let authSub = null;
     if (supabase) {
@@ -1163,10 +1181,16 @@ export default function AdminPortal({ onReturnHome }) {
     }
     setAuthLoading(true);
     try {
-      const redirectTo = `${window.location.origin}/admin`;
-      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
-      if (error) throw error;
-      setAuthInfo(`Password reset link sent to ${email}. Check your inbox (and spam folder).`);
+      const resp = await fetch('/api/password-reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.success) {
+        throw new Error(data.error || 'Could not send reset email. Please try again.');
+      }
+      setAuthInfo(data.message || `If ${email} belongs to a staff account, a reset link has been sent. Check your inbox and spam folder.`);
     } catch (err) {
       setAuthError(err.message || 'Could not send reset email. Please try again.');
     } finally {
